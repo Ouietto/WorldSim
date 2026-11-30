@@ -44,7 +44,8 @@ design work is in `docs/corruption-plan.md`. Probes are in `tools/probes/` (see 
   Then remove the worktree (`git worktree remove --force <dir>`).
 - **Regional mode** (the current focus, the Near East): `WORLD=prov REGION=neareast SW=nowinrain,noardfal` is the baseline.
   Best set-ups so far: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (error 2.16, run 142) and the same plus
-  `corrupt` (error 2.22, realms in turn 4 in Mesopotamia and Egypt, run 143).
+  `corrupt` (error 2.22, realms in turn 4 in Mesopotamia and Egypt, run 143); `SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign
+  KV=wbuild:0.5` (error 2.09, run 152; with `noarmycost` 2.02, the lowest yet).
 - **Default fingerprint:** `WORLD=prov REGION=neareast SW=nowinrain,noardfal node tools/run1.js 1 -2500` must print
   `"chk":"a1a55711e6ff"` unless a change is meant to alter the defaults (it was 2e9870aeb792 until the 2026-11-27 NaN fixes).
 - Single runs: `node tools/run1.js <seed> <endYear>` with the env; smoke test `node tools/smoke.js --seeds 1,2 --end -1000`.

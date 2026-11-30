@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-151 scored, run 152
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-152 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -754,6 +754,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
 - **Run 152 (launched 2026-11-30, region, 24 histories to 200 BCE):** baseline; reference; + flood; + campaigns; + campaigns 0.5; +
   campaigns + flood; campaigns without raising by need, without army cost, without breakaways; packages + flood; + campaigns; +
   campaigns 0.5.
+  **Result (e427e6c7, error; baseline 33.9% / 2.37):** reference 33.6 / 2.23; + flood 32.5 / 2.18; **+ campaigns 35.8 / 2.09 ▲**, at 0.5
+  35.6 / 2.10 ▲, + campaigns + flood 34.4 / 2.11 ▲; campaigns without raising by need 2.07 ▲, **without army cost 37.2% / 2.02 ▲
+  (lowest error yet)**, without breakaways 2.09 (identical: breakaways never fire, 0 in 23 of 24 histories); packages + flood 26.4 (▼)
+  / 2.31, + campaigns 31.1 / 2.16 ▲, at 0.5 2.22. With campaigns: Egypt two thirds 2216-2301 BCE (reference 2166; real 3100), Akkad
+  1596-1791 (reference 1516; real 2300), Mesopotamia a third 2496-2806, realms in turn Mesopotamia 4-5 (up to 54% in band), Egypt 3-4
+  (up to 50%), Assyrian pattern 33-58% ▲ (941 BCE without army cost; real 740). Intermediate periods still 0.00-0.01. Assaults about
+  1,800 a millennium, court falls 147-160 (reference 173). **The first change in many runs to improve gathering and error together.**
+  Breakaway conditions (owed > 0.2 or treasury < −0.3, 4 net wins, 500 km, hold < 0.6, more than one army) almost never meet.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
