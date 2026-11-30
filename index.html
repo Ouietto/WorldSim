@@ -3098,7 +3098,7 @@ function kmB(i,j){const w=WD,a=w.lat[i],b=w.lat[j];let dl=(w.cxA[i]-w.cxA[j])/W*
   const h=Math.sin((a-b)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin(dl/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}
 function cmdPick(o,first){const cwt=o.cmdW,r=S.r;if(first){let b=0;for(let k=1;k<5;k++)if(cwt[k]>cwt[b])b=k;return b}let t=0;for(const x of cwt)t+=x;let u=r()*t;for(let k=0;k<5;k++){u-=cwt[k];if(u<=0)return k}return 0}
 function armiesOf(o){if(!o.cmdW){const E=S.eths[o.core],rl=o.rel>=0&&S.rels[o.rel]?S.rels[o.rel].cent||0:0;o.cmdW=E&&E.cmdW?E.cmdW.slice():[1,1,0.4+rl,0.3,1.5];o.arm=[]}
-  const n=1+Math.min(3,Math.floor((o.cA||o.cells)/40));while(o.arm.length<n)o.arm.push({at:o.capital,cmd:cmdPick(o,o.arm.length===0),eta:0,w:0,l:0});
+  const n=RAISE&&o.kind==='state'?armyNeed(o):1+Math.min(3,Math.floor((o.cA||o.cells)/40));while(o.arm.length<n)o.arm.push({at:o.capital,cmd:cmdPick(o,o.arm.length===0),eta:0,w:0,l:0});
   if(o.arm.length>n)o.arm.length=n;return o.arm}
 function localForce(o,i){const A=o.arm;if(!A||!A.length)return 1;const y=S.year;let f=0.3;for(const a of A){const m=a.cmd===0?(GENL?Math.max(0.3,1.05+0.9*knob('gen')*(milOf(o.ruler)-0.5)):0.9+0.4*o.ruler.comp):CMD_M[a.cmd]*(LEARN?1+0.9*knob('gen')*((a.sk??0.5)-0.5):1)*(HOLDB&&o.hedge?1-0.5*o.hedge:1);f+=0.7/A.length*(a.eta>y?0.3:1)*m*Math.exp(-kmB(i,a.at)/600)}return f*(LEARN?1+0.25*(o.vet||0):1)*(MOM?1+0.3*(o.mom||0):1)*(RISE?cwForce(o,i):1)}
 function armyCredit(o,i,win){const A=o.arm;if(!A)return;let b=null,bd=800;for(const a of A){const d=kmB(i,a.at);if(d<bd){bd=d;b=a}}if(!b)return;
@@ -3110,9 +3110,24 @@ function armyCredit(o,i,win){const A=o.arm;if(!A)return;let b=null,bd=800;for(co
 // another state or a horde come from its field armies: each army standing at a front (within 300 km of its own provinces that face
 // the enemy) makes about knob camp assaults a campaigning season, more under a warlike ruler, with momentum, and as the court's
 // command presses (aggrM, aimM, gate), fewer as its soldiers go unpaid, the treasury is empty or its people are worn out; it strikes
-// where the land is worth most and held least. Wars against stateless land and hordes' raids keep the border rule. An army on the
+// where the land is worth most and held least. (Since 2026-11-30 on top of the border rule, which stays.) An army on the
 // march or far from any front makes none, so an army fighting in the south is not fighting in the north
-const CAMP=swOn('campaign');
+const CAMP=swOn('campaign'),RAISE=CAMP&&!swOn('noraise'),ACOST=CAMP&&!swOn('noarmycost'),GBREAK=CAMP&&!swOn('nobreakaway');
+// (run 151: campaigns alone, replacing the border rule, cost 0.3-0.6 error: a large realm's assaults had grown with the length of its
+// front, and its 1-4 armies now made far fewer, a small realm's more, so nobody gathered. Nein 2026-11-30: both; the border's fighting
+// stays and the armies campaign on top; larger realms raise more armies when the need arises, as far as their men and pay allow, at
+// the risk of generals breaking the realm.)
+// - noraise: the court raises an army for each front it has (each war, raiders on its border in the last ten years, each rising
+//   against it), plus one at home, as far as its men allow (one army for each armym x 50,000 men it can call up, at most 8); in
+//   peace it keeps what it needs
+// - noarmycost: each army beyond the first costs 6% x knob acost of the court's revenue a year, so a realm can keep many only if its
+//   revenue carries them (the pay rules then bite: owed soldiers fight worse and go over to rebels)
+// - each army's assaults grow with its men: x clamp(sqrt(men per army / 50,000), 0.5, 2)
+// - nobreakaway: a general who has won, stands far from a weak court and whose men are owed pay may carve out a realm of the
+//   provinces around his army, which the court then fights as a civil war (knob abreak)
+const menOf=o=>0.25*(o.pop||0)*(o.coord??1);
+function armyNeed(o){const s=S;let f=o.enemies.size;if(o.raidBy&&s.year-(o.raidY||-1e9)<10)f++;
+  const byMen=1+Math.floor(menOf(o)/(50000*knob('armym')));return clamp(Math.min(1+f,byMen),1,8)}
 function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
   for(const i of w.landIdx){const p=s.pol[i];if(!p)continue;const o=s.pols[p];if(o.kind!=='state'||!o.enemies.size)continue;
     for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q||q===p||!o.enemies.has(q))continue;let L=F.get(p);if(!L)F.set(p,L=[]);L.push(i,j)}}
@@ -3122,10 +3137,17 @@ function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
     for(const a of o.arm){if(a.eta>y||!o.alive)continue;const C=[];let tw=0;
       for(let k=0;k<L.length;k+=2){const i=L[k],j=L[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;if(kmB(i,a.at)>300)continue;
         const t=s.pols[s.pol[j]];const wt=Math.sqrt(s.pop[j]+100)*(1.3-s.integ[j])/(1+s.fort[j])*(t&&j===t.capital?1.5:1);C.push(i,j,wt);tw+=wt}
-      if(!C.length)continue;let n=knob('camp')*pay*will;let m=Math.floor(n)+(r()<n-Math.floor(n)?1:0);m=Math.min(m,4);
+      if(!C.length)continue;let n=knob('camp')*pay*will*clamp(Math.sqrt(menOf(o)/o.arm.length/50000),0.5,2);let m=Math.floor(n)+(r()<n-Math.floor(n)?1:0);m=Math.min(m,4);
       for(let t=0;t<m;t++){let u=r()*tw,k=0;while(k<C.length-3&&u>C[k+2]){u-=C[k+2];k+=3}const i=C[k],j=C[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;
         const q=s.pol[j],wg=q&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;s.campN=(s.campN||0)+1;
         if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id))raid(o,i,j,wg.goal==='captives');else attack(o,i,j,false)}}}}
+function generalBreak(o,a){const s=S,w=WD,id=o.id;let c=s.pol[a.at]===id&&a.at!==o.capital?a.at:-1;
+  if(c<0){let bd=1e9;for(const i of polCells(id)){if(i===o.capital)continue;const d=kmB(i,a.at);if(d<bd){bd=d;c=i}}}if(c<0||kmB(c,o.capital)<300)return false;
+  const take=[c],seen=new Set([c]);for(let h=0;h<take.length;h++){const x=take[h];for(let e=w.nbS[x];e<w.nbS[x+1];e++){const j=w.nbA[e];if(j<0||seen.has(j)||s.pol[j]!==id||j===o.capital)continue;seen.add(j);if(kmB(j,a.at)<=300)take.push(j)}}
+  if(take.length<2)return false;const nid=newPolity(c,o,{kind:'state',origin:{type:'rebellion',from:id,why:'A victorious general, his men unpaid, kept the provinces his army held.'}}),n=s.pols[nid];
+  for(const i of take){s.pol[i]=nid;s.integ[i]=Math.min(s.integ[i],0.5)}n.rel=s.rel[c]>=0?s.rel[c]:o.rel;if(GENL)n.ruler.mil=Math.max(milOf(n.ruler),0.7,a.sk??0);n.ruler.comp=Math.max(n.ruler.comp,0.6);
+  const war=declareWar([n],[o],`the ${o.base} Civil War`,(o.cA||o.cells)>=40,true);n.cwR=id;s.gBreakN=(s.gBreakN||0)+1;
+  if((o.cA||o.cells)>=20)chron('fall',`A victorious general of the ${o.full}, his soldiers unpaid, keeps the provinces his army holds and rules them as his own.`,c,[R_(o),R_(n),RW(war)],'The court could not pay the men who had won its wars.');return true}
 function armyYear(){const s=S,y=s.year,r=s.r;
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='state')continue;const A=armiesOf(o);let top=0;for(let k=1;k<5;k++)if(o.cmdW[k]>o.cmdW[top])top=k;o.aimM=CMD_AIM[top]*(1+0.5*Math.min(1,o.owed||0));o.cmdTop=top;
     const T=[];if(o.lostAt!=null&&y-o.lostY<=5&&s.pol[o.lostAt]!==undefined)T.push(o.lostAt);if(o.hot)for(const h of o.hot)T.push(h);
@@ -3134,7 +3156,10 @@ function armyYear(){const s=S,y=s.year,r=s.r;
       // a winning general far from a weak court
       if(k>0||a.cmd!==0){if(a.w-a.l>=6&&kmB(a.at,o.capital)>500&&(o.hold??0.5)<0.6&&r()<0.01*(1.3-(o.leg??1))*(1+3*(o.owed||0))){
         const old=o.ruler.name;succession(o);if(!o.alive)break;o.ruler.comp=Math.max(o.ruler.comp,0.7);if(GENL)o.ruler.mil=Math.max(milOf(o.ruler),0.75,a.sk??0);o.shock=(o.shock||0)+0.3;o.cmdW[0]*=1.3;a.w=a.l=0;a.cmd=0;s.usurpN=(s.usurpN||0)+1;
-        if((o.cA||o.cells)>=20)chron('fall',`A victorious general marches on the court of the ${o.full} and takes the throne from ${old}'s line as ${o.ruler.name}.`,o.capital,[R_(o)])}}}
+        if((o.cA||o.cells)>=20)chron('fall',`A victorious general marches on the court of the ${o.full} and takes the throne from ${old}'s line as ${o.ruler.name}.`,o.capital,[R_(o)])}
+        // (nobreakaway) or he keeps the provinces around his army for himself
+        else if(GBREAK&&A.length>1&&a.w-a.l>=4&&kmB(a.at,o.capital)>500&&(o.hold??0.5)<0.6&&((o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.01*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
+          if(generalBreak(o,a)){A.splice(k,1);k--}}}}
     o.hot=null;o.hotN=0}}
 function strength(o){const rd=rideOf(o);if(o.kind!=='horde'&&armyOn()){const men=(CORL&&o.cor?1-0.3*o.cor*(0.5+(o.nob||0)):1)*0.25*o.pop*(o.coord??1)*Math.min(1.3,o.mpR??1)*(swOn('nogrants')?1:1-0.5*Math.max(0,(o.ineq||0.25)-0.45)*(1-0.7*(o.mon||0)))*(1-(o.slvS||0))*(1+0.8*(o.slvS||0))*(1+0.6*(o.mam||0))*(o.conqDyn&&wingsOn()?1+1.5*(o.hw||0)*(o.sH||0):1)*(1+0.3*craftOf(o.core));return((o.tax||0)*1.6*(moneyOn()?0.7+0.6*(o.mon||0):1)*(CORO&&o.kind==='state'?1-Math.min(0.6,0.6*(o.cor||0)):OVH?1-ovhOf(o):1)+Math.max(0.15*men,men-0.25*(o.garr||0)))*(o.arms??1)*stateMil(o)*(1+0.35*rd)}return o.kind==='horde'?((prestOn()&&o.nomP!=null?o.nomP+0.25*Math.max(0,o.pop-o.nomP):o.pop)*Math.min(1.3,o.mpR??1)+o.loot*3)*(1+0.6*craftOf(o.core))*(loreOn()?(1+0.5*clamp((o.hsM||1)-1,0,0.6))*(0.7+0.9*Math.min(1,rd+0.2*((S.eths[o.core]||{}).lore||0))):0.7+0.9*rd)*(0.8+0.4*(o.prep??0.6))*(1+0.5*clamp(o.prest||0,0,1)):((o.tax||0)*1.6+0.25*o.pop*(o.coord??1)*Math.min(1.3,o.mpR??1))*stateMil(o)*(1+0.35*rd)}
 function power(o){return Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*milAt(o.capital)}
@@ -3905,7 +3930,7 @@ function* politicsG(){
         if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1&&prestOn()&&w_sH[cand]>0.45&&s.forest[cand]<0.5&&r()<pF(P.raid*0.02*o.aggrM*o.gate*w_sH[cand],i,cand)){attack(o,i,cand,candSea);s.grassTake=(s.grassTake||0)+1}
         else if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1&&kindOn()&&(o.kin||0)>0.15&&r()<pF(P.raid*0.01*o.aggrM*o.gate*o.kin,i,cand)){attack(o,i,cand,candSea);s.kinTake=(s.kinTake||0)+1}
         else if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1){if(r()<pF(P.raid*0.02*o.aggrM*o.gate,i,cand)){s.raidC[cand]=y;const t0=pop[cand]*0.03;pop[cand]-=t0;o.loot+=t0*0.5;displace(cand,0.02,o.id)}}
-        else{const wg=q?s_wars[o.enemies.get(q)]:null,rate=(wg&&wg.goal==='punitive'&&wg.aSet.has(o.id)?2:1)*(q?wr*2*(1+3*s_circE[cand]):wr*(horde?0.25+0.75*rideOf(o):Math.min(1,Math.max(0.1,pop[i]/w_area[i]/6))*(0.3+0.7*Math.min(1,o.press))*(1+2*s_gun[i])));if(q&&o.arm&&o.enemies.has(q)){o.hotN=(o.hotN||0)+1;if(!o.hot)o.hot=[i];else if(o.hot.length<3)o.hot.push(i);else if(r()*o.hotN<3)o.hot[(r()*3)|0]=i}if(!(CAMP&&o.kind==='state'&&q&&!candSea)&&r()<pF(rate*(q&&roadUse()&&s.road?1+0.6*s.road[cand]:1)*o.aggrM*(o.aimM||1)*o.gate,i,cand)){if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id)&&!candSea){raid(o,i,cand,wg.goal==='captives');if(o.kind==='state')o.treas=Math.min(1,(o.treas||0)+0.01)}else attack(o,i,cand,candSea)}}}
+        else{const wg=q?s_wars[o.enemies.get(q)]:null,rate=(wg&&wg.goal==='punitive'&&wg.aSet.has(o.id)?2:1)*(q?wr*2*(1+3*s_circE[cand]):wr*(horde?0.25+0.75*rideOf(o):Math.min(1,Math.max(0.1,pop[i]/w_area[i]/6))*(0.3+0.7*Math.min(1,o.press))*(1+2*s_gun[i])));if(q&&o.arm&&o.enemies.has(q)){o.hotN=(o.hotN||0)+1;if(!o.hot)o.hot=[i];else if(o.hot.length<3)o.hot.push(i);else if(r()*o.hotN<3)o.hot[(r()*3)|0]=i}if(r()<pF(rate*(q&&roadUse()&&s.road?1+0.6*s.road[cand]:1)*o.aggrM*(o.aimM||1)*o.gate,i,cand)){if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id)&&!candSea){raid(o,i,cand,wg.goal==='captives');if(o.kind==='state')o.treas=Math.min(1,(o.treas||0)+0.01)}else attack(o,i,cand,candSea)}}}
       if(horde&&rcand>=0&&r()<pF(P.raid*0.025*o.aggrM*o.gate*(1-0.8*s_fort[rcand]),i,rcand))raid(o,i,rcand);
       const c=o.core;
       if(ei>=0&&c>=0&&ei!==c&&pi>=1&&!o.conqDyn&&r()<P.assim*0.004*o.S*(1-0.8*ethDist(ei,c))*(ri>=0&&ri===o.rel?1.5:1))s_eth[i]=c;
@@ -4222,7 +4247,7 @@ function statecraft(o,c,y){
   // fiscal link: elite overproduction drains the treasury). Before, a court with three times the elite its offices carry paid
   // nothing for them, and Egypt's treasury sat at its cap for a thousand years. The claim is on revenue, not upkeep: Egypt's
   // upkeep is a tenth to a third of its revenue, so a cost scaled to upkeep never strained it (first version, probe egypt2.js)
-  o.burden=upkeep/rev+(ECOST?0.5*knob('ecost')*Math.max(0,o.E/Math.max(1e-6,etOf(o))-1):0);
+  o.burden=upkeep/rev+(ACOST&&o.arm&&o.arm.length>1?0.06*knob('acost')*(o.arm.length-1):0)+(ECOST?0.5*knob('ecost')*Math.max(0,o.E/Math.max(1e-6,etOf(o))-1):0);
   o.pT=Math.max(0,o.burden-1)*1.2;
   const atWar=o.enemies.size>0;
   // extraction: how much of what the farmers grow above their needs the ruler takes. His own appetite and the realm's needs
