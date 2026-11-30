@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-151 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-151 scored, run 152
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -743,6 +743,17 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   most 4), so a large realm now makes far fewer assaults than before and a small one more: nobody gathers. Weaker campaigns (0.5) are
   worst. Proposed to Nein: armies' assaults on top of the border rule (frontier fighting stays; the court's armies add focused
   campaigns), or the number of armies following the realm's men.
+- **Campaigns reworked (66dc0f70; Nein 2026-11-30: both, larger realms raise more armies when the need arises, within pay and
+  resources and at the risk of generals breaking the realm).** The border rule stays; armies campaign on top. `noraise`: `armyNeed` =
+  clamp(min(1 + fronts (wars, raiders within ten years), 1 + men / (50,000 × knob armym)), 1, 8), men = 0.25 × people × coordination.
+  `noarmycost`: burden + 0.06 × knob acost × (armies − 1). Assaults per army × clamp(sqrt(men per army / 50,000), 0.5, 2). `nobreakaway`
+  (knob abreak): in armyYear, a general with 4+ more wins than losses, over 500 km from the capital, under a court holding below 0.6,
+  with pay owed above 0.2 or the treasury below −0.3, at 1% × abreak × (1 + 3 owed) × (1.3 − hold) a year, keeps the provinces within
+  300 km of his army (`generalBreak`; a civil war follows; `ev.gBreak`). Smoke test passed (11.0 min); fingerprint unchanged. Probe
+  `egwar.js` (seeds 1-2, reference + campaigns): assaults 0-0.9 a year, success 22-45%, wars started 0.8 and 3.0 a century.
+- **Run 152 (launched 2026-11-30, region, 24 histories to 200 BCE):** baseline; reference; + flood; + campaigns; + campaigns 0.5; +
+  campaigns + flood; campaigns without raising by need, without army cost, without breakaways; packages + flood; + campaigns; +
+  campaigns 0.5.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
