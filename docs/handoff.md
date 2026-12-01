@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-153 scored, run 154
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-154 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -791,6 +791,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
 - **Run 154 (launched 2026-12-01, region, 24 histories to 200 BCE):** baseline; reference; C (campaigns, no army cost, breakaways and
   holding back working); C without holding back; without breakaways; breakaways ×2; C + flood; O (C + fault + rebels + reunification,
   old seeds); O + flood; O + weariness truce; O + truce + elite cost k 0.5; C + fault + rebels + reunification with provinces deciding.
+  **Result (b695b7f2, error; realms in turn Mesopotamia / Egypt; per millennium):** reference 2.23 (4 / 3); C 33.3% / 2.11 ▲ (4 / 3;
+  breakaways 2.9, court falls 160); C without holding back 2.04 ▲ (5 / 4); without breakaways 2.15 ▲ (4 / 3); breakaways ×2 36.4% /
+  2.06 ▲ (5 / 4, Egypt 58% in band; Assyrian 46% ▲, Persian 33% ▲; 5.7 breakaways); C + flood 2.17; **O 35.6% / 2.06 ▲ (5 / 4, Egypt
+  67% in band, Persian 33% ▲; vacuum risings 241)**; O + flood 2.23; O + weariness truce 2.22; + elite cost 2.20; C + fault + rebels +
+  reunification with provinces deciding 2.17 (3 / 3; court falls 117). All within noise of each other (2.04-2.17). Intermediate periods
+  0.00-0.02 everywhere. Egypt two thirds 1776-2306 BCE, Akkad 1281-1821. Breakaways and the old-seed package raise turnover to 5 / 4,
+  the most yet; holding back does not help; the flood costs a little on top of campaigns.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
