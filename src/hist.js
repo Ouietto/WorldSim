@@ -1733,7 +1733,7 @@ function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
         const q=s.pol[j],wg=q&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;s.campN=(s.campN||0)+1;
         if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id))raid(o,i,j,wg.goal==='captives');else attack(o,i,j,false)}}}}
 function generalBreak(o,a){const s=S,w=WD,id=o.id;let c=s.pol[a.at]===id&&a.at!==o.capital?a.at:-1;
-  if(c<0){let bd=1e9;for(const i of polCells(id)){if(i===o.capital)continue;const d=kmB(i,a.at);if(d<bd){bd=d;c=i}}}if(c<0||kmB(c,o.capital)<300)return false;
+  if(c<0){let bd=1e9;for(const i of polCells(id)){if(i===o.capital)continue;const d=kmB(i,a.at);if(d<bd){bd=d;c=i}}}if(c<0||dd(c)<0.5*(o.h||6))return false;
   const take=[c],seen=new Set([c]);for(let h=0;h<take.length;h++){const x=take[h];for(let e=w.nbS[x];e<w.nbS[x+1];e++){const j=w.nbA[e];if(j<0||seen.has(j)||s.pol[j]!==id||j===o.capital)continue;seen.add(j);if(kmB(j,a.at)<=300)take.push(j)}}
   if(take.length<2)return false;const nid=newPolity(c,o,{kind:'state',origin:{type:'rebellion',from:id,why:'A victorious general, his men unpaid, kept the provinces his army held.'}}),n=s.pols[nid];
   for(const i of take){s.pol[i]=nid;s.integ[i]=Math.min(s.integ[i],0.5)}n.rel=s.rel[c]>=0?s.rel[c]:o.rel;if(GENL)n.ruler.mil=Math.max(milOf(n.ruler),0.7,a.sk??0);n.ruler.comp=Math.max(n.ruler.comp,0.6);
@@ -1752,7 +1752,9 @@ function armyYear(){const s=S,y=s.year,r=s.r;
         // (probe gbreak.js: never met; a general's tally ran over the whole history and took every nearby loss, median -22 to -3,
         // and a court with two armies held its provinces at 0.87-1.0) judged on his recent record (fading 10% a year) and the
         // court's weakness in any form: failing, a low mandate, pay owed or an empty treasury
-        else if(GBREAK&&(a.rw||0)>=3&&(a.rw||0)>2*(a.rl||0)&&kmB(a.at,o.capital)>500&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.02*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
+        // (probe gbreak.js again: 500 km was met in 0.5% of army-years, most realms here being smaller than that) far means beyond
+        // the court's own reach, where its hold on the taxes falls below a third (dd > 0.7 h)
+        else if(GBREAK&&(a.rw||0)>=3&&(a.rw||0)>2*(a.rl||0)&&dd(a.at)>0.7*(o.h||6)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.02*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
           if(generalBreak(o,a)){A.splice(k,1);k--}}}}
     if(GBREAK)for(const a of A){if(a.rw)a.rw*=0.9;if(a.rl)a.rl*=0.9}
     o.hot=null;o.hotN=0}}
