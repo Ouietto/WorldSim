@@ -769,6 +769,11 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   (wins and losses fading 10% a year; 3+ recent wins, more than twice the losses), the court's weakness in any form (failOf ≥ 0.15,
   mandate < 0.5, owed > 0.2, treasury < −0.3), one army enough, 2% × abreak × (1 + 3 owed) × (1.3 − hold) a year. Probe again: still 0
   breakaways in both histories (to be looked into). Fingerprint unchanged.
+  Second probe (seed 2 to 1500 BCE, the new conditions over every realm's armies, 120,000 army-years): led by the king 15,839, recent
+  record 947, over 500 km 626, court weak 18,890, record + far 19, all 2: **500 km was the block** (most realms here are smaller).
+  a6a663a1: far = beyond the court's own reach (dd > 0.7 h; the breakaway's seat dd > 0.5 h): far 3,458, all 13, still about 0.1 a
+  history. 2e931ff5: a winning record = more recent wins than losses, at least 2; 5% a year when all hold. Probe (seeds 1-2 to 1000
+  BCE): all conditions in 124 and 213 army-years, **breakaways 1 and 8** (about 0.4-3 a millennium). Fingerprint unchanged.
 - **Run 153 (launched 2026-12-01, region, 24 histories to 200 BCE; C = reference + campaigns without army cost):** baseline; reference;
   C; C + fault + rebels + reunification with the old rebel seeds; C + fault; + rebels; + rebels without fragile trust; + rebels +
   reunification; + truce (no calculated truce); + packages (elite cost k 0.5); C + flood; C + fault + rebels + flood.
