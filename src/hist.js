@@ -1703,7 +1703,9 @@ function armyCredit(o,i,win){const A=o.arm;if(!A)return;let b=null,bd=800;for(co
 // command presses (aggrM, aimM, gate), fewer as its soldiers go unpaid, the treasury is empty or its people are worn out; it strikes
 // where the land is worth most and held least. (Since 2026-11-30 on top of the border rule, which stays.) An army on the
 // march or far from any front makes none, so an army fighting in the south is not fighting in the north
-const CAMP=swOn('campaign'),RAISE=CAMP&&!swOn('noraise'),ACOST=CAMP&&!swOn('noarmycost'),GBREAK=CAMP&&!swOn('nobreakaway');
+const CAMP=swOn('campaign'),RAISE=CAMP&&!swOn('noraise'),ACOST=CAMP&&!swOn('noarmycost'),GBREAK=CAMP&&!swOn('nobreakaway'),CHOLD=CAMP&&!swOn('nocamphold');
+// - nocamphold (run 153: with campaigns the court's armies put down every rising, and provinces deciding to rise lowered turnover):
+//   a general hedging on a failing court (holding back, noholdback) campaigns less too: by half his hedge, by all of it against rebels
 // (run 151: campaigns alone, replacing the border rule, cost 0.3-0.6 error: a large realm's assaults had grown with the length of its
 // front, and its 1-4 armies now made far fewer, a small realm's more, so nobody gathered. Nein 2026-11-30: both; the border's fighting
 // stays and the armies campaign on top; larger realms raise more armies when the need arises, as far as their men and pay allow, at
@@ -1725,10 +1727,10 @@ function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
   for(const [p,L] of F){const o=s.pols[p];if(!o.alive||!o.arm||!o.arm.length)continue;rk(p);
     const pay=(1-0.5*Math.min(1,o.owed||0))*((o.treas||0)<-0.3?0.6:1)*(WEARY?1-0.3*Math.min(1,o.wy||0):1),
       will=Math.min(2.5,(o.aggrM||1)*(o.aimM||1)*(o.gate||1)*(1+Math.max(0,o.mom||0)));
-    for(const a of o.arm){if(a.eta>y||!o.alive)continue;const C=[];let tw=0;
+    for(const a of o.arm){if(a.eta>y||!o.alive)continue;const hb=CHOLD&&HOLDB&&a.cmd!==0&&o.hedge?Math.max(0,1-(o.cwC?1:0.5)*o.hedge):1;if(hb<=0)continue;const C=[];let tw=0;
       for(let k=0;k<L.length;k+=2){const i=L[k],j=L[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;if(kmB(i,a.at)>300)continue;
         const t=s.pols[s.pol[j]];const wt=Math.sqrt(s.pop[j]+100)*(1.3-s.integ[j])/(1+s.fort[j])*(t&&j===t.capital?1.5:1);C.push(i,j,wt);tw+=wt}
-      if(!C.length)continue;let n=knob('camp')*pay*will*clamp(Math.sqrt(menOf(o)/o.arm.length/50000),0.5,2);let m=Math.floor(n)+(r()<n-Math.floor(n)?1:0);m=Math.min(m,4);
+      if(!C.length)continue;let n=knob('camp')*pay*will*hb*clamp(Math.sqrt(menOf(o)/o.arm.length/50000),0.5,2);let m=Math.floor(n)+(r()<n-Math.floor(n)?1:0);m=Math.min(m,4);
       for(let t=0;t<m;t++){let u=r()*tw,k=0;while(k<C.length-3&&u>C[k+2]){u-=C[k+2];k+=3}const i=C[k],j=C[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;
         const q=s.pol[j],wg=q&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;s.campN=(s.campN||0)+1;
         if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id))raid(o,i,j,wg.goal==='captives');else attack(o,i,j,false)}}}}
