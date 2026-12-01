@@ -1,13 +1,13 @@
 {"seeds":"1-24","end":-200,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"baseline","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal"},
  {"name":"best + corruption + intelligence (reference)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel KV=wbuild:0.5"},
- {"name":"  + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,flood KV=wbuild:0.5"},
- {"name":"  + campaigns","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign KV=wbuild:0.5"},
- {"name":"  + campaigns at 0.5","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign KV=wbuild:0.5,camp:0.5"},
- {"name":"  + campaigns + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,flood KV=wbuild:0.5"},
- {"name":"    campaigns without raising by need","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noraise KV=wbuild:0.5"},
- {"name":"    campaigns without army cost","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
- {"name":"    campaigns without generals breaking away","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,nobreakaway KV=wbuild:0.5"},
- {"name":"packages + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,fault,truce,ecost,rebel,reunify,nocalc,flood KV=wbuild:0.5"},
- {"name":"  + campaigns","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,fault,truce,ecost,rebel,reunify,nocalc,flood,campaign KV=wbuild:0.5"},
- {"name":"  + campaigns at 0.5","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,fault,truce,ecost,rebel,reunify,nocalc,flood,campaign KV=wbuild:0.5,camp:0.5"}]}
+ {"name":"reference + campaigns, no army cost (C)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels + reunification, old rebel seeds","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
+ {"name":"  C + fault lines","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels, no fragile trust","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,notrust KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels + reunification","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels + reunification + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,truce,nocalc KV=wbuild:0.5"},
+ {"name":"  C + packages (+ elite cost k 0.5)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,truce,nocalc,ecost KV=wbuild:0.5"},
+ {"name":"  C + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,flood KV=wbuild:0.5"},
+ {"name":"  C + fault lines + rebels + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,flood KV=wbuild:0.5"}]}

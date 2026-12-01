@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-152 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-152 scored, run 153
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -762,6 +762,16 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   (up to 50%), Assyrian pattern 33-58% ▲ (941 BCE without army cost; real 740). Intermediate periods still 0.00-0.01. Assaults about
   1,800 a millennium, court falls 147-160 (reference 173). **The first change in many runs to improve gathering and error together.**
   Breakaway conditions (owed > 0.2 or treasury < −0.3, 4 net wins, 500 km, hold < 0.6, more than one army) almost never meet.
+- **Probe `gbreak.js` (seeds 1-2 to 1000 BCE, reference + campaigns):** of 3,000-4,000 army-years in states with two armies or more
+  (about 1% of states), net wins ≥ 4 in 24-373, over 500 km from the capital 444-1,016, hold below 0.6 in 8-81, pay owed or treasury
+  empty 433-535; all at once 0. A general's tally ran over the whole history and took every nearby loss (median net wins −22 and −3);
+  courts with two armies held at 0.87-1.0. Armies stand at the capital in most years (median 0 km). **Fix (e9b9c8c4):** recent record
+  (wins and losses fading 10% a year; 3+ recent wins, more than twice the losses), the court's weakness in any form (failOf ≥ 0.15,
+  mandate < 0.5, owed > 0.2, treasury < −0.3), one army enough, 2% × abreak × (1 + 3 owed) × (1.3 − hold) a year. Probe again: still 0
+  breakaways in both histories (to be looked into). Fingerprint unchanged.
+- **Run 153 (launched 2026-12-01, region, 24 histories to 200 BCE; C = reference + campaigns without army cost):** baseline; reference;
+  C; C + fault + rebels + reunification with the old rebel seeds; C + fault; + rebels; + rebels without fragile trust; + rebels +
+  reunification; + truce (no calculated truce); + packages (elite cost k 0.5); C + flood; C + fault + rebels + flood.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
