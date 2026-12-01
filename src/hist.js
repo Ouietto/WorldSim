@@ -1754,7 +1754,9 @@ function armyYear(){const s=S,y=s.year,r=s.r;
         // court's weakness in any form: failing, a low mandate, pay owed or an empty treasury
         // (probe gbreak.js again: 500 km was met in 0.5% of army-years, most realms here being smaller than that) far means beyond
         // the court's own reach, where its hold on the taxes falls below a third (dd > 0.7 h)
-        else if(GBREAK&&(a.rw||0)>=3&&(a.rw||0)>2*(a.rl||0)&&dd(a.at)>0.7*(o.h||6)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.02*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
+        // (probe again: 3 recent wins at more than twice the losses held in 0.8% of army-years, all conditions in 13 of 120,000:
+        // about 0.1 breakaways a history) a winning record is more wins than losses lately, at least 2; 5% a year when all hold
+        else if(GBREAK&&(a.rw||0)>=2&&(a.rw||0)>(a.rl||0)&&dd(a.at)>0.7*(o.h||6)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.05*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
           if(generalBreak(o,a)){A.splice(k,1);k--}}}}
     if(GBREAK)for(const a of A){if(a.rw)a.rw*=0.9;if(a.rl)a.rl*=0.9}
     o.hot=null;o.hotN=0}}

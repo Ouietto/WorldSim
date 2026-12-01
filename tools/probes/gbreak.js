@@ -13,7 +13,7 @@ const c={n:0,win:0,far:0,weak:0,broke:0,all:0,winfar:0,winfarweak:0},nw=[],km=[]
 while(S.year<END){step();if(S.year<-3500)continue;
   for(const id of S.alive){const o=S.pols[id];if(o.kind!=='state'||!o.arm)continue;
     // (2026-12-01) the conditions as they now stand, over every realm's armies
-    for(let k=0;k<o.arm.length;k++){const a=o.arm[k];c2.n++;if(!(k>0||a.cmd!==0)){c2.king++;continue}const R=(a.rw||0)>=3&&(a.rw||0)>2*(a.rl||0),F=dd(a.at)>0.7*(o.h||6),
+    for(let k=0;k<o.arm.length;k++){const a=o.arm[k];c2.n++;if(!(k>0||a.cmd!==0)){c2.king++;continue}const R=(a.rw||0)>=2&&(a.rw||0)>(a.rl||0),F=dd(a.at)>0.7*(o.h||6),
       W=failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3;if(R)c2.rec++;if(F)c2.far++;if(W)c2.weak++;if(R&&F)c2.recfar++;if(R&&F&&W)c2.all++;if(S.year%10===0)rw.push(a.rw||0)}
     narm.push(o.arm.length);if(o.arm.length<2)continue;
     for(let k=0;k<o.arm.length;k++){const a=o.arm[k];if(!(k>0||a.cmd!==0))continue;c.n++;const w=a.w-a.l,d=kmB(a.at,o.capital),h=o.hold??0.5,ow=o.owed||0,t=o.treas||0;
