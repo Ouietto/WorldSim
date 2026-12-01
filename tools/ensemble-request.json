@@ -1,13 +1,13 @@
 {"seeds":"1-24","end":-200,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"baseline","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal"},
  {"name":"best + corruption + intelligence (reference)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel KV=wbuild:0.5"},
- {"name":"reference + campaigns, no army cost (C)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels + reunification, old rebel seeds","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
- {"name":"  C + fault lines","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels, no fragile trust","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,notrust KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels + reunification","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels + reunification + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,truce,nocalc KV=wbuild:0.5"},
- {"name":"  C + packages (+ elite cost k 0.5)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,truce,nocalc,ecost KV=wbuild:0.5"},
+ {"name":"C (campaigns, no army cost; breakaways and holding back now working)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
+ {"name":"  C without holding back","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nocamphold KV=wbuild:0.5"},
+ {"name":"  C without breakaways","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nobreakaway KV=wbuild:0.5"},
+ {"name":"  C with breakaways x2","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5,abreak:2"},
  {"name":"  C + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,flood KV=wbuild:0.5"},
- {"name":"  C + fault lines + rebels + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,flood KV=wbuild:0.5"}]}
+ {"name":"C + fault + rebels + reunification, old seeds (O)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
+ {"name":"  O + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,flood KV=wbuild:0.5"},
+ {"name":"  O + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,truce,nocalc KV=wbuild:0.5"},
+ {"name":"  O + weariness truce + elite cost k 0.5","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,truce,nocalc,ecost KV=wbuild:0.5"},
+ {"name":"C + fault + rebels + reunification, provinces deciding","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify KV=wbuild:0.5"}]}

@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-153 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-153 scored, run 154
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -785,6 +785,12 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   (fewer), vacuum risings 73-185. **Reading:** on top of campaigns, provinces deciding to rise lowers turnover (Mesopotamia 4 → 2):
   many small risings that the court's armies put down, fewer falls of the court; the old rebel seeds keep turnover. No breaking part
   yet gives intermediate periods with campaigns. (Breakaways never fired in this run: it predates the fixes.)
+- **Holding back in campaigns (ddf6db71, `nocamphold` inside `campaign`):** a non-royal army's assaults × (1 − 0.5 × hedge), × (1 −
+  hedge) against rebels in a civil war (hedge = failOf × (1.3 − courtHand), from `noholdback`). Smoke test passed (8.5 min);
+  fingerprint unchanged.
+- **Run 154 (launched 2026-12-01, region, 24 histories to 200 BCE):** baseline; reference; C (campaigns, no army cost, breakaways and
+  holding back working); C without holding back; without breakaways; breakaways ×2; C + flood; O (C + fault + rebels + reunification,
+  old seeds); O + flood; O + weariness truce; O + truce + elite cost k 0.5; C + fault + rebels + reunification with provinces deciding.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
