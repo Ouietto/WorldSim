@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-152 scored, run 153
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-153 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -777,6 +777,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
 - **Run 153 (launched 2026-12-01, region, 24 histories to 200 BCE; C = reference + campaigns without army cost):** baseline; reference;
   C; C + fault + rebels + reunification with the old rebel seeds; C + fault; + rebels; + rebels without fragile trust; + rebels +
   reunification; + truce (no calculated truce); + packages (elite cost k 0.5); C + flood; C + fault + rebels + flood.
+  **Result (e558ac7b, error; realms in turn Mesopotamia / Egypt):** reference 2.23 (4 / 3); **C 36.9% / 2.03 ▲ (4 / 3)**, reproducing
+  run 152; C + fault + rebels + reunification with the old rebel seeds 2.13 ▲ (4 / 4, Egypt 54% in band); C + fault 2.18 (2 / 2); +
+  rebels 2.29 (2 / 2); + rebels without fragile trust 2.19 (2 / 3); + rebels + reunification 2.15 (3 / 3); + truce 2.12 ▲ (2 / 2);
+  packages 2.14 ▲ (3 / 2); **C + flood 2.12 ▲ (4 / 4)**; C + fault + rebels + flood 2.16 (2 / 2). Intermediate periods 0.00-0.01 in
+  every variant. Egypt two thirds: C 2301 BCE, with the breaking parts 1511-2066. Court falls: C 147, with provinces deciding 109-125
+  (fewer), vacuum risings 73-185. **Reading:** on top of campaigns, provinces deciding to rise lowers turnover (Mesopotamia 4 → 2):
+  many small risings that the court's armies put down, fewer falls of the court; the old rebel seeds keep turnover. No breaking part
+  yet gives intermediate periods with campaigns. (Breakaways never fired in this run: it predates the fixes.)
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
