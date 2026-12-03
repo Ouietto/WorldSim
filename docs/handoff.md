@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-154 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-154 scored, run 155
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -807,6 +807,28 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   needs no gap (seed 4: an Egyptian kingdom and an empire from outside traded the lead five times in 70 years at 0.40-0.53 each).
   Real Egypt was the opposite: long unification under one court, broken by deep collapses. Next: what stops an Egyptian realm from
   taking the whole valley once it holds half.
+- **The swarm (2026-12-03; Nein asked for sub-agents to look at the code from several sides) and probe `egrival.js`.** Probe (O, seeds
+  1-4 to 1000 BCE; Egypt's two largest realms each decade): leader share median 0.29-0.79, second 0.10-0.22, leader 1.5-5.5 × the
+  second's power, **at war with it in 0-10% of decades**, never allied, same tongue family always, same faith never; the leader's
+  assaults on anyone in Egypt won 2-4% (19-38 of 527-1,819). Walls (probe, seed 2): 0 in every Egyptian and Mesopotamian province to
+  2750 BCE (not the cause). Sub-agents: (war code) wall growth never fading, war gains and peace thresholds in area units, decisive()
+  needing the loser under 0.7 × the winner's size, 'break' goals splitting rivals, rare wars weighted by border length; (holding code)
+  reach against the valley's length, the scalar-stress cap, **nC ≥ 40 sending any realm of 27+ provinces into the confederation
+  break-up (civilWar(o,true)) since nodepth counted provinces**, area mix-ups (o.cells is area after the yearly tally, so real >= 15 in
+  the lords' rules never holds for a Nile realm of 3-7 area units); (history) the last rival is worth more than its taxes (the
+  frontier it removes), a court granary against the flood, peace disarming the court while levies sit with the lords, cultural
+  unification before political, the river as supply line. Checked in the code: o.cells = max(1, o.cA) after the tally (line 2277).
+- **Built (c1676063; Nein 2026-12-03, adding: generals build competence by waging war, some naturally good, but resting on the
+  society):** `shatter` (opt-in; the break-up only for nC ≥ 80), `units` (opt-in; war gains counted in provinces (war.nA, war.nD) for
+  peace, cession and the want; decisive when the loser has under 0.7 × the winner's people or ≤ 2 provinces; annex outright under 0.15 ×
+  the people; the lords' rules in society.js on provinces), and inside `campaign`: `nocampodds` (target weight × the court's reckoned
+  chance `oddsAt`, none below 0.08: the army waits) and `nomilschool` (school of war `milSchool` = clamp(0.25 + 0.25 veterans + 0.2
+  written memory + 0.3 recent years at war (o.mexp, 5% a year), 0.15, 0.85); new generals drawn about it ± 0.15, drift back toward it in
+  peace, replaced 4% a year). Fingerprint unchanged. Smoke test (O + shatter + units): no roads built in either history by 1000 BCE
+  (FAIL on that check only; roads need the technique at the capital; seed 1 had none before either). Rival probe (seeds 1-2): success
+  in Egypt 5.5-7%, top two never at war.
+- **Run 155 (launched 2026-12-03, region, 24 histories to 200 BCE):** baseline; reference; C (now with odds and school); without
+  odds; without school; + shatter; + units; + both; O; O + both; O + both with provinces deciding; O + both + weariness truce.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:

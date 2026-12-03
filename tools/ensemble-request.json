@@ -1,13 +1,13 @@
 {"seeds":"1-24","end":-200,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"baseline","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal"},
  {"name":"best + corruption + intelligence (reference)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel KV=wbuild:0.5"},
- {"name":"C (campaigns, no army cost; breakaways and holding back now working)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
- {"name":"  C without holding back","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nocamphold KV=wbuild:0.5"},
- {"name":"  C without breakaways","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nobreakaway KV=wbuild:0.5"},
- {"name":"  C with breakaways x2","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5,abreak:2"},
- {"name":"  C + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,flood KV=wbuild:0.5"},
- {"name":"C + fault + rebels + reunification, old seeds (O)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
- {"name":"  O + flood","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,flood KV=wbuild:0.5"},
- {"name":"  O + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,truce,nocalc KV=wbuild:0.5"},
- {"name":"  O + weariness truce + elite cost k 0.5","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,truce,nocalc,ecost KV=wbuild:0.5"},
- {"name":"C + fault + rebels + reunification, provinces deciding","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify KV=wbuild:0.5"}]}
+ {"name":"C (campaigns, no army cost; now with target odds and the school of war)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
+ {"name":"  C without target odds","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nocampodds KV=wbuild:0.5"},
+ {"name":"  C without the school of war","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nomilschool KV=wbuild:0.5"},
+ {"name":"  C + shatter","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,shatter KV=wbuild:0.5"},
+ {"name":"  C + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units KV=wbuild:0.5"},
+ {"name":"  C + shatter + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,shatter,units KV=wbuild:0.5"},
+ {"name":"O (C + fault + rebels + reunification, old seeds)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
+ {"name":"  O + shatter + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,shatter,units KV=wbuild:0.5"},
+ {"name":"  O + shatter + units, provinces deciding","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,shatter,units KV=wbuild:0.5"},
+ {"name":"  O + shatter + units + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,shatter,units,truce,nocalc KV=wbuild:0.5"}]}
