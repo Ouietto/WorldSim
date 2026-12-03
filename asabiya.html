@@ -2201,7 +2201,21 @@ function cwPass(){const s=S;for(const id of s.alive){const o=s.pols[id];o.cwC=0;
       if(WRATE){let e=0;for(const [q] of o.nb){const t=s.pols[q];if(!t||!t.alive||o.allies.includes(q)||o.over===q||t.over===id)continue;e=Math.max(e,pw[id]/pw[q])}o.edge=e}
       if(HOLDB){const f=failOf(o);o.hedge=f>0.1?clamp(f*(1.3-courtHand(o,false)),0,0.8):0}}}}
 // small neighbours of a victor weigh submitting (after a capital falls or a war is won outright)
-function bandwagon(o){if(!BANDW||!o||!o.alive||o.kind!=='state')return;const s=S,r=s.r,po=power(o)*(1+Math.max(0,o.mom||0));
+// (opt-in bandmat, knob bandk; Nein 2026-12-03: no hard caps, material conditions) a neighbour submits to a victor when it cannot
+// expect to resist: by the victor's chance of taking its border provinces (the odds its armies reckon, oddsAt), the victor's
+// momentum, the neighbour's own failing (an empty treasury, unpaid troops, a court in crisis: failOf), its cohesion and its ruler's
+// boldness, and the more if it is already at war elsewhere. There is no ratio below which it cannot happen (before: 3 x the power,
+// and at peace with everyone: probe absorb.js found Egypt's realms, at 1.2-2.4 x each other, never submitted after 20 victories a
+// millennium)
+const BANDM=swOn('bandmat');
+function bandwagonM(o){const s=S,w=WD,r=s.r,Uo=Math.pow(strength(o)+1,P.scaleExp);
+  for(const [q] of o.nb){const p=s.pols[q];if(!p||!p.alive||p.kind!=='state'||p.over||p.league!=null||o.enemies.has(q)||o.allies.includes(q)||o.over===q)continue;
+    let pw=0;for(const j of polCells(q))for(let e=w.nbS[j];e<w.nbS[j+1];e++){const i=w.nbA[e];if(i>=0&&s.pol[i]===o.id){const x=oddsAt(o,i,j,Uo);if(x>pw)pw=x}}
+    if(pw<=0)continue;const Rp=p.ruler||{aggr:0.5};
+    const pS=clamp(0.5*knob('bandk')*pw*(0.6+failOf(p))*(1+Math.max(0,o.mom||0))*(1.3-(Rp.aggr??0.5))*(1.2-0.5*(p.S||0))*(p.enemies.size?1.5:1),0,0.6);
+    if(r()<pS){p.over=o.id;p.overY=s.year;o.tribs++;s.bandN=(s.bandN||0)+1;
+      if(p.cells>=15)chron('diplomacy',`Seeing the ${o.full} carry all before it, the ${p.full} sends gifts and accepts its overlordship.`,p.capital,[R_(p),R_(o)],'A realm next to a rising power chose to pay tribute rather than wait its turn.')}}}
+function bandwagon(o){if(!BANDW||!o||!o.alive||o.kind!=='state')return;if(BANDM){bandwagonM(o);return}const s=S,r=s.r,po=power(o)*(1+Math.max(0,o.mom||0));
   for(const [q] of o.nb){const p=s.pols[q];if(!p||!p.alive||p.kind!=='state'||p.over||p.league!=null||o.enemies.has(q)||o.allies.includes(q)||p.enemies.size||o.over===q)continue;
     const pr=po/(power(p)+1);if(pr<3)continue;const Rp=p.ruler||{aggr:0.5};
     if(r()<clamp(0.08*(pr-2),0,0.4)*(1.3-Rp.aggr)){p.over=o.id;p.overY=s.year;o.tribs++;s.bandN=(s.bandN||0)+1;
