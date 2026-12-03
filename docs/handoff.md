@@ -829,6 +829,10 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   in Egypt 5.5-7%, top two never at war.
 - **Run 155 (launched 2026-12-03, region, 24 histories to 200 BCE):** baseline; reference; C (now with odds and school); without
   odds; without school; + shatter; + units; + both; O; O + both; O + both with provinces deciding; O + both + weariness truce.
+- **Probe `egrival.js` with border detail (O + shatter + units, seeds 1-2 to 1000 BCE):** Egypt's two largest realms **border each
+  other in only 5-7% of decades** (other realms or stateless land between them); **the leader is at peace 83-89% of decades** and at
+  war with others in 11-16%; its assaults inside Egypt (543 and 477, mostly the border rule) won 30-35 (6-7%). So the leader rarely
+  fights at all, rarely touches its main rival, and gains little from what it attacks.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
