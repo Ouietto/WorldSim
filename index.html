@@ -3185,6 +3185,32 @@ function generalBreak(o,a){const s=S,w=WD,id=o.id;let c=s.pol[a.at]===id&&a.at!=
   for(const i of take){s.pol[i]=nid;s.integ[i]=Math.min(s.integ[i],0.5)}n.rel=s.rel[c]>=0?s.rel[c]:o.rel;if(GENL)n.ruler.mil=Math.max(milOf(n.ruler),0.7,a.sk??0);n.ruler.comp=Math.max(n.ruler.comp,0.6);
   const war=declareWar([n],[o],`the ${o.base} Civil War`,(o.cA||o.cells)>=40,true);n.cwR=id;s.gBreakN=(s.gBreakN||0)+1;
   if((o.cA||o.cells)>=20)chron('fall',`A victorious general of the ${o.full}, his soldiers unpaid, keeps the provinces his army holds and rules them as his own.`,c,[R_(o),R_(n),RW(war)],'The court could not pay the men who had won its wars.');return true}
+// falling into a state's orbit (opt-in orbit, knob orbk; Nein 2026-12-03: stateless villages come into a state by protection, food,
+// marriage and kinship, trade and prestige, and a history of friendliness; over time they fall into a powerful neighbour's orbit,
+// closer and closer, economically, socially, culturally. Probes odds.js and absorb.js: Egypt's realms spent their effort on dense
+// stateless villages that held out against nearly every assault, and stateless land had no other way into a state). Each year each
+// state beside a stateless province pulls on it: protection (raiders about, against the state's armies within reach; noorbprot),
+// food (the village's hunger against the state's surplus; noorbfood), kinship (tongue family and faith; noorbkin), trade (caravans
+// across the border; noorbtrade), prestige (the state's people against the village's, and its age; noorbprest), all scaled by the
+// court's reach and lessened by a recent assault from that state (fading over about 40 years). The strongest pull deepens the
+// village's orbit, against its own solidarity; another state's pull must first let the old orbit fade. The deeper the orbit, the
+// likelier the village joins, already partly bound
+const ORBIT=swOn('orbit'),ORBP=ORBIT&&!swOn('noorbprot'),ORBF=ORBIT&&!swOn('noorbfood'),ORBK=ORBIT&&!swOn('noorbkin'),ORBT=ORBIT&&!swOn('noorbtrade'),ORBS=ORBIT&&!swOn('noorbprest');
+function orbitPass(){const s=S,w=WD,r=s.r,y=s.year;if(!s.orb){s.orb=new Float32Array(N);s.orbBy=new Int32Array(N)}if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}
+  for(const i of w.landIdx){if(s.pol[i]||s.pop[i]<1){if(s.orb[i]){s.orb[i]=0;s.orbBy[i]=0}continue}
+    let best=0,bq=0,bj=-1;
+    for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(!o||!o.alive||o.kind!=='state')continue;
+      const reach=Math.exp(-dd(j)/(o.h||6)),thr=Math.min(1,(s.thr?s.thr[i]:0)+(s.raidC&&y-s.raidC[i]<20?0.5:0)),
+        prot=ORBP?thr*Math.min(1,coverAt(o,j)):0,hung=clamp(2*(s.pop[i]/(s.K[i]+1)-0.9),0,1),food=ORBF?hung*clamp(1.1-(o.press??1),0,1):0,
+        ei=s.eth[i],kin=ORBK?((ei>=0&&o.core>=0&&(ei===o.core||ethDist(ei,o.core)<=0.22))?0.6:0)+((s.rel[i]>=0&&s.rel[i]===o.rel)?0.4:0):0,
+        trade=ORBT?Math.min(1,s.car[i]+s.car[j]):0,prest=ORBS?Math.min(1,o.pop/(20*(s.pop[i]+1)))*Math.min(1,(y-o.born)/200):0,
+        friend=s.hostBy[i]===q?1-Math.exp(-(y-s.hostY[i])/40):1,
+        pull=reach*friend*(0.3*prot+0.25*food+0.2*kin+0.15*trade+0.1*prest);
+      if(pull>best){best=pull;bq=q;bj=j}}
+    if(!bq){if(s.orb[i])s.orb[i]*=0.99;continue}
+    if(s.orbBy[i]!==bq){if(s.orb[i]>0.05){s.orb[i]*=0.95;continue}s.orbBy[i]=bq;s.orb[i]=0}
+    s.orb[i]+=0.02*knob('orbk')*best*(1-0.7*s.s[i])*(1-s.orb[i])-0.01*s.orb[i];
+    rk(i);if(r()<0.05*s.orb[i]*s.orb[i]){s.pol[i]=bq;s.taken[i]=y;s.integ[i]=0.3+0.4*s.orb[i];s.dist[i]=Math.min(65534,s.dist[bj]+stepCost(bj,i));s.orb[i]=0;s.orbBy[i]=0;s.orbN=(s.orbN||0)+1}}}
 function armyYear(){const s=S,y=s.year,r=s.r;
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='state')continue;const A=armiesOf(o);let top=0;for(let k=1;k<5;k++)if(o.cmdW[k]>o.cmdW[top])top=k;o.aimM=CMD_AIM[top]*(1+0.5*Math.min(1,o.owed||0));o.cmdTop=top;
     const T=[];if(o.lostAt!=null&&y-o.lostY<=5&&s.pol[o.lostAt]!==undefined)T.push(o.lostAt);if(o.hot)for(const h of o.hot)T.push(h);
@@ -3230,6 +3256,7 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 const hReach=(o,d)=>o.kind==='horde'&&!swOn('nohreach')?Math.exp(-d/o.h*Math.pow(1-clamp(o.S,0,1),2)*4):Math.exp(-d/o.h);
 function attack(o,i,j,sea){
   const s=S,w=WD,q=s.pol[j];
+  if(ORBIT&&!q&&o.kind==='state'){if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}s.hostBy[j]=o.id;s.hostY[j]=s.year}
   const di=dd(i);
   let Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i,1)*hReach(o,di);
   // (switch nosupply) a horde lives off its herds: striking out of farmland, far from grass, it has little to feed its horses on
@@ -4223,7 +4250,7 @@ function* stepG(){
   if(FD>1){if(hv)for(let k=0;k<3;k++){rsd('tech'+k);techStep(0,1);yield}}
   else{const k=ymod(s.year,3);rsd('tech');techStep(k===0?0:k===1?0.34:0.67,k===0?0.34:k===1?0.67:1);yield}   // yearly clock; a third of the land each year, so each province is still visited once in three years at the same cost
   if(hv){rsd('disease');disease()}if(ymod(s.year,10)===5){rsd('pool');poolPass()}if(ymod(s.year,10)===7){rsd('caravan');caravanPass()}yield;
-  if(hv)yield* politicsG();if(fieldOn()&&s.alive.length){rsd('army');armyYear();if(CAMP){rsd('camp');campaignPass()}}
+  if(hv)yield* politicsG();if(fieldOn()&&s.alive.length){rsd('army');armyYear();if(CAMP){rsd('camp');campaignPass()}}if(ORBIT&&s.alive.length){rsd('orbit');orbitPass()}
   rsd('rally');rallyPass();if(armyOn()){rsd('band');bandWars(1)}if(ymod(s.year,10)===3&&goodsOn()&&s.alive.length){rsd('goods');goodsPass()}if(ymod(s.year,10)===6&&slaveOn()&&s.alive.length){rsd('slave');slavePass()}if(ymod(s.year,10)===8&&worksOn()&&s.alive.length){rsd('road');roadPass()}if(hv){rsd('front');frontierPass()}
   if(s.year%20===0){yield;rsd('eth');ethPass(true);yield;rsd('rel');relPass()}
   if(ymod(s.year,10)===3){rsd('crop');cropPass();yield}
