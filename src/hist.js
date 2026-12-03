@@ -1355,6 +1355,13 @@ function polCells(id){const s=S,out=[];for(const i of WD.landIdx)if(s.pol[i]===i
 // - nodefect: a court that is losing sees more provinces rise; a rebel that is losing sees its provinces go back to the court,
 //   the more where the court's armies are near (the brake on the cascade: a court that wins a few battles can roll a rising back)
 // - nocarcass: officials of a side that is losing take what they can while they can (corruption rises with lost momentum)
+// (opt-in shatter; swarm 2026-12-03) the confederation-style break-up (60% rising, no loyal core) is for realms that truly shatter,
+// size 80 and more; a crisis in a smaller realm is an ordinary civil war. Since crises count provinces (nodepth), any realm of 27
+// provinces counted as size 40 and broke this way: Egypt cut into thirds whenever it unified
+// (opt-in units; swarm 2026-12-03) size counted in provinces and people where it means lords, rivals or gains: a realm's size is its
+// area after the yearly tally (o.cells), so in a narrow crowded valley wars could never count as won (2 area units = 8-16 Nile
+// provinces), a capital taken rarely ended a rival with more area but fewer people, and the lords' rules (15 area units) never ran
+const SHATTER=swOn('shatter'),UNITS=swOn('units');
 const FAULT=swOn('fault'),FSEED=FAULT&&!swOn('nofaultseed'),FVAC=FAULT&&!swOn('novacuum'),FCUT=FAULT&&!swOn('nocutoff'),FREACH=FAULT&&!swOn('nofaultreach'),
   SWING=FAULT&&!swOn('noswing'),DEFECT=FAULT&&!swOn('nodefect'),CARC=FAULT&&!swOn('nocarcass');
 // war weariness and the calculated truce (opt-in truce; Nein 2026-11-25: wars can become a slog; a weary, war-torn people wants
@@ -1689,7 +1696,7 @@ function kmB(i,j){const w=WD,a=w.lat[i],b=w.lat[j];let dl=(w.cxA[i]-w.cxA[j])/W*
   const h=Math.sin((a-b)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin(dl/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}
 function cmdPick(o,first){const cwt=o.cmdW,r=S.r;if(first){let b=0;for(let k=1;k<5;k++)if(cwt[k]>cwt[b])b=k;return b}let t=0;for(const x of cwt)t+=x;let u=r()*t;for(let k=0;k<5;k++){u-=cwt[k];if(u<=0)return k}return 0}
 function armiesOf(o){if(!o.cmdW){const E=S.eths[o.core],rl=o.rel>=0&&S.rels[o.rel]?S.rels[o.rel].cent||0:0;o.cmdW=E&&E.cmdW?E.cmdW.slice():[1,1,0.4+rl,0.3,1.5];o.arm=[]}
-  const n=RAISE&&o.kind==='state'?armyNeed(o):1+Math.min(3,Math.floor((o.cA||o.cells)/40));while(o.arm.length<n)o.arm.push({at:o.capital,cmd:cmdPick(o,o.arm.length===0),eta:0,w:0,l:0});
+  const n=RAISE&&o.kind==='state'?armyNeed(o):1+Math.min(3,Math.floor((o.cA||o.cells)/40));while(o.arm.length<n)o.arm.push({at:o.capital,cmd:cmdPick(o,o.arm.length===0),eta:0,w:0,l:0,sk:MSCH?clamp(milSchool(o)+0.15*gauss(S.r),0.05,0.95):undefined});
   if(o.arm.length>n)o.arm.length=n;return o.arm}
 function localForce(o,i){const A=o.arm;if(!A||!A.length)return 1;const y=S.year;let f=0.3;for(const a of A){const m=a.cmd===0?(GENL?Math.max(0.3,1.05+0.9*knob('gen')*(milOf(o.ruler)-0.5)):0.9+0.4*o.ruler.comp):CMD_M[a.cmd]*(LEARN?1+0.9*knob('gen')*((a.sk??0.5)-0.5):1)*(HOLDB&&o.hedge?1-0.5*o.hedge:1);f+=0.7/A.length*(a.eta>y?0.3:1)*m*Math.exp(-kmB(i,a.at)/600)}return f*(LEARN?1+0.25*(o.vet||0):1)*(MOM?1+0.3*(o.mom||0):1)*(RISE?cwForce(o,i):1)}
 function armyCredit(o,i,win){const A=o.arm;if(!A)return;let b=null,bd=800;for(const a of A){const d=kmB(i,a.at);if(d<bd){bd=d;b=a}}if(!b)return;
@@ -1719,6 +1726,16 @@ const CAMP=swOn('campaign'),RAISE=CAMP&&!swOn('noraise'),ACOST=CAMP&&!swOn('noar
 // - nobreakaway: a general who has won, stands far from a weak court and whose men are owed pay may carve out a realm of the
 //   provinces around his army, which the court then fights as a civil war (knob abreak)
 const menOf=o=>0.25*(o.pop||0)*(o.coord??1);
+// (Nein 2026-12-03, after the swarm and probe egrival.js: Egypt's realms assaulted at 2-4% success, armies striking the most valuable
+// targets whatever the odds; and generals' skill should grow with war, some born good, but rest on their society)
+// - nocampodds: an army weighs each target by its chance of taking it, as its court reckons the odds, and waits when none is worth it
+// - nomilschool: a new general is drawn about his society's school of war, which rises with the realm's veteran core, its written
+//   memory and its recent years at war; generals learn in battle (nolearn), drift back toward the school in peace, and are replaced
+//   (death, retirement) about every 25 years
+const CODDS=CAMP&&!swOn('nocampodds'),MSCH=CAMP&&!swOn('nomilschool');
+const milSchool=o=>{const info=o.info||{};return clamp(0.25+0.25*(o.vet||0)+0.2*Math.min(1,info.memo||0)+0.3*(o.mexp||0),0.15,0.85)};
+function oddsAt(o,i,j,Uo){const Ua=Uo*(0.5*o.S+0.5*S.s[i])*milAt(i,1)*hReach(o,dd(i))*(fieldOn()?localForce(o,i):1),Ud=defense(j),x=Ua/(Ud+1e-9);
+  return clamp(((x-1)/(x+1))*1.6+0.1,0,0.92)}
 function armyNeed(o){const s=S;let f=o.enemies.size;if(o.raidBy&&s.year-(o.raidY||-1e9)<10)f++;
   const byMen=1+Math.floor(menOf(o)/(50000*knob('armym')));return clamp(Math.min(1+f,byMen),1,8)}
 function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
@@ -1727,9 +1744,10 @@ function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
   for(const [p,L] of F){const o=s.pols[p];if(!o.alive||!o.arm||!o.arm.length)continue;rk(p);
     const pay=(1-0.5*Math.min(1,o.owed||0))*((o.treas||0)<-0.3?0.6:1)*(WEARY?1-0.3*Math.min(1,o.wy||0):1),
       will=Math.min(2.5,(o.aggrM||1)*(o.aimM||1)*(o.gate||1)*(1+Math.max(0,o.mom||0)));
+    const Uo=CODDS?Math.pow(strength(o)+1,P.scaleExp):0;
     for(const a of o.arm){if(a.eta>y||!o.alive)continue;const hb=CHOLD&&HOLDB&&a.cmd!==0&&o.hedge?Math.max(0,1-(o.cwC?1:0.5)*o.hedge):1;if(hb<=0)continue;const C=[];let tw=0;
       for(let k=0;k<L.length;k+=2){const i=L[k],j=L[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;if(kmB(i,a.at)>300)continue;
-        const t=s.pols[s.pol[j]];const wt=Math.sqrt(s.pop[j]+100)*(1.3-s.integ[j])/(1+s.fort[j])*(t&&j===t.capital?1.5:1);C.push(i,j,wt);tw+=wt}
+        const t=s.pols[s.pol[j]];let wt=Math.sqrt(s.pop[j]+100)*(1.3-s.integ[j])/(1+s.fort[j])*(t&&j===t.capital?1.5:1);if(CODDS){const pw=oddsAt(o,i,j,Uo);if(pw<0.08)continue;wt*=pw}C.push(i,j,wt);tw+=wt}
       if(!C.length)continue;let n=knob('camp')*pay*will*hb*clamp(Math.sqrt(menOf(o)/o.arm.length/50000),0.5,2);let m=Math.floor(n)+(r()<n-Math.floor(n)?1:0);m=Math.min(m,4);
       for(let t=0;t<m;t++){let u=r()*tw,k=0;while(k<C.length-3&&u>C[k+2]){u-=C[k+2];k+=3}const i=C[k],j=C[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;
         const q=s.pol[j],wg=q&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;s.campN=(s.campN||0)+1;
@@ -1761,6 +1779,7 @@ function armyYear(){const s=S,y=s.year,r=s.r;
         else if(GBREAK&&(a.rw||0)>=2&&(a.rw||0)>(a.rl||0)&&dd(a.at)>0.7*(o.h||6)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.05*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
           if(generalBreak(o,a)){A.splice(k,1);k--}}}}
     if(GBREAK)for(const a of A){if(a.rw)a.rw*=0.9;if(a.rl)a.rl*=0.9}
+    if(MSCH)for(const a of A){if(a.cmd===0||r()>=0.04)continue;a.sk=clamp(milSchool(o)+0.15*gauss(r),0.05,0.95);a.rw=0;a.rl=0;a.w=0;a.l=0}
     o.hot=null;o.hotN=0}}
 function strength(o){const rd=rideOf(o);if(o.kind!=='horde'&&armyOn()){const men=(CORL&&o.cor?1-0.3*o.cor*(0.5+(o.nob||0)):1)*0.25*o.pop*(o.coord??1)*Math.min(1.3,o.mpR??1)*(swOn('nogrants')?1:1-0.5*Math.max(0,(o.ineq||0.25)-0.45)*(1-0.7*(o.mon||0)))*(1-(o.slvS||0))*(1+0.8*(o.slvS||0))*(1+0.6*(o.mam||0))*(o.conqDyn&&wingsOn()?1+1.5*(o.hw||0)*(o.sH||0):1)*(1+0.3*craftOf(o.core));return((o.tax||0)*1.6*(moneyOn()?0.7+0.6*(o.mon||0):1)*(CORO&&o.kind==='state'?1-Math.min(0.6,0.6*(o.cor||0)):OVH?1-ovhOf(o):1)+Math.max(0.15*men,men-0.25*(o.garr||0)))*(o.arms??1)*stateMil(o)*(1+0.35*rd)}return o.kind==='horde'?((prestOn()&&o.nomP!=null?o.nomP+0.25*Math.max(0,o.pop-o.nomP):o.pop)*Math.min(1.3,o.mpR??1)+o.loot*3)*(1+0.6*craftOf(o.core))*(loreOn()?(1+0.5*clamp((o.hsM||1)-1,0,0.6))*(0.7+0.9*Math.min(1,rd+0.2*((S.eths[o.core]||{}).lore||0))):0.7+0.9*rd)*(0.8+0.4*(o.prep??0.6))*(1+0.5*clamp(o.prest||0,0,1)):((o.tax||0)*1.6+0.25*o.pop*(o.coord??1)*Math.min(1.3,o.mpR??1))*stateMil(o)*(1+0.35*rd)}
 function power(o){return Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*milAt(o.capital)}
@@ -1864,9 +1883,9 @@ function attack(o,i,j,sea){
     // (noflight) a trading city taken by force loses part of its people and its caravans: merchants and craftsmen leave for kin
     // lands (the Phocaeans before Persia; Tyre's people to Carthage)
     if(FLIGHT&&q&&s.city[j]>=0){const d=s.pols[q],tsh=clamp((d.trade||0)/((d.tax||0)+1),0,1);if(tsh>0.1){displace(j,0.3*tsh,o.id);s.car[j]*=1-0.5*tsh;s.flightN=(s.flightN||0)+1}}
-    if(q){const d=s.pols[q];d.lastBy=o.id;d.shock+=0.004*a;d.mandate=Math.max(0,(d.mandate??1)-0.01*a);const wid=o.enemies.get(q);if(wid!=null){const war=s.wars[wid];if(war.aSet.has(o.id))war.gA+=a;else war.gD+=a;war.lastGain=s.year;
+    if(q){const d=s.pols[q];d.lastBy=o.id;d.shock+=0.004*a;d.mandate=Math.max(0,(d.mandate??1)-0.01*a);const wid=o.enemies.get(q);if(wid!=null){const war=s.wars[wid];if(war.aSet.has(o.id)){war.gA+=a;war.nA=(war.nA||0)+1}else{war.gD+=a;war.nD=(war.nD||0)+1}war.lastGain=s.year;
         if(j===d.capital&&o.kind==='state'&&war.goal==='break'&&war.aSet.has(o.id))breakRealm(o,d,war);
-        else if(j===d.capital&&o.kind==='state'&&(d.cells<=2||d.cells<0.7*o.cells||d.S<0.35))decisive(o,d,war)}}
+        else if(j===d.capital&&o.kind==='state'&&(UNITS?((d.nU||d.cells)<=2||d.pop<0.7*o.pop||d.S<0.35):(d.cells<=2||d.cells<0.7*o.cells||d.S<0.35)))decisive(o,d,war)}}
   }
   if(WEARY&&o.kind==='state'&&!evaded&&q)wearyToll(o,s.pols[q],i,j,win);
   if(RISE&&o.kind==='state'&&!evaded){const dq=q?s.pols[q]:null;if(FLD){learnWar(o,i,win,1-pw4);if(dq&&dq.kind==='state')learnWar(dq,j,!win,pw4)}if(dq)momWar(o,dq,j,win)}
@@ -1900,7 +1919,7 @@ function decisive(o,d,war){
   // annex the whole realm only if the victor can hold it: its monopolies against the loser's own walls, scribes and cohesion;
   // otherwise the loser keeps its own ruler and pays tribute
   const hO=o.hold??0.5,hD=d.kind==='state'?selfHold(d):0.2;
-  const annex=war.goal==='tribute'?false:d.cells<=0.15*o.cells||r()<clamp(0.1+1.1*(hO-0.7*hD)+((kin||idn)?0.2:0),0.05,0.9);
+  const annex=war.goal==='tribute'?false:(UNITS?d.pop<=0.15*o.pop:d.cells<=0.15*o.cells)||r()<clamp(0.1+1.1*(hO-0.7*hD)+((kin||idn)?0.2:0),0.05,0.9);
   const n=d.cells,old=d.full;
   if(annex){for(const i of polCells(d.id)){s.pol[i]=o.id;s.integ[i]=Math.min(s.integ[i],kin?0.4:0.12);s.dist[i]=Math.min(65534,(s.dist[d.capital]<65535?s.dist[d.capital]:4)+s.dist[i])}
     o.conq+=n;o.ruler.conq+=n;d.lastBy=o.id;
@@ -2332,7 +2351,7 @@ function* politicsG(){
     if(VIG&&o.kind==='state'){const cp=o.ruler&&o.ruler.comp!=null?o.ruler.comp:0.5,
         pr=clamp(vigWar(o)+(y-(o.raidY||-1e9)<10?vigRaid(o):0)+0.4*Math.min(1,o.shock||0)+Math.max(0,o.press-0.95),0,1),
         tg=clamp(0.2+0.5*cp+0.6*pr,0,1),v=o.vig??0.8;o.vig=v+(tg>v?0.08:0.006*(1.5-cp))*(tg-v)}
-    if(MOM&&o.mom)o.mom=Math.abs(o.mom)<0.01?0:o.mom*(SWING&&(o.cwC||o.cwR)?0.93:0.85);if(WEARY&&o.kind==='state'){o.wy=clamp((o.wy||0)*0.92+knob('weary')*(REBW?(o.cwR?1+1.5*(1-(o.mandate??1)):o.cwC?0.6:1):1)*(40*(o.dead||0)/(o.pop+1)+(o.enemies.size?0.01:0)),0,1.5);o.dead=0}if(LEARN&&o.vet)o.vet=o.vet<0.005?0:o.vet*0.96;if(LEARN&&o.arm)for(const a of o.arm)if(a.sk!=null&&a.cmd!==0)a.sk+=0.04*(0.5-a.sk);
+    if(MOM&&o.mom)o.mom=Math.abs(o.mom)<0.01?0:o.mom*(SWING&&(o.cwC||o.cwR)?0.93:0.85);if(WEARY&&o.kind==='state'){o.wy=clamp((o.wy||0)*0.92+knob('weary')*(REBW?(o.cwR?1+1.5*(1-(o.mandate??1)):o.cwC?0.6:1):1)*(40*(o.dead||0)/(o.pop+1)+(o.enemies.size?0.01:0)),0,1.5);o.dead=0}if(LEARN&&o.vet)o.vet=o.vet<0.005?0:o.vet*0.96;if(LEARN&&o.arm){const sch=MSCH?milSchool(o):0.5;for(const a of o.arm)if(a.sk!=null&&a.cmd!==0)a.sk+=0.04*(sch-a.sk)}if(MSCH)o.mexp=(o.mexp||0)*0.95+(o.enemies.size?0.05:0);
     o.E=clamp(o.E+(CORR?0.004*corOf(o)*o.E:0)+0.012*o.E*(1-o.press)*(0.8+0.4*comp)*(0.5+(o.ineq==null?0.5:o.ineq))*(VIG&&o.kind==='state'?1.3-0.6*vigOf(o):1),0.004,0.12);
     o.shock*=0.92;
     o.mandate=Math.min(1,o.mandate+0.006);if(REBT&&o.cwR)o.mandate=Math.max(0,o.mandate-0.01);
@@ -2345,7 +2364,7 @@ function* politicsG(){
     // Nile's held many nomes on little land, and could break apart like any other (before, a realm under three cells' area of land
     // could not have a civil war at all, and one under forty could not shatter)
     const nC=DEPTH&&o.kind==='state'&&szF?Math.max(o.cells,1.5*(o.nU||0)):o.cells;
-    if(o.kind==='state'&&nC>=40&&o.psi>2.2&&r()<P.crisis*0.008*(o.psi-2)*isl){o.shock+=0.4;if(nC>=80)chron('fall',`The ${o.full} shatters into rival kingdoms.`,o.capital,[R_(o)],'Driven by '+topCauses(o.why).join(' and ')+'.');civilWar(o,true)}
+    if(o.kind==='state'&&nC>=40&&o.psi>2.2&&r()<P.crisis*0.008*(o.psi-2)*isl){o.shock+=0.4;if(nC>=80)chron('fall',`The ${o.full} shatters into rival kingdoms.`,o.capital,[R_(o)],'Driven by '+topCauses(o.why).join(' and ')+'.');civilWar(o,!SHATTER||nC>=80)}
     else if(nC>=3&&r()<P.crisis*0.0035*o.psi*o.psi*isl){if(o.kind==='horde')hordeBreakup(o);else if(RELEASE&&(o.nU||0)<3)strife(o);else civilWar(o)}
     else if(o.cells>=2&&o.S<(o.island?0.08:0.12)&&r()<0.02)collapse(o);
     if(o.kind==='horde'&&o.cells<=2&&y-o.born>30&&r()<0.03){for(const i of polCells(id)){pol[i]=0}continue}
@@ -2477,17 +2496,17 @@ function* politicsG(){
             if(war.civil&&(D.cA||D.cells)>=15)chron('diplomacy',`Neither the ${D.full} nor the rebels of ${A.base} can win: they make a truce, and each keeps what it holds.`,D.capital,[R_(D),RB(A),RW(war)],'Years of war had bled both sides, and no end was in sight.');
             endWar(war);continue}}}}
     if(PEACE&&aAlive&&dAlive&&!war.civil&&yrs>=2){const A=pols[war.a[0]],D=pols[war.d[0]];
-      if(A.alive&&D.alive&&A.kind==='state'&&D.kind==='state'){const g=(war.gA||0)-(war.gD||0),pr=power(A)/(power(D)+1),dA=dipOf(A),dD=dipOf(D),dip=0.5*(dA+dD),want=Math.max(2,0.15*(D.cA||D.cells));
+      if(A.alive&&D.alive&&A.kind==='state'&&D.kind==='state'){const g=UNITS?(war.nA||0)-(war.nD||0):(war.gA||0)-(war.gD||0),pr=power(A)/(power(D)+1),dA=dipOf(A),dD=dipOf(D),dip=0.5*(dA+dD),want=UNITS?Math.max(2,0.15*(D.nU||D.cells)):Math.max(2,0.15*(D.cA||D.cells));
         let pp=0,kind='';
         if(war.goal==='conquest'&&g>=want&&fresh>=1){pp=0.3;kind='won'}
         else if(g<=-2&&fresh<4){pp=0.15;kind='lostA'}
-        else if(g>=2&&fresh<4&&(war.gA||0)>0.25*(D.cA||D.cells)){pp=0.2;kind='lostD'}
+        else if(g>=2&&fresh<4&&(UNITS?(war.nA||0)>0.25*(D.nU||D.cells):(war.gA||0)>0.25*(D.cA||D.cells))){pp=0.2;kind='lostD'}
         else if(fresh>5){pp=0.1;kind='stale';if(pr>0.6&&pr<1.6){const E1=s.eths[A.core],E2=s.eths[D.core];if(E1)E1.dip=Math.min(1,(E1.dip||0)+0.01);if(E2)E2.dip=Math.min(1,(E2.dip||0)+0.01)}}
         if(kind&&r()<pp*(1+2*dip)){
           // the loser cedes border land next to what it has already lost: a third again of the winner's gains, up to five provinces' worth
           let ced=0;if(kind==='lostD'||kind==='lostA'){const W_=kind==='lostD'?A:D,Lo=kind==='lostD'?D:A,need=Math.min(5,0.3*Math.abs(g));
             if(need>=0.5)for(const i of polCells(Lo.id)){if(ced>=need)break;if(i===Lo.capital||s.city[i]>=0)continue;let adj=false;for(let d2=w.nbS[i];d2<w.nbS[i+1];d2++){const j=w.nbA[d2];if(j>=0&&s.pol[j]===W_.id){adj=true;break}}
-              if(adj){s.pol[i]=W_.id;s.taken[i]=y;s.integ[i]=Math.min(s.integ[i],0.2);ced+=cw(i)}}
+              if(adj){s.pol[i]=W_.id;s.taken[i]=y;s.integ[i]=Math.min(s.integ[i],0.2);ced+=UNITS?1:cw(i)}}
             if(ced>=3&&Lo.maxCells>=25)chron('diplomacy',`The ${Lo.full} sues for peace and cedes ${Math.round(ced)} border provinces to the ${W_.full}.`,Lo.capital,[R_(Lo),R_(W_),RW(war)])}
           war.treaty=dip;const E1=s.eths[A.core],E2=s.eths[D.core];if(E1&&E2){const hi=Math.max(E1.dip||0,E2.dip||0);E1.dip=(E1.dip||0)+0.2*(hi-(E1.dip||0));E2.dip=(E2.dip||0)+0.2*(hi-(E2.dip||0))}
           if(!s.peaceN)s.peaceN={};s.peaceN[kind]=(s.peaceN[kind]||0)+1;endWar(war);continue}}}

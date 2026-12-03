@@ -12,7 +12,7 @@ function colonyPass(){
   for(let i=0;i<N;i++)if(s.colony[i]>0)s.colony[i]*=0.97;
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='state'){o.nob=0;continue}
     if(o.nob==null)o.nob=0;
-    const c=o.capital,real=Math.max(1,o.cells-(o.wasteN||0));
+    const c=o.capital,real=UNITS&&o.nU?Math.max(1,o.nU*(1-(o.wasteN||0)/Math.max(1e-6,o.cells))):Math.max(1,o.cells-(o.wasteN||0));
     // (land for soldiers; Nein 2026-11-11, switch nogrants turns it off) a state that cannot pay its soldiers in money owes them
     // land. The debt (owed) grows with every decade at war, less where wages are paid in coin from a sound treasury; each
     // settlement of veterans on conquered land pays some of it off. A state deep in this debt looks for land to conquer, its
