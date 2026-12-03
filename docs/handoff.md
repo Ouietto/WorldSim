@@ -856,6 +856,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   after talking each through with Nein.
 - **Run 156 (launched 2026-12-03):** baseline; reference; C; C + bandmat; C + units; units without each of its four parts; units with
   the bandwagon test only; bandmat + that test; bandmat + shatter.
+- **Probe `absorb.js` with bandmat (C, seeds 1-2):** Egypt submissions 0.4 a millennium (unchanged), Mesopotamia 4.8-5.2.
+- **Probe `odds.js` (C, seeds 1-2 to 1500 BCE; every assault by a state on another state's province):** Egypt 150 and 188 assaults,
+  **won 45% and 39%**; Mesopotamia 517 and 798, won 26%. Attacker/defender medians: strength^0.8 1.1-1.4, cohesion equal, military
+  equal, reach 0.82-0.88 / 0.82-1.00, armies near 0.48-0.50 each, defender integration 0.75, threat 1.17, rough 1.15 (Mesopotamia
+  1.6), walls 1.00. **State against state, Egypt is not hard to take.** The 2-7% found earlier was the leader's assaults on anyone in
+  Egypt, nearly all on stateless provinces, which resist (rally, dense villages). So Egypt's realms grow slowly because they rarely
+  fight each other (few wars, rarely adjacent) and spend their effort on dense stateless land that holds out; stateless land has no
+  peaceful way into a state.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
