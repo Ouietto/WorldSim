@@ -798,6 +798,15 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   reunification with provinces deciding 2.17 (3 / 3; court falls 117). All within noise of each other (2.04-2.17). Intermediate periods
   0.00-0.02 everywhere. Egypt two thirds 1776-2306 BCE, Akkad 1281-1821. Breakaways and the old-seed package raise turnover to 5 / 4,
   the most yet; holding back does not help; the flood costs a little on top of campaigns.
+- **Probe `egtrans.js` (O, seeds 1-4 to 300 BCE; holder of Egypt by the scorer's rule each decade):** first holder of a third 1720,
+  2280, 2120, 2760 BCE (real about 3100); 2, 5, 5 and 10 changes of holder; decades without a holder after the first: 16, 10, 1 and 0
+  of 271 (0.06, 0.04, 0, 0; real 0.22). Kinds of change: a realm already in Egypt grew 11, a realm from outside Egypt 6, a rebel of the
+  old holder 5. **Gaps came only when the holder fell to its own rebels** (16 and 9 decades in seeds 1 and 2: the old realm gone, the
+  rebel needing a century to gather a third). **Holders mostly held a third to a half of the Nile (0.33-0.60 at the change):** Egypt is
+  chronically split between two or three middling realms, the largest of which nearly always clears a third, so a change of holder
+  needs no gap (seed 4: an Egyptian kingdom and an empire from outside traded the lead five times in 70 years at 0.40-0.53 each).
+  Real Egypt was the opposite: long unification under one court, broken by deep collapses. Next: what stops an Egyptian realm from
+  taking the whole valley once it holds half.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
