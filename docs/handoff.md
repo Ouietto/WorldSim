@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-155 scored, run 156
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-156 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -864,6 +864,12 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   Egypt, nearly all on stateless provinces, which resist (rally, dense villages). So Egypt's realms grow slowly because they rarely
   fight each other (few wars, rarely adjacent) and spend their effort on dense stateless land that holds out; stateless land has no
   peaceful way into a state.
+- **Run 156 result (77f44a93, error):** C 36.7% / 2.00 ▲ (reproduces run 155); C + bandmat 2.11; C + units 27.2% (▼) / 2.35; units
+  without war gains in provinces 2.12 ▲, without capital capture by people 2.25, without the lords on provinces 2.27, without the
+  bandwagon test in provinces 2.39; units with the bandwagon test only 2.12; bandmat + that test 2.15; bandmat + shatter 2.14.
+  **The part of units that hurts is war gains counted in provinces (`nounitwar` recovers 0.23)**: with Nile provinces counted one by
+  one, wars count as won or lost far sooner and end on terms early. Bandwagon changes do not help (submissions are not the block:
+  probe absorb.js). C stays best; intermediate periods 0.00 everywhere.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
