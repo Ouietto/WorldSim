@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-156 scored, run 157
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-157 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -883,6 +883,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   much of the Nile stayed outside any state through the age of unification, so no realm could hold most of it; orbits only 0.05-0.09
   at the 90th percentile, 69 villages joined in the whole region by 2000 BCE. Rate raised to 0.05.
 - **Run 157 (launched 2026-12-03):** baseline; reference; C; C + orbit at 1, 0.5, 2; orbit without each of its five parts; O + orbit.
+  **Result (8d8213fb, error; Egypt two thirds; Akkad; realms in turn Mesopotamia / Egypt):** C 2.00 (2186; 1706; 4 / 4); C + orbit 2.15
+  (2206; 2011; 4 / 3); at half 2.16 (2036; 1716; 4 / 3); **at double 28.6% / 2.09 (Egypt two thirds 2631 BCE, 38% in band, the earliest
+  yet; Akkad 2511 BCE, real 2300; Mesopotamia a third 3256 BCE, too early; 6 / 4)**; without protection 2.03 (2166; 2081; 5 / 3); without
+  food 2.15; without kinship 2.10; without trade 2.16 (identical to with: caravans in stateless provinces are about 0, the trade part
+  never acts); without prestige 2.08; O + orbit 2.06 (5 / 4, Egypt 71% in band, Persian 25%). Villages joining: 99 (half), 274, 619
+  (double) a millennium; without kinship 97 (kinship carries most of the pull). Intermediate periods 0.00 everywhere. **The orbit at
+  double solves much of the gathering's timing** (Egypt 400 years earlier, Akkad 800 years earlier than C) at equal error; it costs the
+  Assyrian pattern (54% → 13%) and puts Mesopotamia's first third too early. Trade needs another measure (goods ties, not caravans).
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
