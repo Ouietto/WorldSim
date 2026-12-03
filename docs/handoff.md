@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-154 scored, run 155
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-155 scored, no batch
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -833,6 +833,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   other in only 5-7% of decades** (other realms or stateless land between them); **the leader is at peace 83-89% of decades** and at
   war with others in 11-16%; its assaults inside Egypt (543 and 477, mostly the border rule) won 30-35 (6-7%). So the leader rarely
   fights at all, rarely touches its main rival, and gains little from what it attacks.
+- **Run 155 result (493be9f6, error; realms in turn Mesopotamia / Egypt):** reference 2.23 (4 / 3); **C (campaigns without army cost,
+  now with target odds and the school of war) 36.7% / 2.00 ▲ (4 / 4, Egypt 63% in band; Assyrian pattern 54% ▲, 1116 BCE; Persian 25%
+  ▲, 516 BCE): lowest error yet**; without target odds 2.17; **without the school of war 2.24** (the school matters most); C + shatter
+  2.14; **C + units 25.8% (▼) / 2.39; shatter + units 2.47 (units hurts)**; O 2.17; O + shatter + units 2.22; with provinces deciding
+  2.23; + weariness truce 2.27. Intermediate periods 0.00-0.01 everywhere. Egypt two thirds: C 2186 BCE; Akkad: C 1706 BCE (best yet;
+  real 2300). Breakaways 2-4 a millennium. Roads built in 19-24 of 24 histories in every variant (the smoke test's FAIL on roads was
+  chance). Next: which part of `units` hurts (war counts, capital capture, lords), and how Egypt's leader comes to fight at all
+  (at peace 83-89% of decades, rarely bordering its rival).
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
