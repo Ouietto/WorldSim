@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-155 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-155 scored, run 156
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -841,6 +841,21 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   real 2300). Breakaways 2-4 a millennium. Roads built in 19-24 of 24 histories in every variant (the smoke test's FAIL on roads was
   chance). Next: which part of `units` hurts (war counts, capital capture, lords), and how Egypt's leader comes to fight at all
   (at peace 83-89% of decades, rarely bordering its rival).
+- **Probe `absorb.js` (C, seeds 1-3, 3500-1000 BCE, per millennium; Egypt / Mesopotamia):** wars started 25-37 / 64-82; bandwagon calls
+  20-22 / 29-62, **submissions 0-0.4 / 1.6-19.6** (the 3 × power cutoff: Egypt's realms are 1.2-2.4 × each other); became vassals 2.4-7.2
+  / 4.8-10.8; vassals absorbed 0.8-4.4 / 0.8-4.0; joined a league 0-0.8 / 0; stateless provinces taken in 21-27 / 80-105.
+- **`units` split (6a4cd9a2):** `nounitwar`, `nounitcap`, `nounitlord`, `nounitband` (bandwagon after a war won by 8 provinces, not 8 area).
+- **Material bandwagon (0ce72d6e, opt-in `bandmat`, knob `bandk`; Nein 2026-12-03: judge it by material conditions, no hard caps):**
+  `bandwagonM`: for each neighbour (state, not vassal, not in a league, not allied, not at war with the victor; at war elsewhere
+  allowed, × 1.5), submits at clamp(0.5 × bandk × pw × (0.6 + failOf) × (1 + momentum) × (1.3 − its ruler's aggression) × (1.2 − 0.5
+  cohesion), 0, 0.6), pw = the victor's best odds on its border provinces (`oddsAt`). Fingerprint unchanged.
+- **Audit of fixed gates (docs/gates-audit.md; two sub-agents, Nein asked what else is still hardcoded):** about 20 consequential
+  gates (crisis outcome by size class, collapse cutoff, capital capture, war goal by label and coin, war and tribute ratios, fixed
+  peace chances and truces, vassal calendar and ratio, step in failOf, claims only for Kingdoms and Empires, the lords' area floor and
+  12% flip, leagues only for City-states, confederation calendars, ...) and a dozen lesser. To be replaced in themed, opt-in batches
+  after talking each through with Nein.
+- **Run 156 (launched 2026-12-03):** baseline; reference; C; C + bandmat; C + units; units without each of its four parts; units with
+  the bandwagon test only; bandmat + that test; bandmat + shatter.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:

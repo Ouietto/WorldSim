@@ -1,13 +1,13 @@
 {"seeds":"1-24","end":-200,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"baseline","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal"},
  {"name":"best + corruption + intelligence (reference)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel KV=wbuild:0.5"},
- {"name":"C (campaigns, no army cost; now with target odds and the school of war)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
- {"name":"  C without target odds","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nocampodds KV=wbuild:0.5"},
- {"name":"  C without the school of war","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,nomilschool KV=wbuild:0.5"},
- {"name":"  C + shatter","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,shatter KV=wbuild:0.5"},
+ {"name":"C (campaigns, no army cost, odds, school)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
+ {"name":"  C + material bandwagon","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,bandmat KV=wbuild:0.5"},
  {"name":"  C + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units KV=wbuild:0.5"},
- {"name":"  C + shatter + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,shatter,units KV=wbuild:0.5"},
- {"name":"O (C + fault + rebels + reunification, old seeds)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed KV=wbuild:0.5"},
- {"name":"  O + shatter + units","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,shatter,units KV=wbuild:0.5"},
- {"name":"  O + shatter + units, provinces deciding","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,shatter,units KV=wbuild:0.5"},
- {"name":"  O + shatter + units + weariness truce","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,shatter,units,truce,nocalc KV=wbuild:0.5"}]}
+ {"name":"    without war gains in provinces","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units,nounitwar KV=wbuild:0.5"},
+ {"name":"    without capital capture by people","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units,nounitcap KV=wbuild:0.5"},
+ {"name":"    without the lords on provinces","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units,nounitlord KV=wbuild:0.5"},
+ {"name":"    without the bandwagon test in provinces","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units,nounitband KV=wbuild:0.5"},
+ {"name":"  C + units, the bandwagon test only","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,units,nounitwar,nounitcap,nounitlord KV=wbuild:0.5"},
+ {"name":"  C + material bandwagon + bandwagon test in provinces","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,bandmat,units,nounitwar,nounitcap,nounitlord KV=wbuild:0.5"},
+ {"name":"  C + material bandwagon + shatter","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,bandmat,shatter KV=wbuild:0.5"}]}
