@@ -3209,7 +3209,10 @@ function orbitPass(){const s=S,w=WD,r=s.r,y=s.year;if(!s.orb){s.orb=new Float32A
       if(pull>best){best=pull;bq=q;bj=j}}
     if(!bq){if(s.orb[i])s.orb[i]*=0.99;continue}
     if(s.orbBy[i]!==bq){if(s.orb[i]>0.05){s.orb[i]*=0.95;continue}s.orbBy[i]=bq;s.orb[i]=0}
-    s.orb[i]+=0.02*knob('orbk')*best*(1-0.7*s.s[i])*(1-s.orb[i])-0.01*s.orb[i];
+    // (probe 2026-12-03: at 0.02 orbits reached 0.05-0.09 (p90), 69 villages joined in the whole region by 2000 BCE, and a third of
+    // Egypt's people were still stateless at 3000 BCE) a strongly pulled village reaches an orbit of about a half, joining in one
+    // or two centuries
+    s.orb[i]+=0.05*knob('orbk')*best*(1-0.7*s.s[i])*(1-s.orb[i])-0.01*s.orb[i];
     rk(i);if(r()<0.05*s.orb[i]*s.orb[i]){s.pol[i]=bq;s.taken[i]=y;s.integ[i]=0.3+0.4*s.orb[i];s.dist[i]=Math.min(65534,s.dist[bj]+stepCost(bj,i));s.orb[i]=0;s.orbBy[i]=0;s.orbN=(s.orbN||0)+1}}}
 function armyYear(){const s=S,y=s.year,r=s.r;
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='state')continue;const A=armiesOf(o);let top=0;for(let k=1;k<5;k++)if(o.cmdW[k]>o.cmdW[top])top=k;o.aimM=CMD_AIM[top]*(1+0.5*Math.min(1,o.owed||0));o.cmdTop=top;

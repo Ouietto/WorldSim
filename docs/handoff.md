@@ -7,7 +7,7 @@ compressed version: where things are, how to work, what is done, what is next.
 
 ## Where things are
 
-- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-156 scored, no batch
+- Repo **Ouietto/WorldSim**, working branch **`claude/rebuild-from-v052`** (last commit see git log; runs 126-156 scored, run 157
   running; best region set-up by error: `SW=nowinrain,noardfal,works,rise,nojudge KV=wbuild:0.5` (run 142, error 2.16); with
   `corrupt` added, turnover 4 realms in Mesopotamia and Egypt at error 2.22 (run 143); next: corruption phase 2 (intelligence)
   per `claude/corruption-plan.md`; step 4d (six pieces), the NaN fix, threat cohesion (not adopted), old regime vs upstarts, the newborn-tax bug and
@@ -870,6 +870,19 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   **The part of units that hurts is war gains counted in provinces (`nounitwar` recovers 0.23)**: with Nile provinces counted one by
   one, wars count as won or lost far sooner and end on terms early. Bandwagon changes do not help (submissions are not the block:
   probe absorb.js). C stays best; intermediate periods 0.00 everywhere.
+- **Falling into a state's orbit (cce6a5f6, opt-in `orbit`, knob `orbk`; Nein 2026-12-03: stateless villages come in by protection,
+  food, marriage and kinship, trade, prestige and a history of friendliness, falling over time into a powerful neighbour's orbit).**
+  `orbitPass` (yearly, rsd 'orbit'): for each peopled stateless province, each neighbouring state pulls reach × friendliness × (0.3 ×
+  protection + 0.25 × food + 0.2 × kin + 0.15 × trade + 0.1 × prestige), each part with an off switch (`noorbprot`, `noorbfood`,
+  `noorbkin`, `noorbtrade`, `noorbprest`): protection = raid threat × min(1, the state's armies within reach); food = the village's hunger ×
+  (1.1 − the state's pressure); kin = 0.6 same tongue family + 0.4 same faith; trade = caravans on both sides; prestige = min(1, state
+  people / 20 village people) × min(1, age / 200); friendliness = 1 − exp(−years since that state last assaulted it / 40) (`hostBy`).
+  The strongest pull deepens s.orb: + rate × orbk × pull × (1 − 0.7 solidarity) × (1 − orb) − 0.01 orb; another state's pull waits for
+  the old orbit to fall under 0.05; joins at 0.05 × orb² a year with integration 0.3 + 0.4 orb (`ev.orbit`). Fingerprint unchanged; smoke
+  test passed. **Probe (seed 1, C + orbit at rate 0.02): Egypt's people stateless 60% (4000 BCE), 45% (3500), 36% (3000), 13% (2000)**:
+  much of the Nile stayed outside any state through the age of unification, so no realm could hold most of it; orbits only 0.05-0.09
+  at the 90th percentile, 69 villages joined in the whole region by 2000 BCE. Rate raised to 0.05.
+- **Run 157 (launched 2026-12-03):** baseline; reference; C; C + orbit at 1, 0.5, 2; orbit without each of its five parts; O + orbit.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
