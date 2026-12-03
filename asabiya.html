@@ -2770,7 +2770,10 @@ function polCells(id){const s=S,out=[];for(const i of WD.landIdx)if(s.pol[i]===i
 // (opt-in units; swarm 2026-12-03) size counted in provinces and people where it means lords, rivals or gains: a realm's size is its
 // area after the yearly tally (o.cells), so in a narrow crowded valley wars could never count as won (2 area units = 8-16 Nile
 // provinces), a capital taken rarely ended a rival with more area but fewer people, and the lords' rules (15 area units) never ran
-const SHATTER=swOn('shatter'),UNITS=swOn('units');
+// (run 155: units as a whole cost error, 2.39 against 2.00) its parts, each with an off switch: nounitwar (war gains, peace, cession),
+// nounitcap (a capital taken, annexation), nounitlord (the lords' rules in society.js), nounitband (a war won by 8 counts in provinces
+// for bandwagoning, instead of 8 area units, about 30 Nile provinces)
+const SHATTER=swOn('shatter'),UNITS=swOn('units'),UW=UNITS&&!swOn('nounitwar'),UC=UNITS&&!swOn('nounitcap'),UL=UNITS&&!swOn('nounitlord'),UB=UNITS&&!swOn('nounitband');
 const FAULT=swOn('fault'),FSEED=FAULT&&!swOn('nofaultseed'),FVAC=FAULT&&!swOn('novacuum'),FCUT=FAULT&&!swOn('nocutoff'),FREACH=FAULT&&!swOn('nofaultreach'),
   SWING=FAULT&&!swOn('noswing'),DEFECT=FAULT&&!swOn('nodefect'),CARC=FAULT&&!swOn('nocarcass');
 // war weariness and the calculated truce (opt-in truce; Nein 2026-11-25: wars can become a slog; a weary, war-torn people wants
@@ -3294,7 +3297,7 @@ function attack(o,i,j,sea){
     if(FLIGHT&&q&&s.city[j]>=0){const d=s.pols[q],tsh=clamp((d.trade||0)/((d.tax||0)+1),0,1);if(tsh>0.1){displace(j,0.3*tsh,o.id);s.car[j]*=1-0.5*tsh;s.flightN=(s.flightN||0)+1}}
     if(q){const d=s.pols[q];d.lastBy=o.id;d.shock+=0.004*a;d.mandate=Math.max(0,(d.mandate??1)-0.01*a);const wid=o.enemies.get(q);if(wid!=null){const war=s.wars[wid];if(war.aSet.has(o.id)){war.gA+=a;war.nA=(war.nA||0)+1}else{war.gD+=a;war.nD=(war.nD||0)+1}war.lastGain=s.year;
         if(j===d.capital&&o.kind==='state'&&war.goal==='break'&&war.aSet.has(o.id))breakRealm(o,d,war);
-        else if(j===d.capital&&o.kind==='state'&&(UNITS?((d.nU||d.cells)<=2||d.pop<0.7*o.pop||d.S<0.35):(d.cells<=2||d.cells<0.7*o.cells||d.S<0.35)))decisive(o,d,war)}}
+        else if(j===d.capital&&o.kind==='state'&&(UC?((d.nU||d.cells)<=2||d.pop<0.7*o.pop||d.S<0.35):(d.cells<=2||d.cells<0.7*o.cells||d.S<0.35)))decisive(o,d,war)}}
   }
   if(WEARY&&o.kind==='state'&&!evaded&&q)wearyToll(o,s.pols[q],i,j,win);
   if(RISE&&o.kind==='state'&&!evaded){const dq=q?s.pols[q]:null;if(FLD){learnWar(o,i,win,1-pw4);if(dq&&dq.kind==='state')learnWar(dq,j,!win,pw4)}if(dq)momWar(o,dq,j,win)}
@@ -3328,7 +3331,7 @@ function decisive(o,d,war){
   // annex the whole realm only if the victor can hold it: its monopolies against the loser's own walls, scribes and cohesion;
   // otherwise the loser keeps its own ruler and pays tribute
   const hO=o.hold??0.5,hD=d.kind==='state'?selfHold(d):0.2;
-  const annex=war.goal==='tribute'?false:(UNITS?d.pop<=0.15*o.pop:d.cells<=0.15*o.cells)||r()<clamp(0.1+1.1*(hO-0.7*hD)+((kin||idn)?0.2:0),0.05,0.9);
+  const annex=war.goal==='tribute'?false:(UC?d.pop<=0.15*o.pop:d.cells<=0.15*o.cells)||r()<clamp(0.1+1.1*(hO-0.7*hD)+((kin||idn)?0.2:0),0.05,0.9);
   const n=d.cells,old=d.full;
   if(annex){for(const i of polCells(d.id)){s.pol[i]=o.id;s.integ[i]=Math.min(s.integ[i],kin?0.4:0.12);s.dist[i]=Math.min(65534,(s.dist[d.capital]<65535?s.dist[d.capital]:4)+s.dist[i])}
     o.conq+=n;o.ruler.conq+=n;d.lastBy=o.id;
@@ -3423,7 +3426,7 @@ function endWar(war){
     if(J.k[0])L[0]=clamp(L[0]*up(0),0.3,2);if(J.k[1])L[1]=clamp(L[1]*up(or>0?1.5*Math.min(0,td):0),0.3,2);if(J.str)L[2]=clamp(L[2]*up(0),0.3,2);s.lessonN=(s.lessonN||0)+1}
   // (nowarrate) a victor over a much weaker enemy need not wait out the whole truce
   if(WRATE&&win&&!war.civil&&win.alive&&win.kind==='state'){const lo=win===A?D:A;if(lo&&lo.alive&&power(win)>2*power(lo)){const tr=war.treaty!=null?Math.round(10+30*war.treaty):25;win.truce.set(lo.id,s.year+Math.round(0.4*tr))}}
-  if(BANDW&&win&&!war.civil&&!war._bw&&Math.abs(war.gA-war.gD)>=8)bandwagon(win);
+  if(BANDW&&win&&!war.civil&&!war._bw&&(UB?Math.abs((war.nA||0)-(war.nD||0)):Math.abs(war.gA-war.gD))>=8)bandwagon(win);
 }
 function affinity(o,p){
   const s=S;let a=0,threat=null;
@@ -3905,17 +3908,17 @@ function* politicsG(){
             if(war.civil&&(D.cA||D.cells)>=15)chron('diplomacy',`Neither the ${D.full} nor the rebels of ${A.base} can win: they make a truce, and each keeps what it holds.`,D.capital,[R_(D),RB(A),RW(war)],'Years of war had bled both sides, and no end was in sight.');
             endWar(war);continue}}}}
     if(PEACE&&aAlive&&dAlive&&!war.civil&&yrs>=2){const A=pols[war.a[0]],D=pols[war.d[0]];
-      if(A.alive&&D.alive&&A.kind==='state'&&D.kind==='state'){const g=UNITS?(war.nA||0)-(war.nD||0):(war.gA||0)-(war.gD||0),pr=power(A)/(power(D)+1),dA=dipOf(A),dD=dipOf(D),dip=0.5*(dA+dD),want=UNITS?Math.max(2,0.15*(D.nU||D.cells)):Math.max(2,0.15*(D.cA||D.cells));
+      if(A.alive&&D.alive&&A.kind==='state'&&D.kind==='state'){const g=UW?(war.nA||0)-(war.nD||0):(war.gA||0)-(war.gD||0),pr=power(A)/(power(D)+1),dA=dipOf(A),dD=dipOf(D),dip=0.5*(dA+dD),want=UW?Math.max(2,0.15*(D.nU||D.cells)):Math.max(2,0.15*(D.cA||D.cells));
         let pp=0,kind='';
         if(war.goal==='conquest'&&g>=want&&fresh>=1){pp=0.3;kind='won'}
         else if(g<=-2&&fresh<4){pp=0.15;kind='lostA'}
-        else if(g>=2&&fresh<4&&(UNITS?(war.nA||0)>0.25*(D.nU||D.cells):(war.gA||0)>0.25*(D.cA||D.cells))){pp=0.2;kind='lostD'}
+        else if(g>=2&&fresh<4&&(UW?(war.nA||0)>0.25*(D.nU||D.cells):(war.gA||0)>0.25*(D.cA||D.cells))){pp=0.2;kind='lostD'}
         else if(fresh>5){pp=0.1;kind='stale';if(pr>0.6&&pr<1.6){const E1=s.eths[A.core],E2=s.eths[D.core];if(E1)E1.dip=Math.min(1,(E1.dip||0)+0.01);if(E2)E2.dip=Math.min(1,(E2.dip||0)+0.01)}}
         if(kind&&r()<pp*(1+2*dip)){
           // the loser cedes border land next to what it has already lost: a third again of the winner's gains, up to five provinces' worth
           let ced=0;if(kind==='lostD'||kind==='lostA'){const W_=kind==='lostD'?A:D,Lo=kind==='lostD'?D:A,need=Math.min(5,0.3*Math.abs(g));
             if(need>=0.5)for(const i of polCells(Lo.id)){if(ced>=need)break;if(i===Lo.capital||s.city[i]>=0)continue;let adj=false;for(let d2=w.nbS[i];d2<w.nbS[i+1];d2++){const j=w.nbA[d2];if(j>=0&&s.pol[j]===W_.id){adj=true;break}}
-              if(adj){s.pol[i]=W_.id;s.taken[i]=y;s.integ[i]=Math.min(s.integ[i],0.2);ced+=UNITS?1:cw(i)}}
+              if(adj){s.pol[i]=W_.id;s.taken[i]=y;s.integ[i]=Math.min(s.integ[i],0.2);ced+=UW?1:cw(i)}}
             if(ced>=3&&Lo.maxCells>=25)chron('diplomacy',`The ${Lo.full} sues for peace and cedes ${Math.round(ced)} border provinces to the ${W_.full}.`,Lo.capital,[R_(Lo),R_(W_),RW(war)])}
           war.treaty=dip;const E1=s.eths[A.core],E2=s.eths[D.core];if(E1&&E2){const hi=Math.max(E1.dip||0,E2.dip||0);E1.dip=(E1.dip||0)+0.2*(hi-(E1.dip||0));E2.dip=(E2.dip||0)+0.2*(hi-(E2.dip||0))}
           if(!s.peaceN)s.peaceN={};s.peaceN[kind]=(s.peaceN[kind]||0)+1;endWar(war);continue}}}
@@ -5478,7 +5481,7 @@ function colonyPass(){
   for(let i=0;i<N;i++)if(s.colony[i]>0)s.colony[i]*=0.97;
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='state'){o.nob=0;continue}
     if(o.nob==null)o.nob=0;
-    const c=o.capital,real=UNITS&&o.nU?Math.max(1,o.nU*(1-(o.wasteN||0)/Math.max(1e-6,o.cells))):Math.max(1,o.cells-(o.wasteN||0));
+    const c=o.capital,real=UL&&o.nU?Math.max(1,o.nU*(1-(o.wasteN||0)/Math.max(1e-6,o.cells))):Math.max(1,o.cells-(o.wasteN||0));
     // (land for soldiers; Nein 2026-11-11, switch nogrants turns it off) a state that cannot pay its soldiers in money owes them
     // land. The debt (owed) grows with every decade at war, less where wages are paid in coin from a sound treasury; each
     // settlement of veterans on conquered land pays some of it off. A state deep in this debt looks for land to conquer, its
