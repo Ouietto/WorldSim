@@ -950,6 +950,20 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
 - **Run 158 (launched 2026-12-04; full world, seeds 1-16 to 1 CE):** full world with the steppe and herding fixes; old (oldsteppe,
   oldherd); pasture; pasture without war choice, migration, follow; pasture at double (pastk 2). Probe (seed 1, pasture alone, before
   the herding fix): largest horde 176 (2500 BCE), 711 (2000), 1684 (1500), 2579 (1000): one seed, no clear change.
+- **Run 158 result (671b57b5; 16 seeds, full world to 1 CE; score / error):** fixed defaults 40.2% / 2.07; old (oldsteppe,
+  oldherd) 42.4 / 2.05 (n.s.); pasture 40.9 / 2.05; without war choice 41.9 / 2.06; without migration 41.1 / 2.08; without follow
+  40.2 / 2.04; at double 41.1 / 2.08 (none significant). **Largest horde (median area units), old → fixed → pasture: at its largest
+  4,562 → 3,855 → 3,840; at 1000 BCE 2,124 → 780 → 288; at 1 CE 1,716 → 298 → 776** (largest state about 450). Per seed the horde at a
+  date swings from 20 to 3,000 in every variant (boom and bust), and every history has a peak of 2,900-5,000. The fixes shrink the
+  hordes at a given date; **nothing tested touches the peak, and pasture has no clear effect.** **Cost of the herding fix: the horse
+  guard broke (first horse 2908 BCE → about 600 BCE; real 3500)**, and with it breakthroughs 6.0 → 2.0 a millennium, frontier
+  archers at 1 CE 73% → 38%, eastern steppe united 57% → 21%. Population at 3000 BCE improved (63 → 59M, in band 31% → 75%).
+- **Probe `horse2.js` (seed 1, herding fix):** wild-horse country with herders: 60-95 E from 5500 BCE (39 provinces, 100 by 4000),
+  east of 95 E from 3000 BCE; west of 60 E (mild winters) from 7000 BCE. Best taming progress 0.0023 a decade (needs 1): about 4,300
+  years from the herders' arrival. Before, China's pig farmers carried herding from 7500 BCE and the Liao tamed it after about 4,500
+  years. Real: herders on the Pontic-Caspian steppe about 4800 BCE (Khvalynsk), Botai about 3500, so about 1,300 years: the rate was
+  tuned against the bug. New knob `htame` (horse taming rate, default 1).
+- **Run 159 (launched 2026-12-04; full world, 16 seeds to 1 CE):** fixed defaults; old; htame 2, 3, 4; pasture with htame 3.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

@@ -5128,7 +5128,10 @@ function herdPass(){
     BEASTS.forEach((b,k)=>{if(b.k!=='dog')animRange(s.bA[k],i=>nicheB(k,i),w.bwild[k],b.path!=='commensal',b.vul||0,s.fvB[k],s.nvB[k])})}
   const HDN=!swOn('nohorsedense');
   for(let sp=0;sp<HERDS.length;sp++){const d=s.dom[sp],wild=s.wA?s.wA[sp]:w.wild[sp],Pg=s.domP[sp];
-    const rate=[0.004,0.003,0.0012,0.0015,0.005][sp];
+    // (knob htame, 2026-12-04) the horse's rate: with herding coming only from grazing hearths (oldherd off), herders reach the cold
+    // steppe about 5000 BCE and, at 0.004, tame the horse about 600 BCE (run 158; real 3500); before, China's pig farmers carried
+    // herding and tamed it at the Liao about 2900 BCE
+    const rate=[0.004*knob('htame'),0.003,0.0012,0.0015,0.005][sp];
     // where tame herds are already near, people get animals from neighbours instead of taming their own
     for(const i of L){const wv=wild[i];if(wv<0.2||d[i]>0.05||pEq(i)<500)continue;let near=false;ring(i,6,j=>{if(d[j]>0.05)near=true});if(near){Pg[i]=0;continue}
       const keepers=sp===4?Math.max(s.herd[i],0.6*s.farm[i]):sp===3?Math.max(s.herd[i],0.5):s.herd[i];if(keepers<0.4)continue;

@@ -1,8 +1,7 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"full world (steppe and herding fixes)","env":"WORLD=prov"},
  {"name":"full world, old (oldsteppe, oldherd)","env":"WORLD=prov SW=oldsteppe,oldherd"},
- {"name":"pasture","env":"WORLD=prov SW=pasture"},
- {"name":"  pasture without war choice","env":"WORLD=prov SW=pasture,nopastwar"},
- {"name":"  pasture without migration","env":"WORLD=prov SW=pasture,nopastmig"},
- {"name":"  pasture without follow","env":"WORLD=prov SW=pasture,nopastfollow"},
- {"name":"  pasture at double","env":"WORLD=prov SW=pasture KV=pastk:2"}]}
+ {"name":"horse taming x2","env":"WORLD=prov KV=htame:2"},
+ {"name":"horse taming x3","env":"WORLD=prov KV=htame:3"},
+ {"name":"horse taming x4","env":"WORLD=prov KV=htame:4"},
+ {"name":"pasture, horse taming x3","env":"WORLD=prov SW=pasture KV=htame:3"}]}
