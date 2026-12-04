@@ -5,6 +5,9 @@ grassland or chase food; it looks random. Three read-only sub-agents reviewed (1
 redundancies across the core files, (3) everything added in runs 140-157, which was tested only in the Near East region. Items marked
 **checked** were verified in the code by the main session. Line numbers are approximate.
 
+Status 2026-12-04: **fixed** 9, 10, 19, 20, 21 and the province-size part of 1 (default-changing fixes behind `SW=oldsteppe`; see
+handoff). The rest of A (the steppe redesign) to be talked through with Nein first.
+
 ## A. Why steppe empires grow too fast and too wide (default code)
 
 1. **Herders join a khan almost automatically** (hist.js ~484, switch `khan`, on by default; **checked**). A stateless herding province
@@ -36,11 +39,11 @@ redundancies across the core files, (3) everything added in runs 140-157, which 
 
 ## B. Bugs and inconsistencies in the default code
 
-9. **Dead vassals keep counting** (**checked**, bug): `o.tribs` rises at every submission but falls only when a living vassal is absorbed
+9. **(fixed)** **Dead vassals keep counting** (**checked**, bug): `o.tribs` rises at every submission but falls only when a living vassal is absorbed
    or breaks free; when a vassal dies (hist.js ~2313) its overlord's count stays. Phantom vassals raise the war gate (+0.15 each, up to
    0.5), give a horde's followers full satisfaction for good (sat uses 0.002 × people × tribs: no unrest, clans join at the top rate),
    and push a horde over the 0.15 "thinks in kind" test (taking farmland as subjects).
-10. **Raids by stateless tribes are blamed on the last horde raider** (**checked**, bug): frontierPass sets `o.raidY` but not `o.raidBy`
+10. **(fixed)** **Raids by stateless tribes are blamed on the last horde raider** (**checked**, bug): frontierPass sets `o.raidY` but not `o.raidBy`
     (society.js ~325), so an old horde raider looks recent again: punitive wars against it, mounted archery adopted for it, and states
     made tributary to a horde "worn down by raids" it never made (o.raided also counts tribal raids).
 11. **Tax read before it is scaled**: `o.tax *= o.coord` runs per state inside the yearly loop, so war choices in the same loop see the
@@ -61,12 +64,12 @@ redundancies across the core files, (3) everything added in runs 140-157, which 
 
 ## C. The new features (runs 140-157) in the full world
 
-19. **vacuumPass treats outside backers as rebels** (bug): rivals that joined the rebels' side (novulture) get provinces back to the
+19. **(fixed)** **vacuumPass treats outside backers as rebels** (bug): rivals that joined the rebels' side (novulture) get provinces back to the
     court, and rising provinces can join the foreign backer; the rebel cession can hand provinces to a backer. Fix: rebels only
     (origin.from === court or cwR).
-20. **The breakaway's distance test reads the wrong realm** (likely bug): `dd(a.at)` at a province the enemy now holds measures the
+20. **(fixed)** **The breakaway's distance test reads the wrong realm** (likely bug): `dd(a.at)` at a province the enemy now holds measures the
     enemy's distance. Fix: the general's nearest own province, or km to the capital against reach.
-21. **oddsAt leaves out defender terms attack() applies** (riding on nomad ground ×(1 + 3 riding), cereal yield, ecology, desert,
+21. **(fixed)** **oddsAt leaves out defender terms attack() applies** (riding on nomad ground ×(1 + 3 riding), cereal yield, ecology, desert,
     tsetse, siege supply): on the steppe, campaigns aim at targets they cannot take. Fix: one shared odds function.
 22. **Armies keep marching** (a new target drawn from three random hot provinces each year; an army more than 150 km off marches and
     skips the campaign that year): on long fronts most armies march most years.

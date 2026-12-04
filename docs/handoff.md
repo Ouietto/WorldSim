@@ -15,6 +15,7 @@ compressed version: where things are, how to work, what is done, what is next.
   default region fingerprint now a1a55711e6ff (seed 1 at 2500 BCE) after the 2026-11-27 NaN fixes). Clone at
   `/home/claude/worldsim` (attach with push access first). Build: `python3 src/build.py` (writes index.html; warns about code
   hidden behind end-of-line comments).
+- Steppe: see the full-world audit and the steppe bug fixes below (2026-12-04); default region fingerprint now 9bde0bee2507.
 - Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-04, branch commit 415b7a3d, main 600a85dc: everything
   through run 157, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
   `?sw=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost&kv=wbuild:0.5` (add `orbit` and `,orbk:2` for the orbit).
@@ -892,6 +893,26 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   (double) a millennium; without kinship 97 (kinship carries most of the pull). Intermediate periods 0.00 everywhere. **The orbit at
   double solves much of the gathering's timing** (Egypt 400 years earlier, Akkad 800 years earlier than C) at equal error; it costs the
   Assyrian pattern (54% → 13%) and puts Mesopotamia's first third too early. Trade needs another measure (goods ties, not caravans).
+- **Full-world audit (docs/fullworld-audit.md; Nein 2026-12-04, playing the whole world: steppe empires grow very fast and very
+  wide, and the nomads don't follow the grass).** Three read-only sub-agents (steppe code; inconsistencies; the features of runs
+  140-157 in the full world). **Probe `steppe.js` (seed 1, full world to 1 CE): the largest horde reached 3,782 area units (about 38M
+  km², 1.5× the Mongol Empire at its height) by default, 4,256 with C and 4,439 with C + orbit: the overgrowth is in the old code.**
+  Hordes of 800+ units already in 3000 BCE (Turkmenistan), confederations of 2,000+ units only 5-11 years old, booms and busts; hordes
+  in the taiga and subarctic (central Siberia, Yakutia, Kola; a confederation of 840 units and 2.5M people in northern Canada in 200
+  BCE). Khan joins about 10,000 provinces a run.
+- **Auto playback speed in the page (fb8ab2b7; Nein 2026-12-04: the early game fast, slowing as states form; presentation only):** a
+  sixth speed button, Auto, now the default: flat out (as Max) until the first state, then years per second = 400 / (1 + 4 log10(1 +
+  people in states / 100,000)): about 80 at a million, 45 at ten million, 30 at a hundred million (floor 15). Histories unchanged.
+- **Steppe bug fixes (default-changing; `SW=oldsteppe` restores the old history exactly; region fingerprint now 9bde0bee2507, full
+  world at 7000 BCE unchanged 5c951f093dca):** (1) `o.tribs` is recounted each year as the living vassals (dead vassals kept counting:
+  war gate, the followers' satisfaction, the horde's kin test); (2) raids by stateless tribes (frontierPass) are kept in `o.tRaidY` and
+  no longer refresh the last raiding realm's date (`raidY`, `raidBy`): no punitive wars, riding or tribute for raids a horde never
+  made; "worn down by raids" now needs raids by that horde (`byRaid`); readiness and vigilance read raids of any kind (`anyRaidY`); (3)
+  khan joins (both paths) take the province's size into account (`pF` from the horde's frontier province). Opt-in features, defaults
+  unchanged: vacuum, defection and the rebel cession act only for the court's own rebels (`cwR`), not outside backers; the general's
+  breakaway reads the distance of his realm's province nearest his army (`genSeat`), not the enemy's; the campaign's odds (`oddsAt`)
+  now share the assault's own odds (`assaultOdds`: walls and supply, riders on the steppe, desert, tsetse, kin, schools, tropics,
+  grain, ecology, and mobility; `nooddsfull` for the old). Refactor checked by fingerprint.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:

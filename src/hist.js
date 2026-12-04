@@ -483,7 +483,7 @@ function herdYear(){
   // (yearly; was every second year at twice the chance)
   if(KH){const J=[];for(const i of w.landIdx){if(s.pol[i]||s.pop[i]<1||!(s.past[i]>0.5)||!(w.nomad[i]||w.desert[i]))continue;let bq=0,bv=0,bj=-1;
       for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(o.kind!=='horde'||o.cells<5)continue;const v=prestOn()?0.12*knob('join')*Math.min(1,2*(o.prest||0))*(0.5+(o.sat??0.5)):0.01*knob('join')*(1+3*Math.min(1,o.prest||0))*(0.5+(o.sat??0.5));if(v>bv){bv=v;bq=q;bj=j}}
-      if(bq&&(rk(i),s.r())<1-Math.sqrt(1-Math.min(1,2*bv)))J.push(i,bq,bj)}
+      if(bq){const pj=1-Math.sqrt(1-Math.min(1,2*bv));if((rk(i),s.r())<(OLDST?pj:pF(pj,bj,i)))J.push(i,bq,bj)}}
     for(let k=0;k<J.length;k+=3){const i=J[k];if(s.pol[i])continue;s.pol[i]=J[k+1];s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[J[k+2]]+2);s.khanW=(s.khanW||0)+1}}
   // (switch hunger, with herds; Nein 2026-11-05: hungry herders trade, raid, follow a khan, move or settle) a herding people's hardship
   // is how far its herds stand below a normal year's (none above 0.8 of it, full at 0.2); a clan below its ruin line for five years
@@ -493,7 +493,8 @@ function herdYear(){
     for(const i of L){if(!(s.past[i]>0.5)||s.pop[i]<1||!(w.sH[i]>0.03||w.desert[i])){hg[i]=0;ry[i]=0;continue}
       const v=hs[i],th=0.15+0.2*(((i*2654435761)>>>0)/4294967296);hg[i]=clamp((0.8-v)/0.6,0,1);ry[i]=v<th?Math.min(60000,ry[i]+1):0;
       // (switch khan) hungry clans outside any horde follow the strongest khan next door
-      if(KH&&hg[i]>0.4&&!s.pol[i]&&(rk(N+i),s.r())<0.15){let bq=0,bp=0,bj=-1;for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(q&&s.pols[q].kind==='horde'){const pw=s.pols[q].pop;if(pw>bp){bp=pw;bq=q;bj=j}}}
+      if(KH&&hg[i]>0.4&&!s.pol[i]){const u=(rk(N+i),s.r());let bq=0,bp=0,bj=-1;if(!OLDST||u<0.15)for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(q&&s.pols[q].kind==='horde'){const pw=s.pols[q].pop;if(pw>bp){bp=pw;bq=q;bj=j}}}
+        if(bq&&!OLDST&&u>=pF(0.15,bj,i))bq=0;
         if(bq){s.pol[i]=bq;s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[bj]+2);s.khanJ=(s.khanJ||0)+1}}
       // a clan inside a horde holds on longer before it gives up the herds: the khan's loot and tribute carry it
       if(ry[i]>=(KH&&s.pol[i]&&s.pols[s.pol[i]].kind==='horde'?8:5))settleRuined(i)}}
@@ -1440,7 +1441,7 @@ function vacuumPass(){const s=S,w=WD,r=s.r,y=s.year;
     if(FCUT){reach=new Set([o.capital]);const q=[o.capital];for(let h=0;h<q.length;h++){const c=q[h];for(let e=w.nbS[c];e<w.nbS[c+1];e++){const j=w.nbA[e];if(j>=0&&s.pol[j]===o.id&&!reach.has(j)){reach.add(j);q.push(j)}}}
       for(const i of cells)if(!reach.has(i))s.integ[i]=Math.max(0,s.integ[i]-0.02)}
     // (nodefect) rebels who keep losing lose heart: their provinces beside the court's land go back to it
-    if(DEFECT||DRIFT)for(const k of war.a.slice()){const p=s.pols[k];if(!p||!p.alive||p.kind!=='state')continue;
+    if(DEFECT||DRIFT)for(const k of war.a.slice()){const p=s.pols[k];if(!p||!p.alive||p.kind!=='state'||p.cwR!==o.id)continue;
       const pl=(DEFECT&&(p.mom||0)<-0.15?0.05*(-p.mom):0)+(DRIFT?0.03*knob('drift')*Math.min(1.5,p.wy||0)*(1-(p.mandate??1)):0);if(pl<=0)continue;
       for(const i of polCells(k)){if(i===p.capital)continue;let nb=false;for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j>=0&&s.pol[j]===o.id){nb=true;break}}if(!nb)continue;rk(N+i);
         const cv=coverAt(o,i);
@@ -1449,7 +1450,7 @@ function vacuumPass(){const s=S,w=WD,r=s.r,y=s.year;
     for(const i of cells){if(i===o.capital||s.pol[i]!==o.id)continue;rk(i);
       let cv=coverAt(o,i);if(reach&&!reach.has(i))cv*=0.5;
       if(r()>=0.1*knob('vac')*dp*riseOdds(o,i,cv,mp))continue;
-      let jn=0;for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j<0)continue;const q=s.pol[j];if(q&&q!==o.id&&war.aSet.has(q)&&s.pols[q].alive&&s.pols[q].kind==='state'){jn=q;break}}
+      let jn=0;for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j<0)continue;const q=s.pol[j];if(q&&q!==o.id&&war.aSet.has(q)&&s.pols[q].alive&&s.pols[q].kind==='state'&&s.pols[q].cwR===o.id){jn=q;break}}
       if(jn)s.pol[i]=jn;
       else{const nid=newPolity(i,o,{kind:'state',origin:{type:'rebellion',from:o.id,why:'With the court\'s armies away, its lords rose.'}}),n=s.pols[nid];n.rel=s.rel[i]>=0?s.rel[i]:o.rel;
         war.a.push(nid);war.aSet.add(nid);n.enemies.set(o.id,war.id);o.enemies.set(nid,war.id);n.warsF.push(war.id);n.cwR=o.id}
@@ -1751,8 +1752,10 @@ const menOf=o=>0.25*(o.pop||0)*(o.coord??1);
 //   (death, retirement) about every 25 years
 const CODDS=CAMP&&!swOn('nocampodds'),MSCH=CAMP&&!swOn('nomilschool');
 const milSchool=o=>{const info=o.info||{};return clamp(0.25+0.25*(o.vet||0)+0.2*Math.min(1,info.memo||0)+0.3*(o.mexp||0),0.15,0.85)};
-function oddsAt(o,i,j,Uo){const Ua=Uo*(0.5*o.S+0.5*S.s[i])*milAt(i,1)*hReach(o,dd(i))*(fieldOn()?localForce(o,i):1),Ud=defense(j),x=Ua/(Ud+1e-9);
-  return clamp(((x-1)/(x+1))*1.6+0.1,0,0.92)}
+function oddsAt(o,i,j,Uo){const Ua=Uo*(0.5*o.S+0.5*S.s[i])*milAt(i,1)*hReach(o,dd(i))*(fieldOn()?localForce(o,i):1);
+  if(swOn('nooddsfull')){const x=Ua/(defense(j)+1e-9);return clamp(((x-1)/(x+1))*1.6+0.1,0,0.92)}
+  // the same odds an assault meets (assaultOdds), and the faster side's several looks at them
+  let p=assaultOdds(o,i,j,Ua);if(mobOn()){const q=S.pol[j],dq=q?S.pols[q]:null,mA=mobOf(o,i,j,1),mD=dq?mobOf(dq,j,j):Math.max(rideAtCell(j)*Math.min(1,3*S.horse[j]),0.8*S.camel[j]*WD.desert[j])*openAt(j),dm=clamp((mA-mD)*knob('mob'),-1,1);if(dm>0)p=1-Math.pow(1-p,1+1.5*dm)}return p}
 function armyNeed(o){const s=S;let f=o.enemies.size;if(o.raidBy&&s.year-(o.raidY||-1e9)<10)f++;
   const byMen=1+Math.floor(menOf(o)/(50000*knob('armym')));return clamp(Math.min(1+f,byMen),1,8)}
 function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
@@ -1769,8 +1772,10 @@ function campaignPass(){const s=S,w=WD,r=s.r,y=s.year,F=new Map();
       for(let t=0;t<m;t++){let u=r()*tw,k=0;while(k<C.length-3&&u>C[k+2]){u-=C[k+2];k+=3}const i=C[k],j=C[k+1];if(s.pol[i]!==p||s.pol[j]===p||s.taken[j]===y)continue;
         const q=s.pol[j],wg=q&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;s.campN=(s.campN||0)+1;
         if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id))raid(o,i,j,wg.goal==='captives');else attack(o,i,j,false)}}}}
-function generalBreak(o,a){const s=S,w=WD,id=o.id;let c=s.pol[a.at]===id&&a.at!==o.capital?a.at:-1;
-  if(c<0){let bd=1e9;for(const i of polCells(id)){if(i===o.capital)continue;const d=kmB(i,a.at);if(d<bd){bd=d;c=i}}}if(c<0||dd(c)<0.5*(o.h||6))return false;
+// where a general stands in his own realm: the province he holds, or the realm's province nearest his army (2026-12-04: the test
+// read the distance at the army's own spot, which on enemy land is the enemy's distance from its own court)
+function genSeat(o,a){const s=S,id=o.id;if(s.pol[a.at]===id&&a.at!==o.capital)return a.at;let c=-1,bd=1e9;for(const i of polCells(id)){if(i===o.capital)continue;const d=kmB(i,a.at);if(d<bd){bd=d;c=i}}return c}
+function generalBreak(o,a){const s=S,w=WD,id=o.id;const c=genSeat(o,a);if(c<0||dd(c)<0.5*(o.h||6))return false;
   const take=[c],seen=new Set([c]);for(let h=0;h<take.length;h++){const x=take[h];for(let e=w.nbS[x];e<w.nbS[x+1];e++){const j=w.nbA[e];if(j<0||seen.has(j)||s.pol[j]!==id||j===o.capital)continue;seen.add(j);if(kmB(j,a.at)<=300)take.push(j)}}
   if(take.length<2)return false;const nid=newPolity(c,o,{kind:'state',origin:{type:'rebellion',from:id,why:'A victorious general, his men unpaid, kept the provinces his army held.'}}),n=s.pols[nid];
   for(const i of take){s.pol[i]=nid;s.integ[i]=Math.min(s.integ[i],0.5)}n.rel=s.rel[c]>=0?s.rel[c]:o.rel;if(GENL)n.ruler.mil=Math.max(milOf(n.ruler),0.7,a.sk??0);n.ruler.comp=Math.max(n.ruler.comp,0.6);
@@ -1822,7 +1827,7 @@ function armyYear(){const s=S,y=s.year,r=s.r;
         // the court's own reach, where its hold on the taxes falls below a third (dd > 0.7 h)
         // (probe again: 3 recent wins at more than twice the losses held in 0.8% of army-years, all conditions in 13 of 120,000:
         // about 0.1 breakaways a history) a winning record is more wins than losses lately, at least 2; 5% a year when all hold
-        else if(GBREAK&&(a.rw||0)>=2&&(a.rw||0)>(a.rl||0)&&dd(a.at)>0.7*(o.h||6)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.05*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))){
+        else if(GBREAK&&(a.rw||0)>=2&&(a.rw||0)>(a.rl||0)&&(failOf(o)>=0.15||(o.mandate??1)<0.5||(o.owed||0)>0.2||(o.treas||0)<-0.3)&&r()<0.05*knob('abreak')*(1+3*Math.min(1,o.owed||0))*(1.3-(o.hold??0.5))&&(()=>{const c=genSeat(o,a);return c>=0&&dd(c)>0.7*(o.h||6)})()){
           if(generalBreak(o,a)){A.splice(k,1);k--}}}}
     if(GBREAK)for(const a of A){if(a.rw)a.rw*=0.9;if(a.rl)a.rl*=0.9}
     if(MSCH)for(const a of A){if(a.cmd===0||r()>=0.04)continue;a.sk=clamp(milSchool(o)+0.15*gauss(r),0.05,0.95);a.rw=0;a.rl=0;a.w=0;a.l=0}
@@ -1843,27 +1848,23 @@ function stepCost(i,j){const w=WD,c=w.tcost[j]||2;return w.szF?Math.max(1,Math.r
 // how well it rides (or rides camels in desert), with horses to hand, on open country; forest, hills and forts take it away,
 // roads give foot armies a little. The fight is on the defender's ground.
 const mobOn=()=>!swOn('nomob');
+// (oldsteppe restores the old behaviour, for comparison) three bugs found in the full-world audit, 2026-12-04: dead vassals kept
+// counting for their overlord; raids by stateless tribes made the last horde that raided a realm look recent again; khan joins
+// ignored the size of the province that joined (a large steppe province came over as fast as a small one)
+const OLDST=swOn('oldsteppe');
+// the year of the last raid of any kind, by a realm or by stateless tribes
+const anyRaidY=o=>Math.max(o.raidY||-1e9,o.tRaidY||-1e9);
 const openAt=j=>{const s=S,w=WD;return (1-Math.min(1,s.forest[j]))*(1-0.7*Math.min(1,w.rough[j]))*(1-0.8*Math.min(1,s.fort[j]))};
 function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Math.min(1,3*s.horse[c]);
   return Math.max(rideAtCell(c,off)*hs,0.8*s.camel[c]*w.desert[j])*openAt(j)+(horde?0:0.15*Math.min(1,s.road?s.road[j]:0))}
 // a horde's reach does not fade with distance from the khan's camp while it holds together; a loose one is held only near it
 const hReach=(o,d)=>o.kind==='horde'&&!swOn('nohreach')?Math.exp(-d/o.h*Math.pow(1-clamp(o.S,0,1),2)*4):Math.exp(-d/o.h);
-function attack(o,i,j,sea){
-  const s=S,w=WD,q=s.pol[j];
-  if(ORBIT&&!q&&o.kind==='state'){if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}s.hostBy[j]=o.id;s.hostY[j]=s.year}
-  const di=dd(i);
-  let Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i,1)*hReach(o,di);
-  // (switch nosupply) a horde lives off its herds: striking out of farmland, far from grass, it has little to feed its horses on
-  if(o.kind==='horde'&&!swOn('nosupply')&&!w.nomad[i]&&!w.desert[i])Ua*=0.6+0.4*clamp(s.past[i]/0.5,0,1);const FLD=fieldOn();if(sea&&o.stSl>0)Ua*=1+0.3*Math.min(1,o.stSl/50000);if(FLD&&o.kind==='state'){Ua*=localForce(o,i);if(o.cmdTop===2&&q&&s.pols[q].rel!==o.rel)Ua*=1.2}if(sea){const dq=s.pol[j]?s.pols[s.pol[j]]:null;const nv=x=>x?(0.3+s.nav[x.capital]+0.5*s.ocean[x.capital])*Math.min(1,0.2+2*(x.coastN||0)/Math.max(1,x.cells||0)):0;Ua*=clamp(0.35+0.5*(nv(o)-0.7*nv(dq)),0.15,0.9)}
-  if(!q&&s.pop[j]<1){if(!sea&&s.r()<(o.kind==='horde'?0.15*(0.15+0.85*rideOf(o)):dd(i)<0.45*o.h||s.fort[i]>0.3?0.05:0.005)&&(o.kind!=='horde'||w.nomad[j]||w.desert[j])){s.pol[j]=o.id;s.taken[j]=s.year;s.dist[j]=Math.min(65534,s.dist[i]+stepCost(i,j))}return}
-  // a state does not take land that cannot pay for its own garrison, unless a caravan road runs through it
-  if(!q&&o.kind==='state'&&armyOn()&&s.car[j]<0.3&&!oreWanted(o,j)&&s.pop[j]*s.farm[j]*cerealEff(j)<garrAt(j,0.08,calmOf(o),i)){
-    // (Nein, 2026-11-11) land not worth holding may still be worth raiding for its people: columns go in to take slaves, as Rome's
-    // did in Gaul and Germany. The raided harden against it
-    if(slaveOn()&&s.pop[j]>=500&&!kinBan(o,s.rel[j])&&s.r()<0.3+0.7*(o.ineq||0.25)){const Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i)*Math.exp(-dd(i)/o.h)*(fieldOn()?localForce(o,i):1),Ud=defense(j);
-      if(s.r()<Ua/(Ua+Ud)){const e=s.eth[j];takeCaptives(o,j,0.1);displace(j,0.1,o.id);s.s[j]=Math.min(1,s.s[j]+0.03);s.slvRaid=(s.slvRaid||0)+1;if(e>=0&&s.eths[e])s.eths[e].hard=Math.min(1,(s.eths[e].hard||0)+0.005);
-        if(e>=0&&s.eths[e]&&(o.cA||o.cells)>=25&&s.r()<0.02)chron('war',`The ${o.full} sends columns into the lands of the ${s.eths[e].name} to take slaves.`,j,[R_(o),RE(s.eths[e])])}}
-    return}
+// the odds of one assault from unit i on unit j, before mobility: the defender's ground, walls and supply, kinship, schooling, the
+// tropics, the grain and the ecology. Shared by attack() and by the campaign's and bandwagon's choice of target (oddsAt), which
+// until 2026-12-04 left out every term after defense(), so on the steppe or in the desert campaigns aimed at what they could not take.
+// Ua: the attacker's force at i; AO receives the force after siege supply, the defence and whether the two are kin
+const AO={Ua:0,Ud:0,kin:false};
+function assaultOdds(o,i,j,Ua){const s=S,w=WD,q=s.pol[j];
   let Ud=defense(j);
   if(q&&(s.fort[j]>0.2||j===s.pols[q].capital||s.city[j]>=0))Ua*=siegeSupply(o,i);
   // stateless peoples melt into forest and hills and fight on; with no capital to take there is no single victory. Only gunpowder changes the odds.
@@ -1880,6 +1881,24 @@ function attack(o,i,j,sea){
   const tro=WD.trop[j]>0.5&&WD.trop[o.capital]<0.3?0.45:1;
   const pw2=tro*ub*(kin&&dpol.rel===o.rel?Math.min(0.9,pw*1.15+0.01):pw)*(o.kind==='state'?0.1+0.9*Math.pow(cerealEff(j),1.5):1);
   const eA=ecoD(j,o),pw3=pw2*Math.exp(-P.eco*(o.kind==='horde'?0.4:1.2)*Math.pow(Math.max(0,eA-0.4),1.3));
+  AO.Ua=Ua;AO.Ud=Ud;AO.kin=kin;return pw3}
+function attack(o,i,j,sea){
+  const s=S,w=WD,q=s.pol[j];
+  if(ORBIT&&!q&&o.kind==='state'){if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}s.hostBy[j]=o.id;s.hostY[j]=s.year}
+  const di=dd(i);
+  let Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i,1)*hReach(o,di);
+  // (switch nosupply) a horde lives off its herds: striking out of farmland, far from grass, it has little to feed its horses on
+  if(o.kind==='horde'&&!swOn('nosupply')&&!w.nomad[i]&&!w.desert[i])Ua*=0.6+0.4*clamp(s.past[i]/0.5,0,1);const FLD=fieldOn();if(sea&&o.stSl>0)Ua*=1+0.3*Math.min(1,o.stSl/50000);if(FLD&&o.kind==='state'){Ua*=localForce(o,i);if(o.cmdTop===2&&q&&s.pols[q].rel!==o.rel)Ua*=1.2}if(sea){const dq=s.pol[j]?s.pols[s.pol[j]]:null;const nv=x=>x?(0.3+s.nav[x.capital]+0.5*s.ocean[x.capital])*Math.min(1,0.2+2*(x.coastN||0)/Math.max(1,x.cells||0)):0;Ua*=clamp(0.35+0.5*(nv(o)-0.7*nv(dq)),0.15,0.9)}
+  if(!q&&s.pop[j]<1){if(!sea&&s.r()<(o.kind==='horde'?0.15*(0.15+0.85*rideOf(o)):dd(i)<0.45*o.h||s.fort[i]>0.3?0.05:0.005)&&(o.kind!=='horde'||w.nomad[j]||w.desert[j])){s.pol[j]=o.id;s.taken[j]=s.year;s.dist[j]=Math.min(65534,s.dist[i]+stepCost(i,j))}return}
+  // a state does not take land that cannot pay for its own garrison, unless a caravan road runs through it
+  if(!q&&o.kind==='state'&&armyOn()&&s.car[j]<0.3&&!oreWanted(o,j)&&s.pop[j]*s.farm[j]*cerealEff(j)<garrAt(j,0.08,calmOf(o),i)){
+    // (Nein, 2026-11-11) land not worth holding may still be worth raiding for its people: columns go in to take slaves, as Rome's
+    // did in Gaul and Germany. The raided harden against it
+    if(slaveOn()&&s.pop[j]>=500&&!kinBan(o,s.rel[j])&&s.r()<0.3+0.7*(o.ineq||0.25)){const Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i)*Math.exp(-dd(i)/o.h)*(fieldOn()?localForce(o,i):1),Ud=defense(j);
+      if(s.r()<Ua/(Ua+Ud)){const e=s.eth[j];takeCaptives(o,j,0.1);displace(j,0.1,o.id);s.s[j]=Math.min(1,s.s[j]+0.03);s.slvRaid=(s.slvRaid||0)+1;if(e>=0&&s.eths[e])s.eths[e].hard=Math.min(1,(s.eths[e].hard||0)+0.005);
+        if(e>=0&&s.eths[e]&&(o.cA||o.cells)>=25&&s.r()<0.02)chron('war',`The ${o.full} sends columns into the lands of the ${s.eths[e].name} to take slaves.`,j,[R_(o),RE(s.eths[e])])}}
+    return}
+  const pw3=assaultOdds(o,i,j,Ua);Ua=AO.Ua;const Ud=AO.Ud,kin=AO.kin;
   // mobility: the faster side picks its moment (several looks at the odds), slips away when beaten unless caught, and wears the
   // enemy down even when it cannot take the ground
   let dm=0,pw4=pw3;const MB=mobOn()&&!sea;
@@ -1953,7 +1972,7 @@ function raid(o,i,j,deep){
   const s=S,q=s.pol[j],t=s.pols[q];if(!t||t.over===o.id||t.paysTo===o.id)return;
   const Ua=Math.pow(o.pop+1,0.75)*(0.5*o.S+0.5*s.s[i])*milAt(i),Ud=defense(j);
   if(s.r()<clamp((Ua-Ud*0.6)/(Ua+Ud),0.05,0.9)){
-    if(s.thr)s.thr[j]=Math.min(1,s.thr[j]+0.3);cutAt(j);if(o.kind==='horde'&&t.kind==='state')learnRide(o,j);takeCaptives(o,j,deep?0.15:0.06);if(deep)S.popWar=(S.popWar||0)+1;const taken=s.pop[j]*0.03,a=cw(j);s.pop[j]-=taken;o.loot+=taken*0.5;o.prest=(o.prest||0)+0.01*a;t.shock+=0.012*a;t.raided=(t.raided||0)+a;t.raidY=s.year;t.raidBy=o.id;review(t,'raid');s.raidC[j]=s.year;
+    if(s.thr)s.thr[j]=Math.min(1,s.thr[j]+0.3);cutAt(j);if(o.kind==='horde'&&t.kind==='state')learnRide(o,j);takeCaptives(o,j,deep?0.15:0.06);if(deep)S.popWar=(S.popWar||0)+1;const taken=s.pop[j]*0.03,a=cw(j);s.pop[j]-=taken;o.loot+=taken*0.5;o.prest=(o.prest||0)+0.01*a;t.shock+=0.012*a;t.raided=(t.raided||0)+a;if(!OLDST)t.byRaid=(t.raidBy===o.id?t.byRaid||0:0)+a;t.raidY=s.year;t.raidBy=o.id;review(t,'raid');s.raidC[j]=s.year;
     displace(j,0.04,o.id);
     if(WKR&&s.wk&&s.wk[j]>0.05){const wg=o.enemies&&o.enemies.has(q)?s.wars[o.enemies.get(q)]:null;if(wg&&(wg.goal==='punitive'||o.kind==='horde'))wreck(j,0.3)}
     // a city can be sacked without being held (agreed 2026-11-05)
@@ -2090,8 +2109,8 @@ function diplomacy(){
         if(o.cells>=30&&p.cells>=30){const faith=o.rel>=0&&o.rel===p.rel&&threat&&threat.rel!==o.rel;
           chron('diplomacy',`The ${o.full} and the ${p.full} conclude an alliance${threat?` against the ${threat.full}`:''}${faith?`, brothers in ${s.rels[o.rel].name} against an unbelieving power`:''}${marriage?', sealed by a royal marriage':''}.`,o.capital,threat?[R_(o),R_(p),R_(threat)]:[R_(o),R_(p)])}}}
     if(o.kind==='horde'&&o.cells>=6){for(const [q] of o.nb){const p=pols[q];if(!p||!p.alive||p.kind==='horde'||p.over||o.enemies.has(q)||p.cells<3)continue;
-      if(power(o)>1.3*power(p)&&(p.raided||0)>3&&r()<p5(0.15)){p.over=id;o.tribs++;if(p.cells>=25)chron('diplomacy',`Worn down by raids, the ${p.full} agrees to pay tribute to the ${o.full}.`,p.capital,[R_(p),R_(o)])}}}
-    o.raided=(o.raided||0)*0.8;   // raids remembered over about five years
+      if(power(o)>1.3*power(p)&&(OLDST?(p.raided||0)>3:p.raidBy===id&&(p.byRaid||0)>3)&&r()<p5(0.15)){p.over=id;o.tribs++;if(p.cells>=25)chron('diplomacy',`Worn down by raids, the ${p.full} agrees to pay tribute to the ${o.full}.`,p.capital,[R_(p),R_(o)])}}}
+    o.raided=(o.raided||0)*0.8;if(o.byRaid)o.byRaid*=0.8;   // raids remembered over about five years
     const y=s.year;if(o.over&&!o.overY)o.overY=y;if(!o.over)o.overY=0;
     if(o.over&&o.kind==='state'){const ov=pols[o.over];if(ov&&ov.alive&&ov.kind==='state'&&y-o.overY>40&&power(ov)>3*power(o)&&r()<p5(0.01)*Math.max(0.1,2*(ov.hold??0.5)-selfHold(o))*(s.eths[ov.core]&&s.eths[o.core]&&s.eths[ov.core].fam===s.eths[o.core].fam?2:1)){const n=o.cells,old=o.full;for(const c of polCells(o.id)){s.pol[c]=ov.id;s.integ[c]=Math.max(s.integ[c]*0.6,0.3);s.dist[c]=Math.min(65534,(s.dist[o.capital]<65535?s.dist[o.capital]:0)+s.dist[c]+4)}ov.tribs=Math.max(0,ov.tribs-1);o.over=0;if(n>=10)chron('diplomacy',`The ${ov.full} absorbs its long-time vassal, the ${old}.`,o.capital,[R_(ov),['pol',o.id,old]]);continue}}
     if(o.over){const ov=pols[o.over];if(!ov||!ov.alive||power(o)>power(ov)){if(ov&&ov.alive&&o.cells>=25)chron('diplomacy',`The ${o.full} stops paying tribute to the ${ov.full}.`,o.capital,[R_(o),R_(ov)]);if(ov)ov.tribs=Math.max(0,ov.tribs-1);o.over=0}}
@@ -2307,6 +2326,7 @@ function* politicsG(){
   // income from goods bought and sold (counted every ten years) joins the taxes
   for(const id of s.alive){const o=pols[id];if(o.gInc>0&&o.tax>=0){const gi=Math.min(o.gInc,0.5*o.tax);o.tax+=gi;o.trade=(o.trade||0)+gi}}
   // (the choice of war aims, below) a vassal pays a fifth of its taxes to its overlord
+  if(!OLDST){for(const id of s.alive)pols[id].tribs=0;for(const id of s.alive){const o=pols[id];if(o.over&&o.cells>0){const ov=pols[o.over];if(ov&&ov.alive)ov.tribs++}}}
   if(!swOn('nochoice'))for(const id of s.alive){const o=pols[id];if(o.over&&o.tax>0){const ov=pols[o.over];if(ov&&ov.alive&&ov.tax!=null){const t=0.2*o.tax;o.tax-=t;ov.tax+=t;ov.tribIn=t+(ov.tribIn||0)*0.9}}}
   const next=[];
   rsd('pol.b');for(const id of s.alive){const o=pols[id];rk(id);
@@ -2390,13 +2410,13 @@ function* politicsG(){
     if(CO){o.mpR=o.pop>0&&o.ym!=null?clamp(o.ym/(0.17*o.pop),0,2):1;o.army=(o.ym??0.17*o.pop)*(o.kind==='horde'?0.5:0.06+0.3*(o.levy||0))*(o.coord??1);if(o.enemies.size)o.lossYM=(o.lossYM||0)+0.02*o.army;
       if(o.kind==='state'&&o.mpR<0.75&&o.ineq!=null)o.ineq=Math.max(0.15,o.ineq-0.001)}
     // threat: raids by horsemen and wars against stronger enemies (Tilly; Zhao's horsemen, 307 BCE). It decays in peace
-    if(SWt&&o.kind==='state'){let inp=0;if(y-(o.raidY||-1e9)<5){const h=pols[o.raidBy];inp+=h&&h.alive&&h.kind==='horde'?0.6:0.3}
+    if(SWt&&o.kind==='state'){let inp=0;if(y-anyRaidY(o)<5){const h=y-(o.raidY||-1e9)<5?pols[o.raidBy]:null;inp+=h&&h.alive&&h.kind==='horde'?0.6:0.3}
       if(o.enemies.size){let mx=0;const me=power(o)+1;for(const [q] of o.enemies){const e=pols[q];if(e&&e.alive)mx=Math.max(mx,power(e)/me)}inp+=Math.min(0.6,0.5*mx)}
       o.thr=(o.thr||0)*0.97+0.03*Math.min(1,inp)}
     o.h=P.reach*(1+0.04*genAt(1,c)+0.05*genAt(2,c))*(1+0.8*s_recK[c]+0.5*s_law[c]+0.7*s_roads[c]+0.4*s_coin[c]+0.6*s_gun[c])*(0.7+0.6*comp)*(o.kind==='horde'?1.4*(1+0.8*rideAdm(o,c)):1)*(o.kind==='state'?0.75+0.5*Math.min(1.4,o.cplx||0.2):1)*(1+0.15*s_tk[24][c]+0.1*s_tk[31][c])*(o.kind==='state'?0.55+0.45*Math.min(1.2,0.2+o.info.spd):1);
     const Et=etOf(o);
     if(VIG&&o.kind==='state'){const cp=o.ruler&&o.ruler.comp!=null?o.ruler.comp:0.5,
-        pr=clamp(vigWar(o)+(y-(o.raidY||-1e9)<10?vigRaid(o):0)+0.4*Math.min(1,o.shock||0)+Math.max(0,o.press-0.95),0,1),
+        pr=clamp(vigWar(o)+(y-(o.raidY||-1e9)<10?vigRaid(o):y-anyRaidY(o)<10?0.05:0)+0.4*Math.min(1,o.shock||0)+Math.max(0,o.press-0.95),0,1),
         tg=clamp(0.2+0.5*cp+0.6*pr,0,1),v=o.vig??0.8;o.vig=v+(tg>v?0.08:0.006*(1.5-cp))*(tg-v)}
     if(MOM&&o.mom)o.mom=Math.abs(o.mom)<0.01?0:o.mom*(SWING&&(o.cwC||o.cwR)?0.93:0.85);if(WEARY&&o.kind==='state'){o.wy=clamp((o.wy||0)*0.92+knob('weary')*(REBW?(o.cwR?1+1.5*(1-(o.mandate??1)):o.cwC?0.6:1):1)*(40*(o.dead||0)/(o.pop+1)+(o.enemies.size?0.01:0)),0,1.5);o.dead=0}if(LEARN&&o.vet)o.vet=o.vet<0.005?0:o.vet*0.96;if(LEARN&&o.arm){const sch=MSCH?milSchool(o):0.5;for(const a of o.arm)if(a.sk!=null&&a.cmd!==0)a.sk+=0.04*(sch-a.sk)}if(MSCH)o.mexp=(o.mexp||0)*0.95+(o.enemies.size?0.05:0);
     o.E=clamp(o.E+(CORR?0.004*corOf(o)*o.E:0)+0.012*o.E*(1-o.press)*(0.8+0.4*comp)*(0.5+(o.ineq==null?0.5:o.ineq))*(VIG&&o.kind==='state'?1.3-0.6*vigOf(o):1),0.004,0.12);
@@ -2535,7 +2555,7 @@ function* politicsG(){
             // a rebel ahead takes border provinces of the court beside its own land, by its lead and what the court will give
             if(cash&&rate>0){const need=Math.min(5,10*clamp(((war.gA||0)-(war.gD||0))/(nD+1),0,1)*give);let ced=0;
               if(need>=0.5)for(const i of polCells(D.id)){if(ced>=need)break;if(i===D.capital||s.city[i]>=0)continue;let to=0;
-                for(let d2=w.nbS[i];d2<w.nbS[i+1];d2++){const j=w.nbA[d2];if(j<0)continue;const q=s.pol[j];if(q&&war.aSet.has(q)&&pols[q].alive&&pols[q].kind==='state'){to=q;break}}
+                for(let d2=w.nbS[i];d2<w.nbS[i+1];d2++){const j=w.nbA[d2];if(j<0)continue;const q=s.pol[j];if(q&&war.aSet.has(q)&&pols[q].alive&&pols[q].kind==='state'&&pols[q].cwR===D.id){to=q;break}}
                 if(to){s.pol[i]=to;s.taken[i]=y;s.integ[i]=Math.min(s.integ[i],0.3);ced+=cw(i)}}
               if(ced>0)s.cedeN=(s.cedeN||0)+1}
             // (nopartclaim) the pieces of the broken realm remember it

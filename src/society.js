@@ -179,7 +179,7 @@ function militaryPass(o){
   if(o.prep==null){const e=s.eths[o.core];o.prep=e&&e.xp!=null?clamp(e.xp,0.2,1):0.6}
   if(o.prep==null)o.prep=0.6;
   // readiness rises in war and decays in peace; forts and frontier raids keep it up
-  o.prep=atWar?o.prep+0.04*(1-o.prep):o.prep-0.006*(o.prep-0.35-0.3*Math.min(1,(o.fortN||0)/10)-(s.year-(o.raidY||-1e9)<10?0.3:0)-0.4*Math.min(1,o.thr||0));
+  o.prep=atWar?o.prep+0.04*(1-o.prep):o.prep-0.006*(o.prep-0.35-0.3*Math.min(1,(o.fortN||0)/10)-(s.year-anyRaidY(o)<10?0.3:0)-0.4*Math.min(1,o.thr||0));
   o.prep=clamp(o.prep,0.1,1);
   // mercenaries: money instead of men, when cohesion is low and coin plentiful
   const coin=s.coin[c]>0.5;
@@ -322,7 +322,7 @@ function frontierPass(){const s=S,w=WD,r=s.r,L=w.landIdx;if(!s.rally)rallyPass()
     // a raid strikes before the army can come: what counts is the province's own people, walls and garrison, not the realm's strength
     const Ud=Math.pow(pEq(i)*2+1,0.75)*milAt(i)*(1+2.5*s.fort[i])*(1+1.6*w.rough[i])*(0.5+s.integ[i])*(0.6+0.8*o.S)*(0.7+0.6*(o.prep??0.6)),pw=clamp(bu/(bu+Ud),0,0.8);
     // (per year; was 0.06 every second year)
-    if((rk(i),r())<pF(0.03*pw,i,i)){const a=cw(i);s.fRaidN=(s.fRaidN||0)+1;s.pop[i]*=0.96;s.integ[i]=Math.max(0,s.integ[i]-0.12);o.shock+=0.002*a;s.raidC[i]=s.year;o.raided=(o.raided||0)+a;o.raidY=s.year;
+    if((rk(i),r())<pF(0.03*pw,i,i)){const a=cw(i);s.fRaidN=(s.fRaidN||0)+1;s.pop[i]*=0.96;s.integ[i]=Math.max(0,s.integ[i]-0.12);o.shock+=0.002*a;s.raidC[i]=s.year;o.raided=(o.raided||0)+a;if(OLDST)o.raidY=s.year;else o.tRaidY=s.year;
       // the frontier falls back: a recently taken, unwalled, unreconciled province is abandoned to the raiders
       if(s.integ[i]<0.12&&s.fort[i]<0.3&&i!==o.capital&&s.city[i]<0&&s.year-(s.taken[i]||-1e9)<300&&r()<0.5){s.pol[i]=0;
         if(o.cells>=20&&r()<0.05)chron('war',`Raiders from the ${s.eths[s.eth[best]]?s.eths[s.eth[best]].name:'hill tribes'} drive the settlers of the ${o.full} from a frontier province.`,i,[R_(o)])}}}}
@@ -603,7 +603,7 @@ function horsemenPass(){const s=S,w=WD,r=s.r,L=s.cavL;if(!L)return;const N_=s.fr
       let gl=0;for(const i of C)gl+=garrAt(i,s.integ[i],o.calm??0.5);
       const reach=Math.min(0.7,gl/((o.garr||0)+gl+1))+0.3*Math.exp(-far/(o.h||6)),
         F=Math.pow(0.25*pp+1,P.scaleExp)*(0.3+sol)*(1+1.5*sk),G0=Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*(1+1.5*(o.cav||0))*reach,
-        seenWeak=1-0.4*Math.min(1,o.shock||0)-(o.raidY!=null&&s.year-o.raidY<10?0.2:0),rho=F/(G0*seenWeak+1),truth=F/(G0+1);
+        seenWeak=1-0.4*Math.min(1,o.shock||0)-((OLDST?o.raidY!=null&&s.year-o.raidY<10:s.year-anyRaidY(o)<10)?0.2:0),rho=F/(G0*seenWeak+1),truth=F/(G0+1);
       let out=-1,hordeNb=0;for(const i of C){for(let d=nS[i];d<nS[i+1];d++){const j=nA[d];if(j<0||!grass(j))continue;const q=s.pol[j];if(!q&&s.pop[j]>=0){if(out<0)out=j}else if(q&&q!==id&&s.pols[q].kind==='horde'){hordeNb=q;if(out<0)out=j}}}
       const top=C.reduce((a,i)=>s.pop[i]>s.pop[a]?i:a,C[0]);
       if(rho>1){ // they rise

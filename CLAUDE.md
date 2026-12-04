@@ -48,5 +48,6 @@ design work is in `docs/corruption-plan.md`. Probes are in `tools/probes/` (see 
   KV=wbuild:0.5` (error 2.09, run 152); with `noarmycost` and the target odds and school of war now inside `campaign`, 2.00 (run 155, the
   lowest yet).
 - **Default fingerprint:** `WORLD=prov REGION=neareast SW=nowinrain,noardfal node tools/run1.js 1 -2500` must print
-  `"chk":"a1a55711e6ff"` unless a change is meant to alter the defaults (it was 2e9870aeb792 until the 2026-11-27 NaN fixes).
+  `"chk":"9bde0bee2507"` unless a change is meant to alter the defaults (a1a55711e6ff before the 2026-12-04 steppe fixes, which
+  `SW=oldsteppe` restores; 2e9870aeb792 before the 2026-11-27 NaN fixes).
 - Single runs: `node tools/run1.js <seed> <endYear>` with the env; smoke test `node tools/smoke.js --seeds 1,2 --end -1000`.
