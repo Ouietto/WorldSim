@@ -964,6 +964,18 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   years. Real: herders on the Pontic-Caspian steppe about 4800 BCE (Khvalynsk), Botai about 3500, so about 1,300 years: the rate was
   tuned against the bug. New knob `htame` (horse taming rate, default 1).
 - **Run 159 (launched 2026-12-04; full world, 16 seeds to 1 CE):** fixed defaults; old; htame 2, 3, 4; pasture with htame 3.
+- **Run 159 result (c9a12316; score / error; first horse, median):** fixed defaults 40.2% / 2.07 (533 BCE, 0% in band); old 42.4 /
+  2.05 (2908 BCE at 43 N 115 E, the Liao); **htame 2: 40.3 / 2.06, first horse 3248 BCE (100% in band), at 48 N 69 E in all 16
+  histories (Botai's country; Botai is 53 N 69 E, about 3500 BCE)**; htame 3: 41.7 / 2.02, 4043 BCE (38%); htame 4: 41.7 / 2.02 ▲,
+  4473 BCE (0%); pasture + htame 3: 39.0 / 2.09. With htame 2: breakthroughs 6.5 a millennium (88% in band; fixed 2.0, old 6.0),
+  frontier archers at 1 CE 68% (81%), at 1000 BCE 78% (real 0-15%), eastern steppe under one power 24% (old 57%, real 60%).
+  Largest horde at its peak 3,500-5,000 in every history of every variant (between 5000 and 200 BCE, most often at 37 N 64 E or 34 N
+  63 E, the Kopet Dag and Herat country); none of the changes moves it. Proposal to Nein: htame 2 as the default with the herding fix.
+- **Probe `hpeak.js` (seed 1, fixed defaults; stopped at 2150 BCE by a container restart):** the largest horde reaches 3,116 area units
+  (2,423 provinces, 5.6M people) at 4650 BCE in Kazakhstan, aged 39, with no horses anywhere yet; confederations of 1,700-2,800
+  come and go within a century (4800-4600 BCE). Frontier joins 150-330 a half-century. The reach of a cohesive horde (barely fading
+  with distance; riding adds at most ×1.8) lets herders on foot hold most of the steppe. Put to Nein: reach mainly from how fast
+  people move (horses, camels, wagons), cohesion second.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
