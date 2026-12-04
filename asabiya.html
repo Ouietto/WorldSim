@@ -1520,15 +1520,15 @@ function rndNb(i,x){const w=WD,a=w.nbS[i],n=w.nbS[i+1]-a;return n>0?w.nbA[a+((x*
 let NJ_=new Int32Array(64),NC_=new Float64Array(64);
 function dxWrap(a,b){let d=WD.cxA[b]-WD.cxA[a];if(d>W/2)d-=W;if(d<-W/2)d+=W;return d}
 const EARTH_HEARTHS=[
- {kind:'farm',lat:36.5,lon:40,y:-9000,crop:'wheat and barley',anim:'sheep and goats',grain:1,pk:'wheat'},
- {kind:'farm',lat:30.5,lon:112,y:-7500,crop:'rice',anim:'pigs',grain:1,pk:'rice'},
- {kind:'farm',lat:35,lon:109,y:-7000,crop:'millet',anim:'pigs and dogs',grain:1,pk:'millet'},
- {kind:'farm',lat:-6,lon:145,y:-7000,crop:'taro and bananas',anim:'pigs',grain:0,pk:'yams'},
- {kind:'farm',lat:18,lon:-97,y:-5000,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1,pk:'maize'},
- {kind:'farm',lat:-13,lon:-72,y:-5000,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6,pk:'potato'},
- {kind:'farm',lat:14,lon:2,y:-3000,crop:'sorghum and pearl millet',anim:'cattle',grain:1,pk:'sorghum'},
- {kind:'farm',lat:7.5,lon:-1,y:-2500,crop:'yams and oil palm',anim:'goats',grain:0,pk:'yams'},
- {kind:'farm',lat:37,lon:-88,y:-2500,crop:'sunflowers and squash',anim:'dogs',grain:0.6,pk:'sunflower'},
+ {kind:'farm',lat:36.5,lon:40,y:-9000,crop:'wheat and barley',anim:'sheep and goats',grain:1,pk:'wheat',graze:1},
+ {kind:'farm',lat:30.5,lon:112,y:-7500,crop:'rice',anim:'pigs',grain:1,pk:'rice',graze:0},
+ {kind:'farm',lat:35,lon:109,y:-7000,crop:'millet',anim:'pigs and dogs',grain:1,pk:'millet',graze:0},
+ {kind:'farm',lat:-6,lon:145,y:-7000,crop:'taro and bananas',anim:'pigs',grain:0,pk:'yams',graze:0},
+ {kind:'farm',lat:18,lon:-97,y:-5000,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1,pk:'maize',graze:0},
+ {kind:'farm',lat:-13,lon:-72,y:-5000,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6,pk:'potato',graze:0},
+ {kind:'farm',lat:14,lon:2,y:-3000,crop:'sorghum and pearl millet',anim:'cattle',grain:1,pk:'sorghum',graze:1},
+ {kind:'farm',lat:7.5,lon:-1,y:-2500,crop:'yams and oil palm',anim:'goats',grain:0,pk:'yams',graze:1},
+ {kind:'farm',lat:37,lon:-88,y:-2500,crop:'sunflowers and squash',anim:'dogs',grain:0.6,pk:'sunflower',graze:0},
  {kind:'copper',lat:39,lon:35,y:-4700},
  {kind:'copper',lat:36,lon:104,y:-2600},
  {kind:'copper',lat:-14,lon:-72,y:-1200},
@@ -2457,6 +2457,7 @@ function grazePass(){
     if(pj<1||s.eth[j]<0){s.eth[j]=s.eth[i];s.eth2[j]=-1;s.rel[j]=s.rel[i];s.s[j]=s.s[i];s.adapt[j]=s.adapt[i];for(const f of T)f[j]=Math.max(f[j],f[i]*0.9);if(s.past)s.past[j]=Math.max(s.past[j],0.6)}
     else if(s.eth[j]!==s.eth[i]){const sh=mv/(pj+mv);mixIn(j,s.eth[i],sh*0.6);for(const f of T)if(f[i]*0.9>f[j])f[j]+=(f[i]*0.9-f[j])*Math.min(1,1.5*sh)}
     const far=Math.abs(((w.cxA[j]-cx+W*1.5)%W)-W/2)+Math.abs(w.cyA[j]-cy);s.gzN++;if(far>=4)s.gzFar++;
+    if(PASTF&&o&&o.kind==='horde'&&o.alive&&!s.pol[j]){const dj=Math.min(65534,s.dist[i]+2*far);if(r()<hReach(o,Math.min(60,dj*0.5))){s.pol[j]=q;s.taken[j]=y;s.dist[j]=dj;s.pastFN=(s.pastFN||0)+1}}
     if(mv>=30000&&far>=4&&e)chron('migration',`A clan of the ${e.name} follows the rains to the ${dirWord(((w.cxA[j]-cx+W*1.5)%W)-W/2,w.cyA[j]-cy)}ern pastures with its herds, some ${fmtK(mv)} strong.`,j,[RE(e)])}
 }
 function virginSoil(tgt,src){
@@ -2590,7 +2591,11 @@ function hearthCheck(){
     if(h.fixed){c=nearestPeopled(h.cell,4,h.kind==='farm'?j=>w.sF[j]>0.15:null);if(c<0){h.year=y+20;continue}}
     if(h.kind==='farm'){
       if(s.pop[c]<1||s.eth[c]<0){h.year=y+20;continue}
-      seedTech(s.farm,c,1,2);seedTech(s.herd,c,0.6,1);s.firstTech[0]=s.firstTech[0]||{y,cell:c};s.firstTech[1]=s.firstTech[1]||{y,cell:c};
+      // herding (sheep, goats, cattle: animals that graze) comes with a hearth's farming only where its first animals graze; pigs,
+      // dogs and turkeys do not make herders (2026-12-04: the maize and eastern hearths seeded it, and by 2500 BCE herding know-how
+      // covered 760 provinces of North America and 1,400 of South America, raising herders' confederations on the prairies and in
+      // the north; llamas are tamed in the herds pass). SW=oldherd: every hearth seeds it, as before
+      seedTech(s.farm,c,1,2);s.firstTech[0]=s.firstTech[0]||{y,cell:c};if(h.graze!==0||swOn('oldherd')){seedTech(s.herd,c,0.6,1);s.firstTech[1]=s.firstTech[1]||{y,cell:c}}
       let crop=h.crop,anim=h.anim,gr=h.grain;if(!crop){[crop,anim,gr]=cropFor(w.T[c],w.Pr[c],rvAg()[c])}
       seedTech(s.grain,c,gr==null?1:gr,2);s.firstTech[19]=s.firstTech[19]||{y,cell:c};
       {const pk=hearthPackage(h,c);plantHearth(pk,c);if(!h.crop){crop=CROPS[pk].n;anim=CROPS[pk].anim}}
@@ -3200,6 +3205,18 @@ function generalBreak(o,a){const s=S,w=WD,id=o.id;const c=genSeat(o,a);if(c<0||d
 // court's reach and lessened by a recent assault from that state (fading over about 40 years). The strongest pull deepens the
 // village's orbit, against its own solidarity; another state's pull must first let the old orbit fade. The deeper the orbit, the
 // likelier the village joins, already partly bound
+// the horde follows its clans to the grass (opt-in pasture, knob pastk; Nein 2026-12-04: the nomads don't follow the grass or chase
+// food; it looks random). The clans already follow the rains (grazePass), but the khan chose where to push by the length of a
+// border, and a horde on the move headed for the richest state or a random direction. Each piece with its own off switch:
+// nopastwar  a horde province pushes where a clan sent from it would graze better than at home (the pasture there, after its
+//            people and the newcomers, against home's after they leave), and takes poorer land than its own more slowly
+// nopastmig  a hungry horde (drought or a hard winter) sets off toward the best grass within some 1,500 km, and on the way
+//            prefers pasture with room for its herds; one grown rich still heads for the richest state
+// nopastfollow a clan of a horde that moves on to stateless grass brings it under its khan, as far as his reach runs
+const PAST=swOn('pasture'),PASTW=PAST&&!swOn('nopastwar'),PASTM=PAST&&!swOn('nopastmig'),PASTF=PAST&&!swOn('nopastfollow');
+// grass per head at j if a clan of m herders came, against at home (i) once it had left; clamped to a quarter .. four
+function grassGain(i,j,m){const s=S,G=s.grass;if(!G)return 1;const hi=s.pop[i]*Math.max(0.3,s.past[i]),hj=s.pop[j]*Math.max(0.3,s.past[j]),
+  gi=G[i]/Math.max(1,hi-m),gj=G[j]/(hj+m+1);return clamp(Math.pow(gj/Math.max(1e-6,gi),knob('pastk')),0.25,4)}
 const ORBIT=swOn('orbit'),ORBP=ORBIT&&!swOn('noorbprot'),ORBF=ORBIT&&!swOn('noorbfood'),ORBK=ORBIT&&!swOn('noorbkin'),ORBT=ORBIT&&!swOn('noorbtrade'),ORBS=ORBIT&&!swOn('noorbprest');
 // (orbit, trade part; 2026-12-04, run 157: caravans in stateless land are about 0, so the old trade part never acted) the goods tie
 // between a village and a state: what the village's land yields that the state is short of (salt, ores, timber, spices), and the
@@ -3625,7 +3642,7 @@ function migStep(M){
   if(M.done)return;
   let best=-1,bs=-1e9;const c=M.cell,cx=w.cxA[c],cy=w.cyA[c];
   ring(c,1,(j,dx,dy)=>{if(j===c||!w.land[j]||w.T[j]<-9)return;
-    const k=s.K[j],p=s.pop[j],room=k>1?clamp((k-p)/(k+1),-1,1):-1;
+    const k=s.K[j],p=s.pop[j],room=PASTM&&M.kind==='horde'&&s.grass?clamp(Math.log((s.grass[j]+1)/(p*Math.max(0.3,s.past[j])+0.05*M.pop+1))/2,-1,1):k>1?clamp((k-p)/(k+1),-1,1):-1;
     let sc=2.2*(dx*M.dx+dy*M.dy)/Math.hypot(dx,dy)-0.15*(w.tcost[j]-2)*P.terrain+0.8*room+r()*0.7;
     if(M.path.includes(j))sc-=3;if(w.desert[j]&&M.kind!=='horde')sc-=1;
     if(sc>bs){bs=sc;best=j}});
@@ -3688,6 +3705,12 @@ function hordeMigration(o){
   let best=null,bp=0;for(const [q] of o.nb){const t=s.pols[q];if(t&&t.alive&&t.kind==='state'&&t.pop>bp){bp=t.pop;best=t}}
   let tot=0;for(const c of cells){const take=s.pop[c]*0.6;s.pop[c]-=take;tot+=take}
   let dx,dy;if(best){dx=dxWrap(o.capital,best.capital);dy=WD.cyA[best.capital]-WD.cyA[o.capital]}else{const a=r()*6.28;dx=Math.cos(a);dy=Math.sin(a)}
+  // (pasture) a hungry horde looks for grass: some forty places within about fifteen 100 km steps, scored by grass per head for the
+  // people setting out against the capital's, less the length of the road
+  if(PASTM&&(o.wet<-0.4||(khanOn()&&(o.hunger||0)>0.35))){const w=WD,c=o.capital,cx=w.hx?w.hx[c]:w.cxA[c],cy=w.hy?w.hy[c]:w.cyA[c];let bs=0,bx=0,by=0;
+    for(let t=0;t<40;t++){const ddy=Math.round((r()*2-1)*15),yy=cy+ddy;if(yy<0||yy>=H)continue;const ddx=Math.round((r()*2-1)*15),j=uAt(cx+ddx,yy);if(j<0||j===c||!w.land[j]||s.farm[j]>0.5)continue;
+      const g=grassGain(c,j,0.25*tot),sc=g-1-0.03*Math.hypot(ddx,ddy);if(sc>bs){bs=sc;bx=ddx;by=ddy}}
+    if(bs>0){dx=bx;dy=by;s.pastMN=(s.pastMN||0)+1}}
   o.shock+=0.4;
   startMigration({eth:o.core,pop:tot,cell:o.capital,dx,dy,kind:'horde',pol:o,cause:o.wet<-0.4?'drought':khanOn()&&(o.hunger||0)>0.35?'winter':'riches'});
 }
@@ -4010,9 +4033,9 @@ function* politicsG(){
         else if(ri>=0&&s_rel[j]>=0&&s_rel[j]!==ri)fr=1;
         if(o){if(q){const t=pols[q];o.nb.set(q,(o.nb.get(q)||0)+(szF?wt:1));
             if(t.kind==='horde'||o.enemies.has(q))threat=1;
-            if(o.enemies.has(q)||(horde&&t.kind==='horde')){const lw=WKR&&s.lev&&o.enemies.has(q)&&s_wars[o.enemies.get(q)].goal==='punitive'?1+Math.min(3,s.lev[j]/(pop[j]+1e3)):1;const wp=WEAKP&&o.kind==='state'?1+1.5*knob('iweak')*(o.intel||0)*clamp(1.2-s_integ[j]-0.7*Math.min(1,s.fort[j]),0,1):1;nc+=3*wt*lw*wp;if(r()*nc<3*wt*lw*wp)cand=j}
+            if(o.enemies.has(q)||(horde&&t.kind==='horde')){const lw=WKR&&s.lev&&o.enemies.has(q)&&s_wars[o.enemies.get(q)].goal==='punitive'?1+Math.min(3,s.lev[j]/(pop[j]+1e3)):1;const wp=WEAKP&&o.kind==='state'?1+1.5*knob('iweak')*(o.intel||0)*clamp(1.2-s_integ[j]-0.7*Math.min(1,s.fort[j]),0,1):1,gw=PASTW&&horde?grassGain(i,j,0.12*pi*s.past[i]):1;nc+=3*wt*lw*wp*gw;if(r()*nc<3*wt*lw*wp*gw)cand=j}
             else if(horde&&t.kind==='state'){rn+=wt;if(r()*rn<wt)rcand=j}}
-          else if(!horde||w_nomad[j]||w_desert[j]||pop[j]>=1){nc+=wt;if(r()*nc<wt)cand=j}}}}
+          else if(!horde||w_nomad[j]||w_desert[j]||pop[j]>=1){const gw=PASTW&&horde?grassGain(i,j,0.12*pi*s.past[i]):1;nc+=wt*gw;if(r()*nc<wt*gw)cand=j}}}}
     if(FB)fr=FB[i];
     if(o&&w_coast[i]&&s_sail[i]>0.5){for(let q2=w_ls[i];q2<w_ls[i+1];q2++){const j=w_lt[q2];if(w_ld[q2]>3&&s_nav[i]<0.5)continue;const q=pol[j];if(q===p)continue;
       if(q){o.nb.set(q,(o.nb.get(q)||0)+1);if(o.enemies.has(q)){nc+=1;if(r()*nc<1){cand=j;candSea=true}}}}}
@@ -4031,7 +4054,7 @@ function* politicsG(){
         if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1&&prestOn()&&w_sH[cand]>0.45&&s.forest[cand]<0.5&&r()<pF(P.raid*0.02*o.aggrM*o.gate*w_sH[cand],i,cand)){attack(o,i,cand,candSea);s.grassTake=(s.grassTake||0)+1}
         else if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1&&kindOn()&&(o.kin||0)>0.15&&r()<pF(P.raid*0.01*o.aggrM*o.gate*o.kin,i,cand)){attack(o,i,cand,candSea);s.kinTake=(s.kinTake||0)+1}
         else if(horde&&!q&&!w_nomad[cand]&&!w_desert[cand]&&pop[cand]>=1){if(r()<pF(P.raid*0.02*o.aggrM*o.gate,i,cand)){s.raidC[cand]=y;const t0=pop[cand]*0.03;pop[cand]-=t0;o.loot+=t0*0.5;displace(cand,0.02,o.id)}}
-        else{const wg=q?s_wars[o.enemies.get(q)]:null,rate=(wg&&wg.goal==='punitive'&&wg.aSet.has(o.id)?2:1)*(q?wr*2*(1+3*s_circE[cand]):wr*(horde?0.25+0.75*rideOf(o):Math.min(1,Math.max(0.1,pop[i]/w_area[i]/6))*(0.3+0.7*Math.min(1,o.press))*(1+2*s_gun[i])));if(q&&o.arm&&o.enemies.has(q)){o.hotN=(o.hotN||0)+1;if(!o.hot)o.hot=[i];else if(o.hot.length<3)o.hot.push(i);else if(r()*o.hotN<3)o.hot[(r()*3)|0]=i}if(r()<pF(rate*(q&&roadUse()&&s.road?1+0.6*s.road[cand]:1)*o.aggrM*(o.aimM||1)*o.gate,i,cand)){if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id)&&!candSea){raid(o,i,cand,wg.goal==='captives');if(o.kind==='state')o.treas=Math.min(1,(o.treas||0)+0.01)}else attack(o,i,cand,candSea)}}}
+        else{const wg=q?s_wars[o.enemies.get(q)]:null,rate=(wg&&wg.goal==='punitive'&&wg.aSet.has(o.id)?2:1)*(q?wr*2*(1+3*s_circE[cand]):wr*(horde?(0.25+0.75*rideOf(o))*(PASTW?Math.min(1,grassGain(i,cand,0.12*pi*s.past[i])):1):Math.min(1,Math.max(0.1,pop[i]/w_area[i]/6))*(0.3+0.7*Math.min(1,o.press))*(1+2*s_gun[i])));if(q&&o.arm&&o.enemies.has(q)){o.hotN=(o.hotN||0)+1;if(!o.hot)o.hot=[i];else if(o.hot.length<3)o.hot.push(i);else if(r()*o.hotN<3)o.hot[(r()*3)|0]=i}if(r()<pF(rate*(q&&roadUse()&&s.road?1+0.6*s.road[cand]:1)*o.aggrM*(o.aimM||1)*o.gate,i,cand)){if(wg&&(wg.goal==='raid'||wg.goal==='captives')&&wg.aSet.has(o.id)&&!candSea){raid(o,i,cand,wg.goal==='captives');if(o.kind==='state')o.treas=Math.min(1,(o.treas||0)+0.01)}else attack(o,i,cand,candSea)}}}
       if(horde&&rcand>=0&&r()<pF(P.raid*0.025*o.aggrM*o.gate*(1-0.8*s_fort[rcand]),i,rcand))raid(o,i,rcand);
       const c=o.core;
       if(ei>=0&&c>=0&&ei!==c&&pi>=1&&!o.conqDyn&&r()<P.assim*0.004*o.S*(1-0.8*ethDist(ei,c))*(ri>=0&&ri===o.rel?1.5:1))s_eth[i]=c;
@@ -4846,18 +4869,19 @@ function openPass(){const s=S,w=WD,L=w.landIdx,op=s.open,pop=s.pop,K=s.K,nbS=w.n
 // q: how much food the wild progenitors give: big-seeded grasses of the Mediterranean-climate hills far outyield teosinte or
 // goosefoot (Blumler 1998; Diamond 1997, ch. 8)
 const WILD=[
-  {k:'fc',q:1.0,n:'the Fertile Crescent',pk:'wheat',box:[31,39,34,48],t:2700,crop:'wheat and barley',anim:'sheep and goats',grain:1},
-  {k:'yz',q:0.8,n:'the Yangtze',pk:'rice',box:[24,32,108,122],t:3500,crop:'rice',anim:'pigs',grain:1},
-  {k:'yr',q:0.8,n:'the Yellow River',pk:'millet',box:[33,41,104,118],t:2200,crop:'millet',anim:'pigs and dogs',grain:1},
-  {k:'ng',q:0.75,n:'the New Guinea highlands',pk:'yams',box:[-8,-3,138,148],t:2600,crop:'taro and bananas',anim:'pigs',grain:0},
-  {k:'ma',q:0.5,n:'the Balsas lowlands',pk:'maize',box:[16,21,-104,-96],t:3500,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1},
-  {k:'an',q:0.65,n:'the Andes',pk:'potato',box:[-18,-8,-78,-66],t:3400,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6},
-  {k:'sa',q:0.5,n:'the Sahel',pk:'sorghum',box:[10,18,-10,35],t:2000,crop:'sorghum and pearl millet',anim:'cattle',grain:1},
-  {k:'wa',q:0.55,n:'the West African forest edge',pk:'yams',box:[5,10,-8,10],t:5000,crop:'yams and oil palm',anim:'goats',grain:0},
-  {k:'ea',q:0.45,n:'the Eastern Woodlands',pk:'sunflower',box:[33,40,-92,-82],t:3000,crop:'sunflowers and squash',anim:'dogs',grain:0.6},
+  // graze: whether the hearth's first animals graze (sheep, goats, cattle), which brings herding know-how with its farming (2026-12-04)
+  {k:'fc',q:1.0,n:'the Fertile Crescent',pk:'wheat',box:[31,39,34,48],t:2700,crop:'wheat and barley',anim:'sheep and goats',grain:1,graze:1},
+  {k:'yz',q:0.8,n:'the Yangtze',pk:'rice',box:[24,32,108,122],t:3500,crop:'rice',anim:'pigs',grain:1,graze:0},
+  {k:'yr',q:0.8,n:'the Yellow River',pk:'millet',box:[33,41,104,118],t:2200,crop:'millet',anim:'pigs and dogs',grain:1,graze:0},
+  {k:'ng',q:0.75,n:'the New Guinea highlands',pk:'yams',box:[-8,-3,138,148],t:2600,crop:'taro and bananas',anim:'pigs',grain:0,graze:0},
+  {k:'ma',q:0.5,n:'the Balsas lowlands',pk:'maize',box:[16,21,-104,-96],t:3500,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1,graze:0},
+  {k:'an',q:0.65,n:'the Andes',pk:'potato',box:[-18,-8,-78,-66],t:3400,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6,graze:0},
+  {k:'sa',q:0.5,n:'the Sahel',pk:'sorghum',box:[10,18,-10,35],t:2000,crop:'sorghum and pearl millet',anim:'cattle',grain:1,graze:1},
+  {k:'wa',q:0.55,n:'the West African forest edge',pk:'yams',box:[5,10,-8,10],t:5000,crop:'yams and oil palm',anim:'goats',grain:0,graze:1},
+  {k:'ea',q:0.45,n:'the Eastern Woodlands',pk:'sunflower',box:[33,40,-92,-82],t:3000,crop:'sunflowers and squash',anim:'dogs',grain:0.6,graze:0},
   // (switch mehr; Nein, 2026-11-06) wild barley on the fans below the Bolan and the Baluchistan hills, where Mehrgarh's people
   // sowed barley and tamed zebu cattle by about 7000 BCE (Jarrige 1995; Fuller 2006)
-  {k:'mh',q:0.8,n:'the Kachi plain',pk:'wheat',box:[26.5,31,64.5,69.5],t:2700,crop:'barley and wheat',anim:'zebu cattle, sheep and goats',grain:1}].filter(R=>R.k!=='mh'||swOn('mehr'));
+  {k:'mh',q:0.8,n:'the Kachi plain',pk:'wheat',box:[26.5,31,64.5,69.5],t:2700,crop:'barley and wheat',anim:'zebu cattle, sheep and goats',grain:1,graze:1}].filter(R=>R.k!=='mh'||swOn('mehr'));
 function originsInit(){const s=S,w=WD;s.wildG=new Float32Array(N);s.sed=new Float32Array(N);s.cultv=new Float32Array(N);s.domst=new Float32Array(N);s.origins={};s.oriLog={};s.occ=null;
   if(!w.wildR){w.wildR=new Int8Array(N).fill(-1);w.wildW=new Float32Array(N);
     if(w.isEarth)for(let i=0;i<N;i++){if(!w.land0[i])continue;const la=w.lat[i]*57.2958,lo=(w.cxA[i]+0.5)/W*360-180;
@@ -4921,7 +4945,7 @@ function originsPass(dt){if(!originsOn())return;dt=dt||5;const f5=dt/5,s=S,w=WD,
     else if(!f.up&&A.cul>0.4){f.up=1;chron('ideas',`In ${R.n}, ${nm} take up sowing again in the old village sites.`,A.c,e?[RE(e)]:[])}
     if(A.dom>=1){s.origins[R.k]={y,cell:A.c};
       chron('ideas',`In ${R.n}, after ${f.cul?y-f.cul:'many'} years of sowing, the ${R.crop} of ${nm} no longer scatter their seed or grow wild: they need the farmer, and the farmer needs them.`,A.c,e?[RE(e)]:[],'Farming locks in: from here it spreads with the farmers\' children.');
-      s.hearths.push({kind:'farm',cell:A.c,year:y,done:false,crop:R.crop,anim:R.anim,grain:R.grain,pk:R.pk,origin:R.k})}})}
+      s.hearths.push({kind:'farm',cell:A.c,year:y,done:false,crop:R.crop,anim:R.anim,grain:R.grain,pk:R.pk,origin:R.k,graze:R.graze})}})}
 
 "use strict";
 /* ================= LAND USE, HERDS AND HORSEMEN =================

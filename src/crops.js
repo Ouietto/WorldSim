@@ -205,18 +205,19 @@ function openPass(){const s=S,w=WD,L=w.landIdx,op=s.open,pop=s.pop,K=s.K,nbS=w.n
 // q: how much food the wild progenitors give: big-seeded grasses of the Mediterranean-climate hills far outyield teosinte or
 // goosefoot (Blumler 1998; Diamond 1997, ch. 8)
 const WILD=[
-  {k:'fc',q:1.0,n:'the Fertile Crescent',pk:'wheat',box:[31,39,34,48],t:2700,crop:'wheat and barley',anim:'sheep and goats',grain:1},
-  {k:'yz',q:0.8,n:'the Yangtze',pk:'rice',box:[24,32,108,122],t:3500,crop:'rice',anim:'pigs',grain:1},
-  {k:'yr',q:0.8,n:'the Yellow River',pk:'millet',box:[33,41,104,118],t:2200,crop:'millet',anim:'pigs and dogs',grain:1},
-  {k:'ng',q:0.75,n:'the New Guinea highlands',pk:'yams',box:[-8,-3,138,148],t:2600,crop:'taro and bananas',anim:'pigs',grain:0},
-  {k:'ma',q:0.5,n:'the Balsas lowlands',pk:'maize',box:[16,21,-104,-96],t:3500,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1},
-  {k:'an',q:0.65,n:'the Andes',pk:'potato',box:[-18,-8,-78,-66],t:3400,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6},
-  {k:'sa',q:0.5,n:'the Sahel',pk:'sorghum',box:[10,18,-10,35],t:2000,crop:'sorghum and pearl millet',anim:'cattle',grain:1},
-  {k:'wa',q:0.55,n:'the West African forest edge',pk:'yams',box:[5,10,-8,10],t:5000,crop:'yams and oil palm',anim:'goats',grain:0},
-  {k:'ea',q:0.45,n:'the Eastern Woodlands',pk:'sunflower',box:[33,40,-92,-82],t:3000,crop:'sunflowers and squash',anim:'dogs',grain:0.6},
+  // graze: whether the hearth's first animals graze (sheep, goats, cattle), which brings herding know-how with its farming (2026-12-04)
+  {k:'fc',q:1.0,n:'the Fertile Crescent',pk:'wheat',box:[31,39,34,48],t:2700,crop:'wheat and barley',anim:'sheep and goats',grain:1,graze:1},
+  {k:'yz',q:0.8,n:'the Yangtze',pk:'rice',box:[24,32,108,122],t:3500,crop:'rice',anim:'pigs',grain:1,graze:0},
+  {k:'yr',q:0.8,n:'the Yellow River',pk:'millet',box:[33,41,104,118],t:2200,crop:'millet',anim:'pigs and dogs',grain:1,graze:0},
+  {k:'ng',q:0.75,n:'the New Guinea highlands',pk:'yams',box:[-8,-3,138,148],t:2600,crop:'taro and bananas',anim:'pigs',grain:0,graze:0},
+  {k:'ma',q:0.5,n:'the Balsas lowlands',pk:'maize',box:[16,21,-104,-96],t:3500,crop:'maize, beans and squash',anim:'turkeys and dogs',grain:1,graze:0},
+  {k:'an',q:0.65,n:'the Andes',pk:'potato',box:[-18,-8,-78,-66],t:3400,crop:'potatoes and quinoa',anim:'llamas and guinea pigs',grain:0.6,graze:0},
+  {k:'sa',q:0.5,n:'the Sahel',pk:'sorghum',box:[10,18,-10,35],t:2000,crop:'sorghum and pearl millet',anim:'cattle',grain:1,graze:1},
+  {k:'wa',q:0.55,n:'the West African forest edge',pk:'yams',box:[5,10,-8,10],t:5000,crop:'yams and oil palm',anim:'goats',grain:0,graze:1},
+  {k:'ea',q:0.45,n:'the Eastern Woodlands',pk:'sunflower',box:[33,40,-92,-82],t:3000,crop:'sunflowers and squash',anim:'dogs',grain:0.6,graze:0},
   // (switch mehr; Nein, 2026-11-06) wild barley on the fans below the Bolan and the Baluchistan hills, where Mehrgarh's people
   // sowed barley and tamed zebu cattle by about 7000 BCE (Jarrige 1995; Fuller 2006)
-  {k:'mh',q:0.8,n:'the Kachi plain',pk:'wheat',box:[26.5,31,64.5,69.5],t:2700,crop:'barley and wheat',anim:'zebu cattle, sheep and goats',grain:1}].filter(R=>R.k!=='mh'||swOn('mehr'));
+  {k:'mh',q:0.8,n:'the Kachi plain',pk:'wheat',box:[26.5,31,64.5,69.5],t:2700,crop:'barley and wheat',anim:'zebu cattle, sheep and goats',grain:1,graze:1}].filter(R=>R.k!=='mh'||swOn('mehr'));
 function originsInit(){const s=S,w=WD;s.wildG=new Float32Array(N);s.sed=new Float32Array(N);s.cultv=new Float32Array(N);s.domst=new Float32Array(N);s.origins={};s.oriLog={};s.occ=null;
   if(!w.wildR){w.wildR=new Int8Array(N).fill(-1);w.wildW=new Float32Array(N);
     if(w.isEarth)for(let i=0;i<N;i++){if(!w.land0[i])continue;const la=w.lat[i]*57.2958,lo=(w.cxA[i]+0.5)/W*360-180;
@@ -280,4 +281,4 @@ function originsPass(dt){if(!originsOn())return;dt=dt||5;const f5=dt/5,s=S,w=WD,
     else if(!f.up&&A.cul>0.4){f.up=1;chron('ideas',`In ${R.n}, ${nm} take up sowing again in the old village sites.`,A.c,e?[RE(e)]:[])}
     if(A.dom>=1){s.origins[R.k]={y,cell:A.c};
       chron('ideas',`In ${R.n}, after ${f.cul?y-f.cul:'many'} years of sowing, the ${R.crop} of ${nm} no longer scatter their seed or grow wild: they need the farmer, and the farmer needs them.`,A.c,e?[RE(e)]:[],'Farming locks in: from here it spreads with the farmers\' children.');
-      s.hearths.push({kind:'farm',cell:A.c,year:y,done:false,crop:R.crop,anim:R.anim,grain:R.grain,pk:R.pk,origin:R.k})}})}
+      s.hearths.push({kind:'farm',cell:A.c,year:y,done:false,crop:R.crop,anim:R.anim,grain:R.grain,pk:R.pk,origin:R.k,graze:R.graze})}})}

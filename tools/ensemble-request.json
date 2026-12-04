@@ -1,13 +1,8 @@
-{"seeds":"1-24","end":-200,"per":4,"ref":"","baseEnv":"","variants":[
- {"name":"baseline","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal"},
- {"name":"best + corruption + intelligence (reference)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel KV=wbuild:0.5"},
- {"name":"C (campaigns, no army cost, odds, school)","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost KV=wbuild:0.5"},
- {"name":"  C + orbit","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit KV=wbuild:0.5"},
- {"name":"  C + orbit at half","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit KV=wbuild:0.5,orbk:0.5"},
- {"name":"  C + orbit at double","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit KV=wbuild:0.5,orbk:2"},
- {"name":"    orbit without protection","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit,noorbprot KV=wbuild:0.5"},
- {"name":"    orbit without food","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit,noorbfood KV=wbuild:0.5"},
- {"name":"    orbit without kinship","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit,noorbkin KV=wbuild:0.5"},
- {"name":"    orbit without trade","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit,noorbtrade KV=wbuild:0.5"},
- {"name":"    orbit without prestige","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,orbit,noorbprest KV=wbuild:0.5"},
- {"name":"O + orbit","env":"WORLD=prov REGION=neareast SW=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost,fault,rebel,reunify,nofaultseed,orbit KV=wbuild:0.5"}]}
+{"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
+ {"name":"full world (steppe and herding fixes)","env":"WORLD=prov"},
+ {"name":"full world, old (oldsteppe, oldherd)","env":"WORLD=prov SW=oldsteppe,oldherd"},
+ {"name":"pasture","env":"WORLD=prov SW=pasture"},
+ {"name":"  pasture without war choice","env":"WORLD=prov SW=pasture,nopastwar"},
+ {"name":"  pasture without migration","env":"WORLD=prov SW=pasture,nopastmig"},
+ {"name":"  pasture without follow","env":"WORLD=prov SW=pasture,nopastfollow"},
+ {"name":"  pasture at double","env":"WORLD=prov SW=pasture KV=pastk:2"}]}

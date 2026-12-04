@@ -922,6 +922,36 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   of (salt, ores, timber, spices: the largest yield × shortage) plus half the state's surplus of city wares; replaces caravans (about 0
   in stateless land) in the trade part. Seed 1 to 2500 BCE, C + orbit at 2: 626 villages joined against 602 without the trade part.
 - **Test build updated (main 5d0f5da7 from branch 8e06e2cc):** Auto speed, steppe fixes, orbit goods ties.
+- **Steppe: what was already planned (Nein 2026-12-04: "I thought we had all of this planned already").** Yes: herds, winters and
+  hungry herders (run 91), hardship unites and bounty debt, prestige rules the steppe (2026-11-12), portions and frontier khans,
+  settling by what the land pays and thinking in kind, reach by cohesion (deliberately: distance costs a cohesive horde almost
+  nothing), breakaways at a loose edge, supply, clans following the rains (grazePass). Run 109 matched breakthroughs (5.6 a millennium,
+  real 6.5) and steppe empire life (93 years, real 96); horde area was never a target. Not covered: the horde does not follow its
+  clans (targets by border length, migrations to the richest state or at random). Agreed: build only that (opt-in), add horde area
+  to the scorecard, fix herding where there are no grazing animals; then a full-world batch before anything else.
+- **Opt-in `pasture` (knob `pastk`): the horde follows its clans to the grass.** `grassGain(i,j,m)`: grass per head at j if a clan of m
+  herders came, against at home once it left (s.grass over people × max(0.3, herding share)), to the power pastk, clamped 0.25-4.
+  `nopastwar`: in the border pass a horde province weighs each neighbour (enemy, rival horde or stateless) by it, with a clan of 12%
+  of its herders, and takes stateless land poorer than its own more slowly (× min(1, gain)). `nopastmig`: a hungry horde (drought or a
+  hard winter) heads for the best of 40 places within 15 steps (gain − 1 − 0.03 × steps), and on the way prefers pasture with room
+  (log of grass against herders plus 5% of the migrants) instead of general room; a horde grown rich still heads for the richest
+  state (`ev.pastM`). `nopastfollow`: a horde's clan that moves to stateless grass (grazePass) brings it in with the chance hReach at
+  its distance (`ev.pastF`). Defaults unchanged (9bde0bee2507).
+- **Herding where there are no grazing animals (bug fix, default-changing; `SW=oldherd` restores):** every farming hearth seeded
+  herding know-how (sheep, goats, cattle) at 0.6, including the maize hearth (turkeys and dogs), the eastern North American (dogs),
+  the Andean (llamas, which the herds pass tames separately) and the Chinese and New Guinean (pigs). Probe `amherd.js` (seed 1): by
+  2500 BCE herding know-how over 0.3 in 764 provinces of North America and 1,378 of South America, hence herders' confederations on
+  the prairies and in the north. Now hearths carry `graze` (1 for sheep and goats, cattle, goats; 0 for pigs, dogs, turkeys,
+  llamas); herding reaches China and the Americas only by spreading. In the default (emergent) origins the flag sits on crops.js
+  WILD (`graze`, passed to the hearth). Probe after the fix (seed 1): herding know-how in 0 provinces of the Americas through 1500
+  BCE; in China 0 at 4000 BCE, 1,057 of 2,587 at 3000, 2,356 at 2000 (real: sheep, goats and cattle reach China about 3000-2500
+  BCE). Full world fingerprint (seed 1, 7000 BCE) now 3226ddeaf05c (`oldherd` gives 5c951f093dca); region unchanged. Note also: the Siberian taiga counts 95% herders by 4000 BCE
+  (its share is herding against farming, and farming is impossible there), with herding know-how in 830 of 945 provinces.
+- **Run 158 (launched 2026-12-04; full world, seeds 1-16 to 1 CE):** full world with the steppe and herding fixes; old (oldsteppe,
+  oldherd); pasture; pasture without war choice, migration, follow; pasture at double (pastk 2). Probe (seed 1, pasture alone, before
+  the herding fix): largest horde 176 (2500 BCE), 711 (2000), 1684 (1500), 2579 (1000): one seed, no clear change.
+- **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
+  1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
