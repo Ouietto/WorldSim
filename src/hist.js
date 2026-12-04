@@ -1792,6 +1792,11 @@ function generalBreak(o,a){const s=S,w=WD,id=o.id;const c=genSeat(o,a);if(c<0||d
 // village's orbit, against its own solidarity; another state's pull must first let the old orbit fade. The deeper the orbit, the
 // likelier the village joins, already partly bound
 const ORBIT=swOn('orbit'),ORBP=ORBIT&&!swOn('noorbprot'),ORBF=ORBIT&&!swOn('noorbfood'),ORBK=ORBIT&&!swOn('noorbkin'),ORBT=ORBIT&&!swOn('noorbtrade'),ORBS=ORBIT&&!swOn('noorbprest');
+// (orbit, trade part; 2026-12-04, run 157: caravans in stateless land are about 0, so the old trade part never acted) the goods tie
+// between a village and a state: what the village's land yields that the state is short of (salt, ores, timber, spices), and the
+// wares of the state's cities that the village can buy (a city-heavy realm sells more than its own people use)
+function orbGoods(o,i){const s=S;if(!o.gs||!s.ore)return 0;let sell=0;for(let g=0;g<7;g++){const v=g===1?Math.min(1,s.forest[i])*0.3:s.ore[g][i];if(v>0){const sh=clamp(1-o.gs[g]/(o.gd[g]+1),0,1);if(v*sh>sell)sell=v*sh}}
+  const wares=clamp(o.gs[7]/(o.gd[7]+1)-1,0,1);return sell+0.5*wares}
 function orbitPass(){const s=S,w=WD,r=s.r,y=s.year;if(!s.orb){s.orb=new Float32Array(N);s.orbBy=new Int32Array(N)}if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}
   for(const i of w.landIdx){if(s.pol[i]||s.pop[i]<1){if(s.orb[i]){s.orb[i]=0;s.orbBy[i]=0}continue}
     let best=0,bq=0,bj=-1;
@@ -1799,7 +1804,7 @@ function orbitPass(){const s=S,w=WD,r=s.r,y=s.year;if(!s.orb){s.orb=new Float32A
       const reach=Math.exp(-dd(j)/(o.h||6)),thr=Math.min(1,(s.thr?s.thr[i]:0)+(s.raidC&&y-s.raidC[i]<20?0.5:0)),
         prot=ORBP?thr*Math.min(1,coverAt(o,j)):0,hung=clamp(2*(s.pop[i]/(s.K[i]+1)-0.9),0,1),food=ORBF?hung*clamp(1.1-(o.press??1),0,1):0,
         ei=s.eth[i],kin=ORBK?((ei>=0&&o.core>=0&&(ei===o.core||ethDist(ei,o.core)<=0.22))?0.6:0)+((s.rel[i]>=0&&s.rel[i]===o.rel)?0.4:0):0,
-        trade=ORBT?Math.min(1,s.car[i]+s.car[j]):0,prest=ORBS?Math.min(1,o.pop/(20*(s.pop[i]+1)))*Math.min(1,(y-o.born)/200):0,
+        trade=ORBT?Math.min(1,s.car[i]+s.car[j]+orbGoods(o,i)):0,prest=ORBS?Math.min(1,o.pop/(20*(s.pop[i]+1)))*Math.min(1,(y-o.born)/200):0,
         friend=s.hostBy[i]===q?1-Math.exp(-(y-s.hostY[i])/40):1,
         pull=reach*friend*(0.3*prot+0.25*food+0.2*kin+0.15*trade+0.1*prest);
       if(pull>best){best=pull;bq=q;bj=j}}
