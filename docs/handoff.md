@@ -16,8 +16,8 @@ compressed version: where things are, how to work, what is done, what is next.
   `/home/claude/worldsim` (attach with push access first). Build: `python3 src/build.py` (writes index.html; warns about code
   hidden behind end-of-line comments).
 - Steppe: see the full-world audit and the steppe bug fixes below (2026-12-04); default region fingerprint now 9bde0bee2507.
-- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-04, branch commit 415b7a3d, main 600a85dc: everything
-  through run 157, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
+- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-04, branch commit 8e06e2cc, main 5d0f5da7: everything
+  through run 157 plus Auto speed and the steppe fixes, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
   `?sw=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost&kv=wbuild:0.5` (add `orbit` and `,orbk:2` for the orbit).
 - Simulation code: `src/hist.js` (main loop, politics, war, growth, techniques), `society.js` (deals, frontier horsemen,
   portions, saddle and court, rally), `herds.js` (herds, riding, mounted skill), `crops.js`, `tech.js`, `world.js` (land,
@@ -912,7 +912,16 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   unchanged: vacuum, defection and the rebel cession act only for the court's own rebels (`cwR`), not outside backers; the general's
   breakaway reads the distance of his realm's province nearest his army (`genSeat`), not the enemy's; the campaign's odds (`oddsAt`)
   now share the assault's own odds (`assaultOdds`: walls and supply, riders on the steppe, desert, tsetse, kin, schools, tropics,
-  grain, ecology, and mobility; `nooddsfull` for the old). Refactor checked by fingerprint.
+  grain, ecology, and mobility; `nooddsfull` for the old). Refactor checked by fingerprint. Smoke test passed (24.8 min).
+  **Probe steppe.js (seed 1, full world to 1 CE), old / fixed: largest horde 3,782 / 2,882 area units; khan joins 11,753 / 8,462;
+  breakthroughs 9 / 1.** Largest horde at 3000, 2500, 2000, 1500, 1000, 500 BCE, 1 CE: old 836, 3752, 426, 2616, 2550, 2817, 2040;
+  fixed 1366, 2078, 232, 467, (23), 316, 676. Smaller after 2000 BCE but still far too large early, and a confederation of 2.4M people
+  in North America (47 N, 118 W) at 1 CE: herding where there are no herd animals, to check. The design (grass, reach, followers,
+  shedding) is the real cause; to talk through with Nein.
+- **Orbit, trade part (8e06e2cc; agreed with Nein after run 157):** `orbGoods`: what the village's land yields that the state is short
+  of (salt, ores, timber, spices: the largest yield × shortage) plus half the state's surplus of city wares; replaces caravans (about 0
+  in stateless land) in the trade part. Seed 1 to 2500 BCE, C + orbit at 2: 626 villages joined against 602 without the trade part.
+- **Test build updated (main 5d0f5da7 from branch 8e06e2cc):** Auto speed, steppe fixes, orbit goods ties.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
   neighbour lean toward it (less threat on that border, likelier to go over in a crisis or invasion); merchant regimes (trade
   income, merchant command weight) spread by influence (trading posts, treaties, clients), shallow and route-dependent. Hook:
