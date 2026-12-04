@@ -15,8 +15,9 @@ compressed version: where things are, how to work, what is done, what is next.
   default region fingerprint now a1a55711e6ff (seed 1 at 2500 BCE) after the 2026-11-27 NaN fixes). Clone at
   `/home/claude/worldsim` (attach with push access first). Build: `python3 src/build.py` (writes index.html; warns about code
   hidden behind end-of-line comments).
-- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 13 Nov, branch commit 69c7bf8: steppe, frontier
-  horsemen, deals, roads, three clocks, audit fixes; not yet mobility, supply lines or the land changes).
+- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-04, branch commit 415b7a3d, main 600a85dc: everything
+  through run 157, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
+  `?sw=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost&kv=wbuild:0.5` (add `orbit` and `,orbk:2` for the orbit).
 - Simulation code: `src/hist.js` (main loop, politics, war, growth, techniques), `society.js` (deals, frontier horsemen,
   portions, saddle and court, rally), `herds.js` (herds, riding, mounted skill), `crops.js`, `tech.js`, `world.js` (land,
   climate fields, switches and knobs), `provinces.js`. Interface: `ui.js`, `shell.html`.
