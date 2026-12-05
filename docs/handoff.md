@@ -1012,7 +1012,7 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   in band); eastern steppe under one power 24% → 0% (real 60%); breakthroughs 6.5 → 4.0 (in band); frontier archers at 1000 BCE 78% →
   41% (real 0-15%), at 1 CE 68% → 54% (real 80%); horse unchanged (3228 BCE). Events a millennium: calls 1,946, edge ride-offs 74
   (default 0: the old edge rule, cohesion below 0.5, never fires), khan joins 9,348 → 3,111, hungry joins 1,635 → 1,075,
-  submissions 44 → 72. Still: a peak of about 28M km² (the Mongol Empire's was 24M; the Xiongnu's 4-9M).
+  submissions 44 → 72. Still: a peak of about 28M km² (the Mongol Empire's was 24M; the Xiongnu's 4-9M). Smoke test with SW=muster passed (20.9 min).
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
