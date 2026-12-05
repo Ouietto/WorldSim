@@ -1003,6 +1003,16 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   growing by submissions and taking land rather than joins.
 - **Run 160 (launched 2026-12-05; full world, 16 seeds to 1 CE):** defaults; muster; muster without each of its six parts; muster +
   pasture.
+  **Result (029d29f2; score / error; largest horde at its peak, at 1000 BCE, at 1 CE, medians in area units):** defaults 40.3% / 2.06;
+  4,161, 1,072, 1,075. **muster 41.7 / 2.03; 2,763, 438, 785**; without speed 41.9 / 2.06, 4,000 (speed is what lowers the peak);
+  without men at the fight 42.8 / 2.03, 2,521; without guards 41.1 / 2.02, 2,754; without the call 40.7 / 1.99, 2,865; without its
+  cost 41.5 / 2.01, 2,954; without edge drift 40.2 / 2.07, 2,847; muster + pasture 42.4 / 2.01, 2,506 (none significant). Per seed,
+  muster's peaks fall between 3450 BCE and 1 CE, most after 1000 BCE (default: 2800-200 BCE, many before riding). With muster:
+  confederations of 20+ provinces 108 → 240, their median life 77 → 42 years; steppe empires of 1M km²+ live 59 years (94; real 96,
+  in band); eastern steppe under one power 24% → 0% (real 60%); breakthroughs 6.5 → 4.0 (in band); frontier archers at 1000 BCE 78% →
+  41% (real 0-15%), at 1 CE 68% → 54% (real 80%); horse unchanged (3228 BCE). Events a millennium: calls 1,946, edge ride-offs 74
+  (default 0: the old edge rule, cohesion below 0.5, never fires), khan joins 9,348 → 3,111, hungry joins 1,635 → 1,075,
+  submissions 44 → 72. Still: a peak of about 28M km² (the Mongol Empire's was 24M; the Xiongnu's 4-9M).
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
