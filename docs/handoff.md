@@ -985,7 +985,24 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   pasture; the edge beyond reach drifts off). Nein: guarding clans count fully when attacked at home; when a border is genuinely
   threatened, quieter borders send men, taking travel time into account; the interior can be mustered too, at a cost to unity or by
   causing division. Refined design put to him (muster by need with arrival by speed, quiet borders thinned and open to neighbours,
-  interior muster paid in herds and in debt to the clans, the khan's character choosing how far to call). Awaiting go.
+  interior muster paid in herds and in debt to the clans, the khan's character choosing how far to call). Nein: go.
+- **Opt-in `muster` (knobs `hspd`, `hcall`, `hcost`; built 2026-12-05):** `nohspeed`: a horde's reach factor is its speed, 1 on foot,
+  + 0.5 wheels, + 3 × riding (rideAdm), + 1.5 camels in the desert (× hspd), replacing 1.4 × (1 + 0.8 riding); hReach fades with
+  distance × (1.3 − 0.6 cohesion) instead of × 4(1 − cohesion)²; clans join a khan (both paths) × the fade of the khan's court's
+  season ride (400 km × speed; fade exp(−max(0, km − 150)/R)). `nohmen`: musterPass (yearly, before politics) puts each horde's land
+  into blocks of 5×5 grid cells (about 500 km) with their fighting men (herders whole, others a quarter); a horde attacks with the
+  share of its men within a season's ride of the province (home block whole) and defends with those within 0.35 of it, inside the
+  strength (strength × share)^scaleExp instead of × hReach. `nohguard`: men on pasture beside another realm stay (0.7 of them at war
+  with it, 0.3 otherwise): they defend in full but do not attack. `nohcall`: a block whose attackers last year outmatched its men (the
+  largest Ua/Ud, halved each year) above 1.3 − 0.5 competence − 0.3 (boldness − 0.5) calls the others: each sends (excess × hcall) ×
+  (1 − guard) × its fade to the front, arriving there and leaving home thinner (`ev.call`). `nohcost`: senders' herds × (1 − 0.04 ×
+  sent), the interior's unity − 0.03 × sent, owed + 0.3 × men called / all men. `nohdrift`: the far edge (farthest province by km) can
+  ride off whatever the cohesion, at 0.3 × hedge × ((1 − reach there) + looseness below 0.5), against the khan's men there. Defaults
+  unchanged (9bde0bee2507; full world 3226ddeaf05c). Probe hpeak.js seed 1 (muster): khan joins 20-60 a half-century (default
+  150-530), largest horde about 1,500 at 4650 BCE (default 3,116), several confederations of 1,000-1,800 come and go 4850-4450 BCE,
+  growing by submissions and taking land rather than joins.
+- **Run 160 (launched 2026-12-05; full world, 16 seeds to 1 CE):** defaults; muster; muster without each of its six parts; muster +
+  pasture.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

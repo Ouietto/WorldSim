@@ -482,7 +482,7 @@ function herdYear(){
   // 4,000 years (2026-11-12 logs: no Pontic province ever bordered a horde), so nothing stood ready to enter Hungary
   // (yearly; was every second year at twice the chance)
   if(KH){const J=[];for(const i of w.landIdx){if(s.pol[i]||s.pop[i]<1||!(s.past[i]>0.5)||!(w.nomad[i]||w.desert[i]))continue;let bq=0,bv=0,bj=-1;
-      for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(o.kind!=='horde'||o.cells<5)continue;const v=prestOn()?0.12*knob('join')*Math.min(1,2*(o.prest||0))*(0.5+(o.sat??0.5)):0.01*knob('join')*(1+3*Math.min(1,o.prest||0))*(0.5+(o.sat??0.5));if(v>bv){bv=v;bq=q;bj=j}}
+      for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(o.kind!=='horde'||o.cells<5)continue;const v=(prestOn()?0.12*knob('join')*Math.min(1,2*(o.prest||0))*(0.5+(o.sat??0.5)):0.01*knob('join')*(1+3*Math.min(1,o.prest||0))*(0.5+(o.sat??0.5)))*(MSPD?hFade(kmB(o.capital,i),hordeRideKm(o)):1);if(v>bv){bv=v;bq=q;bj=j}}
       if(bq){const pj=1-Math.sqrt(1-Math.min(1,2*bv));if((rk(i),s.r())<(OLDST?pj:pF(pj,bj,i)))J.push(i,bq,bj)}}
     for(let k=0;k<J.length;k+=3){const i=J[k];if(s.pol[i])continue;s.pol[i]=J[k+1];s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[J[k+2]]+2);s.khanW=(s.khanW||0)+1}}
   // (switch hunger, with herds; Nein 2026-11-05: hungry herders trade, raid, follow a khan, move or settle) a herding people's hardship
@@ -494,7 +494,7 @@ function herdYear(){
       const v=hs[i],th=0.15+0.2*(((i*2654435761)>>>0)/4294967296);hg[i]=clamp((0.8-v)/0.6,0,1);ry[i]=v<th?Math.min(60000,ry[i]+1):0;
       // (switch khan) hungry clans outside any horde follow the strongest khan next door
       if(KH&&hg[i]>0.4&&!s.pol[i]){const u=(rk(N+i),s.r());let bq=0,bp=0,bj=-1;if(!OLDST||u<0.15)for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(q&&s.pols[q].kind==='horde'){const pw=s.pols[q].pop;if(pw>bp){bp=pw;bq=q;bj=j}}}
-        if(bq&&!OLDST&&u>=pF(0.15,bj,i))bq=0;
+        if(bq&&!OLDST&&u>=pF(0.15*(MSPD?hFade(kmB(s.pols[bq].capital,i),hordeRideKm(s.pols[bq])):1),bj,i))bq=0;
         if(bq){s.pol[i]=bq;s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[bj]+2);s.khanJ=(s.khanJ||0)+1}}
       // a clan inside a horde holds on longer before it gives up the herds: the khan's loot and tribute carry it
       if(ry[i]>=(KH&&s.pol[i]&&s.pols[s.pol[i]].kind==='horde'?8:5))settleRuined(i)}}
@@ -1858,7 +1858,7 @@ function strength(o){const rd=rideOf(o);if(o.kind!=='horde'&&armyOn()){const men
 function power(o){return Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*milAt(o.capital)}
 const dd=i=>S.dist[i]>=65534?40:Math.min(60,S.dist[i]*0.5);
 function defense(j){const s=S,w=WD,q=s.pol[j];let Ud;
-  if(q){const d=s.pols[q];Ud=Math.pow(strength(d)+1,P.scaleExp)*(0.5*d.S+0.5*s.s[j])*milAt(j)*hReach(d,dd(j))*(0.6+0.4*s.integ[j]);if(d.kind==='state'&&fieldOn())Ud*=localForce(d,j);if(d.kind==='state')Ud*=1+0.5*thrAt(j)}
+  if(q){const d=s.pols[q];const shD=MMEN&&d.kind==='horde'?menShare(d,j,1):-1;Ud=Math.pow(strength(d)*(shD>=0?shD:1)+1,P.scaleExp)*(0.5*d.S+0.5*s.s[j])*milAt(j)*(shD>=0?1:hReach(d,dd(j)))*(0.6+0.4*s.integ[j]);if(d.kind==='state'&&fieldOn())Ud*=localForce(d,j);if(d.kind==='state')Ud*=1+0.5*thrAt(j)}
   else Ud=Math.pow((s.rally&&s.rally[j]>0?2*s.rally[j]:pEq(j)*4)+1,0.75)*s.s[j]*milAt(j)*0.8*(1+1.5*hardOf(s.eth[j]));
   return Ud*(1+1.6*w.rough[j])*(1+2.5*s.fort[j]*(UPKEEP&&q?1-0.6*unpaidOf(s.pols[q]):1))*(1+0.6*s.colony[j]+(q?0.3*(s.pols[q].nob||0)+(j===s.pols[q].capital&&s.pols[q].tier==='City-state'?0.4:0):0));
 }
@@ -1880,7 +1880,56 @@ const openAt=j=>{const s=S,w=WD;return (1-Math.min(1,s.forest[j]))*(1-0.7*Math.m
 function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Math.min(1,3*s.horse[c]);
   return Math.max(rideAtCell(c,off)*hs,0.8*s.camel[c]*w.desert[j])*openAt(j)+(horde?0:0.15*Math.min(1,s.road?s.road[j]:0))}
 // a horde's reach does not fade with distance from the khan's camp while it holds together; a loose one is held only near it
-const hReach=(o,d)=>o.kind==='horde'&&!swOn('nohreach')?Math.exp(-d/o.h*Math.pow(1-clamp(o.S,0,1),2)*4):Math.exp(-d/o.h);
+// A khan's reach is how many of his people he can gather in one place, and how fast (opt-in muster, knobs hspd, hcall, hcost; Nein
+// 2026-12-05: "the reach should be limited by how fast his people can move. Since his people are his troops they should have to
+// defend territory"; and "if genuinely threatened a less intense border should have its men mustered and sent to assist an attacked
+// border, taking transport time into account; the interior could be mustered but it could lower unity or cause division"). Until
+// now a cohesive horde fought with all its people everywhere, barely fading with distance (×25 at cohesion 0.9), so herders on
+// foot held most of the steppe (probe hpeak.js: 3,116 area units in Kazakhstan at 4650 BCE, before any horse). Parts, each with
+// its own off switch:
+//  nohspeed  the reach is set by how the people move: on foot, with wagons, mounted (horses and riding skill), with camels in the
+//            desert; cohesion only nudges it (×0.7 to ×1) instead of the old near-removal of distance; clans join a khan (both
+//            paths) only as far as his court's season ride carries
+//  nohmen    a horde fights with the men within a ride of the fight: its land in blocks of about 500 km, each block's fighting men
+//            (herders whole, others a quarter), faded by distance over one season's ride (400 km on foot, 1,600 mounted)
+//  nohguard  clans on exposed pasture (beside another realm; more at war) stay to guard it: they fight in full at home but do not
+//            ride out to attack
+//  nohcall   when a block is genuinely threatened (last year's attackers outmatched the men there), the khan calls men from the
+//            rest: each block sends a share by how soon it can arrive and how little it must guard; senders are thinner at home.
+//            An able or bold khan calls sooner
+//  nohcost   men called from their herds cost: the herds of the sending clans suffer, the followers expect pay for a war that
+//            brings no loot (owed), and the interior clans called hardest lose unity
+//  nohdrift  the far edge, out of the khan's reach, can ride off whatever the horde's cohesion (before: only below 0.5)
+const MUST=swOn('muster'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
+// how fast a horde's people move, as a factor on its reach (1 on foot)
+function hordeSpeed(o,c){const s=S,w=WD;return knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
+// one season's ride for its fighting men, in km
+const hordeRideKm=o=>400*(o.spd||1);
+const blkKey=i=>(Math.floor(WD.cxA[i]/5)*1000+Math.floor(WD.cyA[i]/5));
+const hFade=(km,R)=>Math.exp(-Math.max(0,km-150)/R);
+// every year, before politics: each horde's blocks, their men, guards, the threatened block and the men called to it
+function musterPass(){const s=S,w=WD,y=s.year,G=new Map();
+  for(const id of s.alive){const o=s.pols[id];if(o.kind!=='horde')continue;o.spd=hordeSpeed(o,o.capital);o._mb=null;o._blk=new Map();o._shA=new Map();o._shD=new Map();G.set(id,{o,B:new Map()})}
+  if(!G.size)return;
+  for(const i of w.landIdx){const q=s.pol[i];if(!q)continue;const g=G.get(q);if(!g)continue;const o=g.o,pp=s.pop[i];if(pp<1)continue;
+    const m=s.past[i]>0.5&&(w.nomad[i]||w.desert[i])?pp:0.25*pp,k=blkKey(i);let b=g.B.get(k);if(!b){b={k,men:0,c:i,cm:0,ex:0,ew:0,prov:[],sent:0,arr:0};g.B.set(k,b)}
+    b.men+=m;b.prov.push(i);if(m>b.cm){b.cm=m;b.c=i}o._blk.set(i,k);
+    if(MGUARD){let ex=0;for(let e=w.nbS[i];e<w.nbS[i+1];e++){const j=w.nbA[e];if(j<0||!w.land[j])continue;const qj=s.pol[j];if(qj&&qj!==q){const t=o.enemies.has(qj)?0.7:0.3;if(t>ex)ex=t}}b.ex+=m*ex}}
+  for(const {o,B} of G.values()){const L=[...B.values()];let M=0;for(const b of L){M+=b.men;b.guard=b.men>0?b.ex/b.men:0}o._mb={L,M,R:hordeRideKm(o),f:null};
+    if(!MCALL||!o.hitB||!L.length)continue;
+    // the threatened block: where last year's attackers most outmatched the men there (remembered half a year more)
+    let f=null,T=0;for(const [k,v] of o.hitB){const b=B.get(k);if(b&&v>T){T=v;f=b}}for(const [k,v] of o.hitB){if(v<0.05)o.hitB.delete(k);else o.hitB.set(k,v*0.5)}
+    const R_=o.ruler||{},th=1.3-0.5*(R_.comp??0.5)-0.3*((R_.aggr??0.5)-0.5);if(!f||T<=th)continue;
+    const c=clamp((T-th)*knob('hcall'),0,1);o._mb.f=f;let arr=0,costM=0;
+    for(const b of L){if(b===f)continue;const km=kmB(b.c,f.c),av=hFade(km,o._mb.R);if(av<0.05)continue;b.sent=c*(1-b.guard)*av;arr+=b.sent*b.men;
+      if(MCOST&&b.sent>0.01){const inner=1-b.guard;costM+=b.sent*b.men;for(const i of b.prov){if(s.hs)s.hs[i]=Math.max(0.2,s.hs[i]*(1-0.04*knob('hcost')*b.sent));s.s[i]=Math.max(0.02,s.s[i]-0.03*knob('hcost')*b.sent*inner)}}}
+    f.arr=arr;s.callN=(s.callN||0)+1;if(MCOST&&M>0&&bountyOn())o.owed=clamp((o.owed||0)+0.3*knob('hcost')*costM/M,0,1.5)}}
+// the share of a horde's men that can stand at province i: to attack from it (def 0) or to defend it (def 1)
+function menShare(o,i,def){const mb=o._mb;if(!mb||!(mb.M>0))return hReach(o,dd(i));const C=def?o._shD:o._shA;const v0=C.get(i);if(v0!==undefined)return v0;
+  const k0=o._blk.get(i),R=mb.R,Rr=def?0.35*R:R;let t=0;
+  for(const b of mb.L){const home=b.k===k0,av=b.men*(1-b.sent)*(def?1:1-(b.guard||0));if(av<=0)continue;t+=av*(home?1:hFade(kmB(b.c,i),Rr))}
+  if(mb.f&&mb.f.k===k0)t+=mb.f.arr;const v=clamp(t/mb.M,0.01,1);C.set(i,v);return v}
+const hReach=(o,d)=>o.kind==='horde'&&!swOn('nohreach')?(MSPD?Math.exp(-d/o.h*(1.3-0.6*clamp(o.S,0,1))):Math.exp(-d/o.h*Math.pow(1-clamp(o.S,0,1),2)*4)):Math.exp(-d/o.h);
 // the odds of one assault from unit i on unit j, before mobility: the defender's ground, walls and supply, kinship, schooling, the
 // tropics, the grain and the ecology. Shared by attack() and by the campaign's and bandwagon's choice of target (oddsAt), which
 // until 2026-12-04 left out every term after defense(), so on the steppe or in the desert campaigns aimed at what they could not take.
@@ -1908,7 +1957,7 @@ function attack(o,i,j,sea){
   const s=S,w=WD,q=s.pol[j];
   if(ORBIT&&!q&&o.kind==='state'){if(!s.hostBy){s.hostBy=new Int32Array(N);s.hostY=new Float32Array(N)}s.hostBy[j]=o.id;s.hostY[j]=s.year}
   const di=dd(i);
-  let Ua=Math.pow(strength(o)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i,1)*hReach(o,di);
+  const shA=MMEN&&o.kind==='horde'?menShare(o,i,0):-1;let Ua=Math.pow(strength(o)*(shA>=0?shA:1)+1,P.scaleExp)*(0.5*o.S+0.5*s.s[i])*milAt(i,1)*(shA>=0?1:hReach(o,di));
   // (switch nosupply) a horde lives off its herds: striking out of farmland, far from grass, it has little to feed its horses on
   if(o.kind==='horde'&&!swOn('nosupply')&&!w.nomad[i]&&!w.desert[i])Ua*=0.6+0.4*clamp(s.past[i]/0.5,0,1);const FLD=fieldOn();if(sea&&o.stSl>0)Ua*=1+0.3*Math.min(1,o.stSl/50000);if(FLD&&o.kind==='state'){Ua*=localForce(o,i);if(o.cmdTop===2&&q&&s.pols[q].rel!==o.rel)Ua*=1.2}if(sea){const dq=s.pol[j]?s.pols[s.pol[j]]:null;const nv=x=>x?(0.3+s.nav[x.capital]+0.5*s.ocean[x.capital])*Math.min(1,0.2+2*(x.coastN||0)/Math.max(1,x.cells||0)):0;Ua*=clamp(0.35+0.5*(nv(o)-0.7*nv(dq)),0.15,0.9)}
   if(!q&&s.pop[j]<1){if(!sea&&s.r()<(o.kind==='horde'?0.15*(0.15+0.85*rideOf(o)):dd(i)<0.45*o.h||s.fort[i]>0.3?0.05:0.005)&&(o.kind!=='horde'||w.nomad[j]||w.desert[j])){s.pol[j]=o.id;s.taken[j]=s.year;s.dist[j]=Math.min(65534,s.dist[i]+stepCost(i,j))}return}
@@ -1921,6 +1970,7 @@ function attack(o,i,j,sea){
         if(e>=0&&s.eths[e]&&(o.cA||o.cells)>=25&&s.r()<0.02)chron('war',`The ${o.full} sends columns into the lands of the ${s.eths[e].name} to take slaves.`,j,[R_(o),RE(s.eths[e])])}}
     return}
   const pw3=assaultOdds(o,i,j,Ua);Ua=AO.Ua;const Ud=AO.Ud,kin=AO.kin;
+  if(MCALL&&q&&s.pols[q].kind==='horde'){const d=s.pols[q],k=d._blk?d._blk.get(j):undefined;if(k!==undefined){const hb=d.hitB||(d.hitB=new Map()),v=Ua/(Ud+1e-9);if(!(hb.get(k)>=v))hb.set(k,v)}}
   // mobility: the faster side picks its moment (several looks at the odds), slips away when beaten unless caught, and wears the
   // enemy down even when it cannot take the ground
   let dm=0,pw4=pw3;const MB=mobOn()&&!sea;
@@ -2441,7 +2491,7 @@ function* politicsG(){
     if(SWt&&o.kind==='state'){let inp=0;if(y-anyRaidY(o)<5){const h=y-(o.raidY||-1e9)<5?pols[o.raidBy]:null;inp+=h&&h.alive&&h.kind==='horde'?0.6:0.3}
       if(o.enemies.size){let mx=0;const me=power(o)+1;for(const [q] of o.enemies){const e=pols[q];if(e&&e.alive)mx=Math.max(mx,power(e)/me)}inp+=Math.min(0.6,0.5*mx)}
       o.thr=(o.thr||0)*0.97+0.03*Math.min(1,inp)}
-    o.h=P.reach*(1+0.04*genAt(1,c)+0.05*genAt(2,c))*(1+0.8*s_recK[c]+0.5*s_law[c]+0.7*s_roads[c]+0.4*s_coin[c]+0.6*s_gun[c])*(0.7+0.6*comp)*(o.kind==='horde'?1.4*(1+0.8*rideAdm(o,c)):1)*(o.kind==='state'?0.75+0.5*Math.min(1.4,o.cplx||0.2):1)*(1+0.15*s_tk[24][c]+0.1*s_tk[31][c])*(o.kind==='state'?0.55+0.45*Math.min(1.2,0.2+o.info.spd):1);
+    o.h=P.reach*(1+0.04*genAt(1,c)+0.05*genAt(2,c))*(1+0.8*s_recK[c]+0.5*s_law[c]+0.7*s_roads[c]+0.4*s_coin[c]+0.6*s_gun[c])*(0.7+0.6*comp)*(o.kind==='horde'?(MSPD?hordeSpeed(o,c):1.4*(1+0.8*rideAdm(o,c))):1)*(o.kind==='state'?0.75+0.5*Math.min(1.4,o.cplx||0.2):1)*(1+0.15*s_tk[24][c]+0.1*s_tk[31][c])*(o.kind==='state'?0.55+0.45*Math.min(1.2,0.2+o.info.spd):1);
     const Et=etOf(o);
     if(VIG&&o.kind==='state'){const cp=o.ruler&&o.ruler.comp!=null?o.ruler.comp:0.5,
         pr=clamp(vigWar(o)+(y-(o.raidY||-1e9)<10?vigRaid(o):y-anyRaidY(o)<10?0.05:0)+0.4*Math.min(1,o.shock||0)+Math.max(0,o.press-0.95),0,1),
@@ -2892,7 +2942,7 @@ function* stepG(){
   if(FD>1){if(hv)for(let k=0;k<3;k++){rsd('tech'+k);techStep(0,1);yield}}
   else{const k=ymod(s.year,3);rsd('tech');techStep(k===0?0:k===1?0.34:0.67,k===0?0.34:k===1?0.67:1);yield}   // yearly clock; a third of the land each year, so each province is still visited once in three years at the same cost
   if(hv){rsd('disease');disease()}if(ymod(s.year,10)===5){rsd('pool');poolPass()}if(ymod(s.year,10)===7){rsd('caravan');caravanPass()}yield;
-  if(hv)yield* politicsG();if(fieldOn()&&s.alive.length){rsd('army');armyYear();if(CAMP){rsd('camp');campaignPass()}}if(ORBIT&&s.alive.length){rsd('orbit');orbitPass()}
+  if(hv){if(MUST&&s.alive.length)musterPass();yield* politicsG()}if(fieldOn()&&s.alive.length){rsd('army');armyYear();if(CAMP){rsd('camp');campaignPass()}}if(ORBIT&&s.alive.length){rsd('orbit');orbitPass()}
   rsd('rally');rallyPass();if(armyOn()){rsd('band');bandWars(1)}if(ymod(s.year,10)===3&&goodsOn()&&s.alive.length){rsd('goods');goodsPass()}if(ymod(s.year,10)===6&&slaveOn()&&s.alive.length){rsd('slave');slavePass()}if(ymod(s.year,10)===8&&worksOn()&&s.alive.length){rsd('road');roadPass()}if(hv){rsd('front');frontierPass()}
   if(s.year%20===0){yield;rsd('eth');ethPass(true);yield;rsd('rel');relPass()}
   if(ymod(s.year,10)===3){rsd('crop');cropPass();yield}

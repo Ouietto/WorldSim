@@ -569,14 +569,19 @@ function dealHeir(o){const s=S,R=o.ruler;if(!o.dealE||!o.dealE.size||!(R.greed>0
 // The edge of a loose horde (switch nohreach, knob hedge; Nein 2026-11-13). While a horde holds together its khan is obeyed to the
 // edge of the grass; when it does not, the lesser khans at the far end weigh their own strength against what he can bring that far,
 // and may ride off with their stretch of pasture as a horde of their own. Checked each decade.
-function hordeEdge(o){const s=S,r=s.r,w=WD;if(swOn('nohreach')||o.kind!=='horde'||!o.alive||(o.S??1)>=0.5)return;
-  if(!(r()<0.3*knob('hedge')*(0.5-o.S)/0.5))return;
-  const P_=polCells(o.id);if(P_.length<8)return;let far=-1,md=0;for(const i of P_){const d=dd(i);if(d>md&&i!==o.capital){md=d;far=i}}
-  if(far<0||md<0.5*(o.h||6))return;
+function hordeEdge(o){const s=S,r=s.r,w=WD;if(swOn('nohreach')||o.kind!=='horde'||!o.alive||(!MDRIFT&&(o.S??1)>=0.5))return;
+  // (muster, nohdrift) the far edge rides off when the khan cannot reach it, whatever the horde's cohesion: the farthest province by
+  // km, and the chance by how little of a season's ride reaches it, plus the old looseness below cohesion 0.5
+  let P_=null,far=-1,md=0,rch=1;
+  if(MDRIFT){P_=polCells(o.id);if(P_.length<8)return;let mk=0;for(const i of P_){if(i===o.capital)continue;const km=kmB(i,o.capital);if(km>mk){mk=km;far=i}}if(far<0)return;md=dd(far);rch=hFade(mk,hordeRideKm(o));
+    if(!(r()<0.3*knob('hedge')*Math.min(1,(1-rch)+Math.max(0,0.5-(o.S??1))/0.5)))return}
+  else{if(!(r()<0.3*knob('hedge')*(0.5-o.S)/0.5))return;
+  P_=polCells(o.id);if(P_.length<8)return;for(const i of P_){const d=dd(i);if(d>md&&i!==o.capital){md=d;far=i}}
+  if(far<0||md<0.5*(o.h||6))return}
   const seen=new Set([far]),C=[far],nA=w.nbA,nS=w.nbS;for(let k=0;k<C.length;k++){const i=C[k];for(let d=nS[i];d<nS[i+1];d++){const j=nA[d];if(j>=0&&!seen.has(j)&&s.pol[j]===o.id&&j!==o.capital&&dd(j)>0.6*md){seen.add(j);C.push(j)}}}
   if(C.length<3||C.length>0.5*P_.length)return;
   let pp=0,sol=0;for(const i of C){pp+=s.pop[i];sol+=s.s[i]}sol/=C.length;
-  const F=Math.pow(pp+1,P.scaleExp)*(0.3+sol),G=Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*hReach(o,md),rho=F/(G+1);
+  const F=Math.pow(pp+1,P.scaleExp)*(0.3+sol),G=MDRIFT&&o._mb&&o._mb.M>0?Math.pow(strength(o)*Math.max(0.02,menShare(o,far,1)-pp/o._mb.M)+1,P.scaleExp)*(0.3+o.S):Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*hReach(o,md),rho=F/(G+1);
   if(!(r()<rho/(1+rho)))return;
   const top=C.reduce((a,i)=>s.pop[i]>s.pop[a]?i:a,C[0]),nid=newPolity(top,o,{kind:'horde',origin:{type:'rebellion',from:o.id,why:'edge'}}),n=s.pols[nid];
   for(const i of C){s.pol[i]=nid;s.taken[i]=s.year}n.prest=0.3*(o.prest||0);s.hEdgeN=(s.hEdgeN||0)+1;o.shock=(o.shock||0)+0.2;
