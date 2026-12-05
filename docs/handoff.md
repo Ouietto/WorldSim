@@ -982,7 +982,10 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
 - **Horde reach by speed (Nein 2026-12-05: "the reach should be limited by how fast his people can move. Since his people are his
   troops they should have to maybe defend territory, so that should be taken into account when expanding"):** design put to him
   (speed sets reach, cohesion only a mild factor; a horde fights with the men within a ride of the fight; men tied down by exposed
-  pasture; the edge beyond reach drifts off). Awaiting go.
+  pasture; the edge beyond reach drifts off). Nein: guarding clans count fully when attacked at home; when a border is genuinely
+  threatened, quieter borders send men, taking travel time into account; the interior can be mustered too, at a cost to unity or by
+  causing division. Refined design put to him (muster by need with arrival by speed, quiet borders thinned and open to neighbours,
+  interior muster paid in herds and in debt to the clans, the khan's character choosing how far to call). Awaiting go.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
