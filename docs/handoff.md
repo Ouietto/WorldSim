@@ -976,6 +976,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   come and go within a century (4800-4600 BCE). Frontier joins 150-330 a half-century. The reach of a cohesive horde (barely fading
   with distance; riding adds at most ×1.8) lets herders on foot hold most of the steppe. Put to Nein: reach mainly from how fast
   people move (horses, camels, wagons), cohesion second.
+- **Default (Nein 2026-12-05, "make that the default along with the herding fix"):** horse taming rate 0.008 (run 159's htame 2; knob
+  `htame` now scales that; `oldherd` keeps 0.004 and with `oldsteppe` restores the old history, 5c951f093dca at 7000 BCE). Region
+  fingerprint unchanged 9bde0bee2507; full world at 7000 BCE 3226ddeaf05c (no horse yet by then). Test build updated.
+- **Horde reach by speed (Nein 2026-12-05: "the reach should be limited by how fast his people can move. Since his people are his
+  troops they should have to maybe defend territory, so that should be taken into account when expanding"):** design put to him
+  (speed sets reach, cohesion only a mild factor; a horde fights with the men within a ride of the fight; men tied down by exposed
+  pasture; the edge beyond reach drifts off). Awaiting go.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

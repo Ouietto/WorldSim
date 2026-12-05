@@ -181,8 +181,9 @@ function herdPass(){
   for(let sp=0;sp<HERDS.length;sp++){const d=s.dom[sp],wild=s.wA?s.wA[sp]:w.wild[sp],Pg=s.domP[sp];
     // (knob htame, 2026-12-04) the horse's rate: with herding coming only from grazing hearths (oldherd off), herders reach the cold
     // steppe about 5000 BCE and, at 0.004, tame the horse about 600 BCE (run 158; real 3500); before, China's pig farmers carried
-    // herding and tamed it at the Liao about 2900 BCE
-    const rate=[0.004*knob('htame'),0.003,0.0012,0.0015,0.005][sp];
+    // herding and tamed it at the Liao about 2900 BCE. At 0.008 (run 159, default since 2026-12-05 with Nein's go) the first horse
+    // comes about 3250 BCE at 48 N 69 E, Botai's country, in all 16 histories. oldherd keeps 0.004, so it restores the old history
+    const rate=[(swOn('oldherd')?0.004:0.008)*knob('htame'),0.003,0.0012,0.0015,0.005][sp];
     // where tame herds are already near, people get animals from neighbours instead of taming their own
     for(const i of L){const wv=wild[i];if(wv<0.2||d[i]>0.05||pEq(i)<500)continue;let near=false;ring(i,6,j=>{if(d[j]>0.05)near=true});if(near){Pg[i]=0;continue}
       const keepers=sp===4?Math.max(s.herd[i],0.6*s.farm[i]):sp===3?Math.max(s.herd[i],0.5):s.herd[i];if(keepers<0.4)continue;
