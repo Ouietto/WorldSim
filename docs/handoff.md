@@ -1013,6 +1013,17 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   41% (real 0-15%), at 1 CE 68% → 54% (real 80%); horse unchanged (3228 BCE). Events a millennium: calls 1,946, edge ride-offs 74
   (default 0: the old edge rule, cohesion below 0.5, never fires), khan joins 9,348 → 3,111, hungry joins 1,635 → 1,075,
   submissions 44 → 72. Still: a peak of about 28M km² (the Mongol Empire's was 24M; the Xiongnu's 4-9M). Smoke test with SW=muster passed (20.9 min).
+- **Why the confederations grow so large with horses (Nein 2026-12-06; probe `hgain.js`, muster, seeds 1-3 to 1 CE):** largest horde
+  at 3000 BCE (run 160): muster median about 170 area units (21-733), default about 780; three muster histories still peak on foot
+  (1,400-3,100, 3450-2200 BCE). **Every one of the 24 largest confederations was born from its predecessor's breakup at a khan's
+  death ("A confederation held together by one leader rarely outlives him") or an edge riding off, holding 1,300-3,800 units at
+  birth; in life they gained only 40-1,750 from free land and nothing from rivals or states.** hordeBreakup keeps the khan's camps
+  (distance 2) and splits the rest into connected pieces, but the rest of a contiguous horde is one piece, so the heir's successor
+  confederation takes nearly all of it; each generation then adds free land (more with horses: a season's ride 520-2,000 km at the
+  peak, against 400 on foot) and hands it on. Land at the peak spans 3,000-6,000 km from the capital, beyond reach, but the edge
+  rule's far cluster (dd capped at 60, so everything beyond 36 counts as far) is often more than half the horde, so it does not fire
+  for the giants. Proposed to Nein: split at a khan's death by reach (each claimant keeps what a season's ride reaches from his own
+  camp; the rest to further claimants or the clans), and fix the edge cluster.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
