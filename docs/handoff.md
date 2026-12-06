@@ -1036,6 +1036,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   goes back to the clans. Defaults unchanged (9bde0bee2507).
 - **Run 161 (relaunched 2026-12-06 with the edge fix; full world, 16 seeds to 1 CE):** defaults; muster (with both); without split;
   without edge by km; as in run 160 (without both); without the call; muster + pasture.
+  **Result (2f61edd5; score / error; largest horde at its peak, 1000 BCE, 1 CE, medians in area units):** defaults 40.3% / 2.06;
+  4,161, 1,072, 1,075. **muster 42.2 / 2.01; 1,597, 443, 391** (largest state 422 and 447); without split 40.0 / 2.08, 1,951; without
+  edge by km 42.4 / 1.99, 1,939; as in run 160 41.7 / 2.03, 2,763; without the call 39.8 / 2.07, 1,773; **muster + pasture 42.2 / 1.97;
+  1,466, 336, 400** (no error change significant; muster + pasture −0.08 ± 0.07). Per seed, muster's peaks 1,350-2,400, at 1850 BCE-1
+  CE. With muster: **frontier archers at 1000 BCE 10% (in band 56% ▲; defaults 78%)**, at 1 CE 56% (68%; real 80%); steppe empires of
+  1M km²+ live 88 years (real 96); breakthroughs 4.5 (6.5; in band); confederations of 20+ provinces 108 → 374, median life 77 → 46
+  years; **eastern steppe under one power 0% (24%; real 60%) ▼**. Events a millennium: splits 341, edge ride-offs 68, calls 2,932, khan
+  joins 9,348 → 5,518, submissions 44 → 100. Horse unchanged (3233 BCE).
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
