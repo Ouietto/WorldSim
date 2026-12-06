@@ -1583,13 +1583,20 @@ function hordeBreakup(o){
   // camp goes back to the clans with the rest
   let cp=0;for(const i of q)cp+=s.pop[i];const qA=aOf(q),fall=cp<5e4||qA<6;
   if(fall)for(const i of q)lab[i]=0;
-  for(const c0 of cells){if(lab[c0])continue;const comp=[c0];lab[c0]=2;let k=0,pp=0,best=c0,bp=-1;
+  if(MSPLIT){const R=hordeRideKm(o),rest=cells.filter(i=>!lab[i]).sort((a,b)=>s.pop[b]-s.pop[a]),seats=[];
+    for(const i of rest){if(seats.length>=4)break;if(s.pop[i]<1)continue;let ok=kmB(i,o.capital)>0.5*R;for(const c of seats)if(kmB(i,c)<R){ok=false;break}if(ok)seats.push(i)}
+    // each heir's following: his camp and the land his riders reach first, within a season's ride of his camp
+    const PC=seats.map(c=>({comp:[c],pp:0,best:c,seat:c}));const Q=[];seats.forEach((c,k)=>{lab[c]=3+k;Q.push(c)});
+    for(let h2=0;h2<Q.length;h2++){const i=Q[h2],k=lab[i]-3,pc=PC[k];pc.pp+=s.pop[i];for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j>=0&&own.has(j)&&!lab[j]&&kmB(j,pc.seat)<=R){lab[j]=3+k;pc.comp.push(j);Q.push(j)}}}
+    for(const pc of PC)pieces.push(pc);
+    const beyond=[];for(const i of cells)if(!lab[i]){lab[i]=2;beyond.push(i)}if(beyond.length)pieces.push({comp:beyond,pp:0,best:beyond[0],free:true});s.splitN=(s.splitN||0)+1}
+  else for(const c0 of cells){if(lab[c0])continue;const comp=[c0];lab[c0]=2;let k=0,pp=0,best=c0,bp=-1;
     while(k<comp.length){const i=comp[k++];pp+=s.pop[i];if(s.pop[i]>bp){bp=s.pop[i];best=i}for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j>=0&&own.has(j)&&!lab[j]){lab[j]=2;comp.push(j)}}}
     pieces.push({comp,pp,best})}
   // only a few chiefs can hold a following of their own: the Xiongnu split in two, the Turks in two, the Mongols in four.
   // The largest pieces get a chance at a successor confederation, at most one to three; everyone else goes back to the clans
   pieces.sort((a,b)=>b.pp-a.pp);const maxNew=1+(s.r()<0.5?1:0)+(s.r()<0.25?1:0);
-  for(const pc of pieces){const ok=news.length<maxNew&&pc.pp>=5e4&&aOf(pc.comp)>=6&&s.r()<0.6;
+  for(const pc of pieces){const ok=!pc.free&&news.length<maxNew&&pc.pp>=5e4&&aOf(pc.comp)>=6&&s.r()<0.6;
     if(ok){const nid=newPolity(pc.best,o,{kind:'horde',origin:{type:'rebellion',from:id,why}});for(const i of pc.comp){s.pol[i]=nid;s.s[i]=Math.min(1,s.s[i]+0.12)}news.push(nid)}
     else{for(const i of pc.comp){s.pol[i]=0;s.s[i]=Math.min(s.s[i],0.3)}freed+=aOf(pc.comp)}}
   for(const i of cells){s.pop[i]*=0.96;lab[i]=0}
@@ -1900,7 +1907,13 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //  nohcost   men called from their herds cost: the herds of the sending clans suffer, the followers expect pay for a war that
 //            brings no loot (owed), and the interior clans called hardest lose unity
 //  nohdrift  the far edge, out of the khan's reach, can ride off whatever the horde's cohesion (before: only below 0.5)
-const MUST=swOn('muster'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
+//  nohsplit  (2026-12-06; probe hgain.js: every great confederation was born holding its predecessor's whole land, because at a khan's
+//            death the land outside his camps was split into connected pieces, and a horde's land is one piece) at a khan's death
+//            each rival heir sits at one of the most populous camps outside the house, at least a season's ride from the others,
+//            and keeps what that ride reaches from his own camp; land beyond every heir's reach goes back to the clans
+//  nohedgekm the far edge is the land beyond a season's ride of the khan's camp, measured in km, however much of the horde it is
+//            (before: beyond 60% of the farthest distance, with distances capped, and never more than half the horde)
+const MUST=swOn('muster'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
 // how fast a horde's people move, as a factor on its reach (1 on foot)
 function hordeSpeed(o,c){const s=S,w=WD;return knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
 // one season's ride for its fighting men, in km

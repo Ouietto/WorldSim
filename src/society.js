@@ -578,8 +578,10 @@ function hordeEdge(o){const s=S,r=s.r,w=WD;if(swOn('nohreach')||o.kind!=='horde'
   else{if(!(r()<0.3*knob('hedge')*(0.5-o.S)/0.5))return;
   P_=polCells(o.id);if(P_.length<8)return;for(const i of P_){const d=dd(i);if(d>md&&i!==o.capital){md=d;far=i}}
   if(far<0||md<0.5*(o.h||6))return}
-  const seen=new Set([far]),C=[far],nA=w.nbA,nS=w.nbS;for(let k=0;k<C.length;k++){const i=C[k];for(let d=nS[i];d<nS[i+1];d++){const j=nA[d];if(j>=0&&!seen.has(j)&&s.pol[j]===o.id&&j!==o.capital&&dd(j)>0.6*md){seen.add(j);C.push(j)}}}
-  if(C.length<3||C.length>0.5*P_.length)return;
+  // (muster, nohedgekm) the edge is the land beyond a season's ride of the camp, however much of the horde it is
+  const EK=MDRIFT&&MEDGEKM,Rk=EK?hordeRideKm(o):0;if(EK&&kmB(far,o.capital)<=Rk)return;
+  const seen=new Set([far]),C=[far],nA=w.nbA,nS=w.nbS;for(let k=0;k<C.length;k++){const i=C[k];for(let d=nS[i];d<nS[i+1];d++){const j=nA[d];if(j>=0&&!seen.has(j)&&s.pol[j]===o.id&&j!==o.capital&&(EK?kmB(j,o.capital)>Rk:dd(j)>0.6*md)){seen.add(j);C.push(j)}}}
+  if(C.length<3||(!EK&&C.length>0.5*P_.length))return;
   let pp=0,sol=0;for(const i of C){pp+=s.pop[i];sol+=s.s[i]}sol/=C.length;
   const F=Math.pow(pp+1,P.scaleExp)*(0.3+sol),G=MDRIFT&&o._mb&&o._mb.M>0?Math.pow(strength(o)*Math.max(0.02,menShare(o,far,1)-pp/o._mb.M)+1,P.scaleExp)*(0.3+o.S):Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*hReach(o,md),rho=F/(G+1);
   if(!(r()<rho/(1+rho)))return;

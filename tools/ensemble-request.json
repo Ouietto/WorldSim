@@ -1,10 +1,8 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
- {"name":"full world (defaults: herding fix, horse at Botai)","env":"WORLD=prov"},
- {"name":"muster","env":"WORLD=prov SW=muster"},
- {"name":"  muster without speed","env":"WORLD=prov SW=muster,nohspeed"},
- {"name":"  muster without men at the fight","env":"WORLD=prov SW=muster,nohmen"},
- {"name":"  muster without guards","env":"WORLD=prov SW=muster,nohguard"},
+ {"name":"full world (defaults)","env":"WORLD=prov"},
+ {"name":"muster (with split by reach, edge by km)","env":"WORLD=prov SW=muster"},
+ {"name":"  muster without split by reach","env":"WORLD=prov SW=muster,nohsplit"},
+ {"name":"  muster without edge by km","env":"WORLD=prov SW=muster,nohedgekm"},
+ {"name":"  muster as in run 160","env":"WORLD=prov SW=muster,nohsplit,nohedgekm"},
  {"name":"  muster without the call","env":"WORLD=prov SW=muster,nohcall"},
- {"name":"  muster without its cost","env":"WORLD=prov SW=muster,nohcost"},
- {"name":"  muster without edge drift","env":"WORLD=prov SW=muster,nohdrift"},
  {"name":"muster + pasture","env":"WORLD=prov SW=muster,pasture"}]}

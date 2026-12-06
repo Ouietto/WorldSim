@@ -1023,7 +1023,15 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   peak, against 400 on foot) and hands it on. Land at the peak spans 3,000-6,000 km from the capital, beyond reach, but the edge
   rule's far cluster (dd capped at 60, so everything beyond 36 counts as far) is often more than half the horde, so it does not fire
   for the giants. Proposed to Nein: split at a khan's death by reach (each claimant keeps what a season's ride reaches from his own
-  camp; the rest to further claimants or the clans), and fix the edge cluster.
+  camp; the rest to further claimants or the clans), and fix the edge cluster. Nein: go.
+- **Inside `muster`: `nohsplit` and `nohedgekm` (2026-12-06).** Split by reach: at a khan's death, rival heirs sit at the most populous
+  camps outside the house (at least half a season's ride from the capital and a full ride from each other, up to four); each heir's
+  following grows outward from his camp over the horde's own land within a season's ride of it (first come); the land beyond every
+  heir goes back to the clans; then the old tests (1-3 successors, 50,000 people, 6 area units, 0.6) (`ev.split`). Edge by km: the far
+  edge is the land beyond a season's ride of the camp, connected to the farthest province, with no cap at half the horde. Defaults
+  unchanged (9bde0bee2507).
+- **Run 161 (launched 2026-12-06; full world, 16 seeds to 1 CE):** defaults; muster (with both); without split; without edge by km;
+  as in run 160 (without both); without the call; muster + pasture.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
