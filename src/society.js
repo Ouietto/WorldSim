@@ -585,8 +585,13 @@ function hordeEdge(o){const s=S,r=s.r,w=WD;if(swOn('nohreach')||o.kind!=='horde'
   let pp=0,sol=0;for(const i of C){pp+=s.pop[i];sol+=s.s[i]}sol/=C.length;
   const F=Math.pow(pp+1,P.scaleExp)*(0.3+sol),G=MDRIFT&&o._mb&&o._mb.M>0?Math.pow(strength(o)*Math.max(0.02,menShare(o,far,1)-pp/o._mb.M)+1,P.scaleExp)*(0.3+o.S):Math.pow(strength(o)+1,P.scaleExp)*(0.3+o.S)*hReach(o,md),rho=F/(G+1);
   if(!(r()<rho/(1+rho)))return;
-  const top=C.reduce((a,i)=>s.pop[i]>s.pop[a]?i:a,C[0]),nid=newPolity(top,o,{kind:'horde',origin:{type:'rebellion',from:o.id,why:'edge'}}),n=s.pols[nid];
-  for(const i of C){s.pol[i]=nid;s.taken[i]=s.year}n.prest=0.3*(o.prest||0);s.hEdgeN=(s.hEdgeN||0)+1;o.shock=(o.shock||0)+0.2;
+  const top=C.reduce((a,i)=>s.pop[i]>s.pop[a]?i:a,C[0]);
+  // (muster, nohedgekm) the lesser khan who leads the edge away holds only what his own riders reach from his camp; the rest of the
+  // far edge goes back to the clans (probe hgain.js, 2026-12-06: with the whole edge as one horde, the giants were born there)
+  let keep=C;if(EK){const inC=new Set(C),got=new Set([top]),Q=[top];for(let h=0;h<Q.length;h++){const i=Q[h];for(let d=nS[i];d<nS[i+1];d++){const j=nA[d];if(j>=0&&inC.has(j)&&!got.has(j)&&kmB(j,top)<=Rk){got.add(j);Q.push(j)}}}
+    keep=Q;for(const i of C)if(!got.has(i)){s.pol[i]=0;s.s[i]=Math.min(s.s[i],0.3)}if(keep.length<3)return}
+  const nid=newPolity(top,o,{kind:'horde',origin:{type:'rebellion',from:o.id,why:'edge'}}),n=s.pols[nid];
+  for(const i of keep){s.pol[i]=nid;s.taken[i]=s.year}n.prest=0.3*(o.prest||0);s.hEdgeN=(s.hEdgeN||0)+1;o.shock=(o.shock||0)+0.2;
   if((o.cA||o.cells)>=15)chron('fall',`The lesser khans at the far edge of the ${o.full} ride off on their own as the ${n.full}.`,top,[R_(o),R_(n)],'The horde no longer held together, and the khan could not reach them there.')}
 // The frontier men's decision (switch nofront, knob front; Nein 2026-11-12). Each decade a connected stretch of skilled,
 // poorly integrated frontier provinces weighs what is open to it. If they judge they can beat what the state can bring

@@ -1,6 +1,6 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"full world (defaults)","env":"WORLD=prov"},
- {"name":"muster (with split by reach, edge by km)","env":"WORLD=prov SW=muster"},
+ {"name":"muster (split by reach, edge by km, edge khan by reach)","env":"WORLD=prov SW=muster"},
  {"name":"  muster without split by reach","env":"WORLD=prov SW=muster,nohsplit"},
  {"name":"  muster without edge by km","env":"WORLD=prov SW=muster,nohedgekm"},
  {"name":"  muster as in run 160","env":"WORLD=prov SW=muster,nohsplit,nohedgekm"},

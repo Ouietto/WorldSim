@@ -1030,8 +1030,12 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   heir goes back to the clans; then the old tests (1-3 successors, 50,000 people, 6 area units, 0.6) (`ev.split`). Edge by km: the far
   edge is the land beyond a season's ride of the camp, connected to the farthest province, with no cap at half the horde. Defaults
   unchanged (9bde0bee2507).
-- **Run 161 (launched 2026-12-06; full world, 16 seeds to 1 CE):** defaults; muster (with both); without split; without edge by km;
-  as in run 160 (without both); without the call; muster + pasture.
+- **Probe hgain.js with the split (seeds 1-2):** largest confederations 1,500-2,550 (before 2,260-3,460), now born from the far edge
+  riding off (1,450-3,150 units at birth), since the whole land beyond the old khan's reach became one horde. Fixed inside
+  `nohedgekm`: the lesser khan leading the edge away keeps only what a season's ride reaches from his own camp; the rest of the edge
+  goes back to the clans. Defaults unchanged (9bde0bee2507).
+- **Run 161 (relaunched 2026-12-06 with the edge fix; full world, 16 seeds to 1 CE):** defaults; muster (with both); without split;
+  without edge by km; as in run 160 (without both); without the call; muster + pasture.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
