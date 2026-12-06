@@ -32,6 +32,13 @@ Regional histories to 1000 BCE take roughly 10-25 minutes on a 2-core machine.
 | `evs.js <worktree> ev.a,ev.b` | medians of event counters per variant |
 | `pairs.js <worktree> keys` | per-seed values of chosen keys per variant |
 
+## Steppe (2026-12-04/06, full world; `WORLD=prov` and any `SW=`/`KV=`)
+| `steppe.js <seed> <end>` | the three largest hordes and states every century, largest horde area so far |
+| `amherd.js <seed> <end>` | herding know-how, herders' share, herders' country and hordes by region every 500 years |
+| `horse2.js <seed> <end>` | wild-horse country passing each test of the taming step, and the best taming progress |
+| `hpeak.js <seed> <end>` | the largest horde every 50 years with the world's joins, submissions and grass taken |
+| `hgain.js <seed> <end>` | the eight largest hordes: land gained (free, rivals whole or in pieces, states), lost, born with, reach |
+
 ## Older probes
 `egypt.js`, `egyptK.js`, `ffit.js`, `works.js` (Egypt capacity, flood timing, works); `necomp.js`, `necomp2.js` (Near East box
 readout); `stfail.js`, `fsh.js`, `turf.js`, `front.js` (state test, farmed share, sod, farming front); `horse.js` (horse taming
