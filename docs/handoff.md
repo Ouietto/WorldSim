@@ -1044,6 +1044,11 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   1M km²+ live 88 years (real 96); breakthroughs 4.5 (6.5; in band); confederations of 20+ provinces 108 → 374, median life 77 → 46
   years; **eastern steppe under one power 0% (24%; real 60%) ▼**. Events a millennium: splits 341, edge ride-offs 68, calls 2,932, khan
   joins 9,348 → 5,518, submissions 44 → 100. Horse unchanged (3233 BCE).
+- **Probe hgain.js with all of muster (seeds 1-2):** largest confederations 2,188 and 1,549 (before the edge fix 2,550 and 2,262);
+  born from breakups or edges with 270-1,340 units (an heir's piece is all land within a mounted season's ride, 1,100-2,000 km, of
+  his camp), then +350-1,320 from free land; still nothing from rivals or states; spans 1,600-4,500 km from the capital against a ride
+  of 740-2,000 km. Clans keep joining beyond the khan's reach (the join fade at twice the ride is still 0.15 of the full rate, against
+  an edge check once a decade). Proposed to Nein: no joins beyond a season's ride; the edge check yearly.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
