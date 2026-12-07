@@ -2,6 +2,6 @@
  {"name":"full world (defaults)","env":"WORLD=prov"},
  {"name":"muster","env":"WORLD=prov SW=muster"},
  {"name":"  muster, speed 0.75","env":"WORLD=prov SW=muster KV=hspd:0.75"},
- {"name":"  muster, speed 0.6","env":"WORLD=prov SW=muster KV=hspd:0.6"},
- {"name":"  muster without the yearly edge","env":"WORLD=prov SW=muster,nohedgeyear"},
- {"name":"  muster, speed 0.75, without the yearly edge","env":"WORLD=prov SW=muster,nohedgeyear KV=hspd:0.75"}]}
+ {"name":"  muster, speed 0.75, no muster cost","env":"WORLD=prov SW=muster,nohcost KV=hspd:0.75"},
+ {"name":"  muster, speed 0.75, edge chance 0.3","env":"WORLD=prov SW=muster KV=hspd:0.75,hedge:0.3"},
+ {"name":"  muster, speed 0.75, no cost, edge 0.3","env":"WORLD=prov SW=muster,nohcost KV=hspd:0.75,hedge:0.3"}]}

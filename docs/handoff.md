@@ -1089,6 +1089,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   more; herds.js ridePass), so they follow horses within about five centuries everywhere (real: about 900 BCE).
 - **Run 164 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults; muster; muster with hspd 0.75 and 0.6 (season ride 300 /
   240 km on foot, 1,200 / 960 mounted); muster without the yearly edge; with hspd 0.75 and without the yearly edge.
+  **Result (58a30fd0; peak, 1000 BCE, 1 CE; eastern steppe; archers 1000 BCE / 1 CE; confederation life; error):** defaults 4,295,
+  898, 655; 41%; 67 / 82%; 71 y; 2.04. muster 1,618, 672, 794; 24%; 65 / 72%; 43 y; 2.04. hspd 0.75: 1,172, 632, 613; 12%; 28 / 78%;
+  38 y; 2.10; China over half united 90%. hspd 0.6: 881, 487, 511; 2%; 57 / 67%; 35 y; 2.05. Without the yearly edge: 2,024, 1,117,
+  1,022; 36%; 20 / 67%; 59 y; 2.14. hspd 0.75 without the yearly edge: 1,675, 771, 636; 14%; 49 / 53%; 56 y; 2.07. Breakthroughs 5-8
+  in all muster variants (defaults 11.5). **Trade-off: a shorter reach brings the peak to Xiongnu size but the plateau is never
+  held; confederations under muster live 35-43 years** (call debt raises the breakup odds at a khan's death; the yearly edge).
+- **Run 165 (launched 2026-12-07):** defaults; muster; hspd 0.75; with no muster cost; with edge chance (hedge) 0.3; with both.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
