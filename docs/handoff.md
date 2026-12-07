@@ -1096,6 +1096,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   in all muster variants (defaults 11.5). **Trade-off: a shorter reach brings the peak to Xiongnu size but the plateau is never
   held; confederations under muster live 35-43 years** (call debt raises the breakup odds at a khan's death; the yearly edge).
 - **Run 165 (launched 2026-12-07):** defaults; muster; hspd 0.75; with no muster cost; with edge chance (hedge) 0.3; with both.
+  **Result (ed325274; peak, 1000 BCE, 1 CE; eastern steppe; confederation life; archers 1000 BCE / 1 CE; breakthroughs; China over
+  half united; error):** defaults 4,295, 898, 655; 41%; 71 y; 67 / 82%; 11.5; 39%; 2.04. muster 1,618, 672, 794; 24%; 43 y; 65 / 72%;
+  7.0; 37%; 2.04. hspd 0.75: 1,172, 632, 613; 12%; 38 y; 28 / 78%; 7.0; 90%; 2.10. + no cost: 1,183, 653, 669; 26%; 42 y; 36 / 59%;
+  8.0; 96%; 2.04. + edge 0.3: 1,579, 663, 718; 12%; 47 y; 42 / 63%; 6.0; 100%; 2.03. **+ no cost and edge 0.3: 1,674, 775, 686; 38%; 51
+  y; 42 / 59%; 6.5; 96%; 2.01.** No setting reaches the eastern steppe's 60% at Xiongnu size; muster at 0.75 with no cost and edge
+  0.3 is better than the defaults on peak size (2.5×), breakthroughs (6.5 against 11.5), archers at 1000 BCE and error, about equal
+  on the plateau (38 against 41%), worse on China (96% over half united against 39%; real 65%). Proposed to Nein as the default.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
