@@ -1055,6 +1055,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   default and muster.
 - **Run 162 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults; muster (all); without the join limit; without the yearly
   edge; as in run 161; muster + pasture.
+- **Run 162 result (acc9837c; score / error; largest horde at its peak, 1000 BCE, 1 CE):** defaults 40.3% / 2.06; 4,161, 1,072,
+  1,075. **muster (all) 39.6 / 2.03; 1,011, 283, 365** (per seed 477-1,276; largest state 351 and 498); without the join limit 40.7 /
+  2.08, 1,221; without the yearly edge 41.1 / 2.03, 1,005; as in run 161 42.2 / 2.01, 1,597; muster + pasture 39.2 / 2.03, 992 (none
+  significant). With muster: breakthroughs 7.0 (real 6.5, 94% in band); steppe empires of 1M km²+ live 88 years; frontier archers
+  at 1000 BCE 35% (real 0-15%), **at 1 CE 37% ▼ (real 80%)**; confederations of 20+ provinces 441, median life 42 years; **eastern
+  steppe under one power 0% in every variant**. Events a millennium: splits 429, edge ride-offs 205, calls 3,666, khan joins 3,351,
+  submissions 129. **The peak is now Xiongnu-scale (about 10M km²)**; what is left on the steppe is the horse not reaching the east.
 - **The eastern steppe (probes `esride.js`, `hspread.js`, seed 1):** tame horses never establish on the Mongolian plateau before 1 CE
   (mean herd 0.00-0.03 in default and muster), while riding skill learned from contact rises to 0.18 (default) or 0.36 (muster). By
   longitude at 40-55 N, the largest tame herd is about 1.0 to 75 E, 0.6-0.8 at 80 E, 0.16-0.19 at 85 E, 0.04 at 90 E and 0-0.2 beyond
