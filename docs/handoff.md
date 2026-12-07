@@ -16,8 +16,8 @@ compressed version: where things are, how to work, what is done, what is next.
   `/home/claude/worldsim` (attach with push access first). Build: `python3 src/build.py` (writes index.html; warns about code
   hidden behind end-of-line comments).
 - Steppe: see the full-world audit and the steppe bug fixes below (2026-12-04); default region fingerprint now 9bde0bee2507.
-- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-05, branch commit dd37a9cb, main 4dd46fde: everything
-  through run 159: Auto speed, the steppe and herding fixes, horse taming at Botai, opt-in pasture, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
+- Test link: https://ouietto.github.io/WorldSim/try/current/ (build of 2026-12-07, branch commit f840b046, main 5453cf6b: everything
+  through run 165: muster by default, horses survive snow, the steppe and herding fixes, horse taming at Botai, opt-in pasture, all new features opt-in; the address takes `sw=`, `kv=`, `region=`, `world=grid`). Best set-up:
   `?sw=nowinrain,noardfal,works,rise,nojudge,corrupt,intel,campaign,noarmycost&kv=wbuild:0.5` (add `orbit` and `,orbk:2` for the orbit).
 - Simulation code: `src/hist.js` (main loop, politics, war, growth, techniques), `society.js` (deals, frontier horsemen,
   portions, saddle and court, rally), `herds.js` (herds, riding, mounted skill), `crops.js`, `tech.js`, `world.js` (land,
