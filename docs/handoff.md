@@ -1055,6 +1055,17 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   default and muster.
 - **Run 162 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults; muster (all); without the join limit; without the yearly
   edge; as in run 161; muster + pasture.
+- **The eastern steppe (probes `esride.js`, `hspread.js`, seed 1):** tame horses never establish on the Mongolian plateau before 1 CE
+  (mean herd 0.00-0.03 in default and muster), while riding skill learned from contact rises to 0.18 (default) or 0.36 (muster). By
+  longitude at 40-55 N, the largest tame herd is about 1.0 to 75 E, 0.6-0.8 at 80 E, 0.16-0.19 at 85 E, 0.04 at 90 E and 0-0.2 beyond
+  (2500 and 1000 BCE), though 80-100% of provinces there could carry horses and mean temperatures are well above -10. **Cause:** in
+  herdYear, whenever the general herd loses more than a quarter in a hard winter or drought, every tame species there (horses,
+  camels, reindeer) loses the same share, every year, while their stocks regrow only in the decade herd pass (0.3 v (1 - v/cap) a
+  decade). On the cold dry edge (Altai, Dzungaria) the die-offs come too often for horses to take hold. This contradicts the model's
+  own reason for taming them (a horse paws through snow and feeds itself where winters kill sheep and cattle). In muster a horde
+  without horses has a foot reach, so Mongolia's confederations stay small (at most 289 units by 1 CE) and the plateau is never
+  united. Proposed to Nein: horses lose only part of a die-off's share in a killing winter (by their hardiness), and the yearly kill
+  measured against a yearly regrowth.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
