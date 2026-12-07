@@ -1,6 +1,7 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
- {"name":"full world (defaults, horses survive snow)","env":"WORLD=prov"},
- {"name":"  old horse die-off (olddzhorse)","env":"WORLD=prov SW=olddzhorse"},
+ {"name":"full world (defaults)","env":"WORLD=prov"},
  {"name":"muster","env":"WORLD=prov SW=muster"},
- {"name":"  muster, old horse die-off","env":"WORLD=prov SW=muster,olddzhorse"},
- {"name":"muster + pasture","env":"WORLD=prov SW=muster,pasture"}]}
+ {"name":"  muster, speed 0.75","env":"WORLD=prov SW=muster KV=hspd:0.75"},
+ {"name":"  muster, speed 0.6","env":"WORLD=prov SW=muster KV=hspd:0.6"},
+ {"name":"  muster without the yearly edge","env":"WORLD=prov SW=muster,nohedgeyear"},
+ {"name":"  muster, speed 0.75, without the yearly edge","env":"WORLD=prov SW=muster,nohedgeyear KV=hspd:0.75"}]}

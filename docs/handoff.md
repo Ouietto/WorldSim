@@ -1079,6 +1079,16 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   85-95 E, 0.25-0.53 at 100-110 E (before: 0.19, 0.04, then none).
 - **Run 163 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults (with the horse fix); olddzhorse; muster; muster with
   olddzhorse; muster + pasture.
+  **Result (036158a6; score / error; largest horde peak, 1000 BCE, 1 CE; eastern steppe united; archers 1000 BCE / 1 CE;
+  breakthroughs):** defaults 41.7% / 2.04; 4,295, 898, 655; **41% (in band 50%; was 24%)**; 67% / 82%; 11.5 (63% in band). olddzhorse
+  40.3 / 2.06; 4,161, 1,072, 1,075; 24%; 78% / 68%; 6.5. **muster 39.6 / 2.04; 1,618, 672, 794; 24%; 65% / 72%; 7.0 (100% ▲)**. muster
+  olddzhorse 39.6 / 2.03; 1,011, 283, 365; 0%; 35% / 37%; 7.0. muster + pasture 39.6 / 2.05; 1,767, 919, 839; 17%; 54% / 59%; 6.0.
+  China over half united after 250 BCE: defaults 39% (olddzhorse 81%). With horses everywhere the mounted reach makes muster's
+  hordes larger again. Probe esride.js (muster, seed 1): horses on the plateau 0.5+ from 2250 BCE, riding 0.5 by 2000 BCE, the
+  strongest power there 37-67% after 1000 BCE, a confederation of 656 at 1 CE. Mounted archers come from riding skill alone (0.5 or
+  more; herds.js ridePass), so they follow horses within about five centuries everywhere (real: about 900 BCE).
+- **Run 164 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults; muster; muster with hspd 0.75 and 0.6 (season ride 300 /
+  240 km on foot, 1,200 / 960 mounted); muster without the yearly edge; with hspd 0.75 and without the yearly edge.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
