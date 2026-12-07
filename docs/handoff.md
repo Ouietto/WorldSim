@@ -1048,7 +1048,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   born from breakups or edges with 270-1,340 units (an heir's piece is all land within a mounted season's ride, 1,100-2,000 km, of
   his camp), then +350-1,320 from free land; still nothing from rivals or states; spans 1,600-4,500 km from the capital against a ride
   of 740-2,000 km. Clans keep joining beyond the khan's reach (the join fade at twice the ride is still 0.15 of the full rate, against
-  an edge check once a decade). Proposed to Nein: no joins beyond a season's ride; the edge check yearly.
+  an edge check once a decade). Proposed to Nein: no joins beyond a season's ride; the edge check yearly. Nein: go (2026-12-07).
+- **Inside `muster`: `nohjoinride` (no clan joins a khan, either path, from beyond a season's ride of his camp; `joinReach`) and
+  `nohedgeyear` (the far edge's chance every year instead of every tenth).** Defaults unchanged (9bde0bee2507). Probe `esride.js`
+  (the eastern steppe every 250 years: people, herders, horses, riding, strongest power, hordes seated there) running for seed 1,
+  default and muster.
+- **Run 162 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults; muster (all); without the join limit; without the yearly
+  edge; as in run 161; muster + pasture.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

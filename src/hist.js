@@ -482,7 +482,7 @@ function herdYear(){
   // 4,000 years (2026-11-12 logs: no Pontic province ever bordered a horde), so nothing stood ready to enter Hungary
   // (yearly; was every second year at twice the chance)
   if(KH){const J=[];for(const i of w.landIdx){if(s.pol[i]||s.pop[i]<1||!(s.past[i]>0.5)||!(w.nomad[i]||w.desert[i]))continue;let bq=0,bv=0,bj=-1;
-      for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(o.kind!=='horde'||o.cells<5)continue;const v=(prestOn()?0.12*knob('join')*Math.min(1,2*(o.prest||0))*(0.5+(o.sat??0.5)):0.01*knob('join')*(1+3*Math.min(1,o.prest||0))*(0.5+(o.sat??0.5)))*(MSPD?hFade(kmB(o.capital,i),hordeRideKm(o)):1);if(v>bv){bv=v;bq=q;bj=j}}
+      for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(!q)continue;const o=s.pols[q];if(o.kind!=='horde'||o.cells<5)continue;const v=(prestOn()?0.12*knob('join')*Math.min(1,2*(o.prest||0))*(0.5+(o.sat??0.5)):0.01*knob('join')*(1+3*Math.min(1,o.prest||0))*(0.5+(o.sat??0.5)))*(MSPD||MJOINR?joinReach(o,i):1);if(v>bv){bv=v;bq=q;bj=j}}
       if(bq){const pj=1-Math.sqrt(1-Math.min(1,2*bv));if((rk(i),s.r())<(OLDST?pj:pF(pj,bj,i)))J.push(i,bq,bj)}}
     for(let k=0;k<J.length;k+=3){const i=J[k];if(s.pol[i])continue;s.pol[i]=J[k+1];s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[J[k+2]]+2);s.khanW=(s.khanW||0)+1}}
   // (switch hunger, with herds; Nein 2026-11-05: hungry herders trade, raid, follow a khan, move or settle) a herding people's hardship
@@ -494,7 +494,7 @@ function herdYear(){
       const v=hs[i],th=0.15+0.2*(((i*2654435761)>>>0)/4294967296);hg[i]=clamp((0.8-v)/0.6,0,1);ry[i]=v<th?Math.min(60000,ry[i]+1):0;
       // (switch khan) hungry clans outside any horde follow the strongest khan next door
       if(KH&&hg[i]>0.4&&!s.pol[i]){const u=(rk(N+i),s.r());let bq=0,bp=0,bj=-1;if(!OLDST||u<0.15)for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j<0||!w.land[j])continue;const q=s.pol[j];if(q&&s.pols[q].kind==='horde'){const pw=s.pols[q].pop;if(pw>bp){bp=pw;bq=q;bj=j}}}
-        if(bq&&!OLDST&&u>=pF(0.15*(MSPD?hFade(kmB(s.pols[bq].capital,i),hordeRideKm(s.pols[bq])):1),bj,i))bq=0;
+        if(bq&&!OLDST&&u>=pF(0.15*(MSPD||MJOINR?joinReach(s.pols[bq],i):1),bj,i))bq=0;
         if(bq){s.pol[i]=bq;s.taken[i]=s.year;s.dist[i]=Math.min(65534,s.dist[bj]+2);s.khanJ=(s.khanJ||0)+1}}
       // a clan inside a horde holds on longer before it gives up the herds: the khan's loot and tribute carry it
       if(ry[i]>=(KH&&s.pol[i]&&s.pols[s.pol[i]].kind==='horde'?8:5))settleRuined(i)}}
@@ -1912,14 +1912,22 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //            each rival heir sits at one of the most populous camps outside the house, at least a season's ride from the others,
 //            and keeps what that ride reaches from his own camp; land beyond every heir's reach goes back to the clans
 //  nohedgekm the far edge is the land beyond a season's ride of the khan's camp, measured in km, however much of the horde it is
-//            (before: beyond 60% of the farthest distance, with distances capped, and never more than half the horde)
-const MUST=swOn('muster'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
+//            (before: beyond 60% of the farthest distance, with distances capped, and never more than half the horde); the lesser
+//            khan who leads it away keeps what his own ride reaches, the rest goes back to the clans
+//  nohjoinride (2026-12-07; probe hgain.js: heirs were born with about a mounted ride's land and then took as much again from free
+//            clans beyond it, the join fade at twice the ride still 0.15 of the full rate) no clan joins a khan from beyond a
+//            season's ride of his camp
+//  nohedgeyear the far edge gets its chance to ride off every year instead of every tenth
+const MUST=swOn('muster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
 // how fast a horde's people move, as a factor on its reach (1 on foot)
 function hordeSpeed(o,c){const s=S,w=WD;return knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
 // one season's ride for its fighting men, in km
 const hordeRideKm=o=>400*(o.spd||1);
 const blkKey=i=>(Math.floor(WD.cxA[i]/5)*1000+Math.floor(WD.cyA[i]/5));
 const hFade=(km,R)=>Math.exp(-Math.max(0,km-150)/R);
+// how readily a clan at i joins horde o: fading with the distance from the khan's camp over a season's ride (nohspeed), and none
+// beyond that ride (nohjoinride)
+function joinReach(o,i){const R=hordeRideKm(o),km=kmB(o.capital,i);if(MJOINR&&km>R)return 0;return MSPD?hFade(km,R):1}
 // every year, before politics: each horde's blocks, their men, guards, the threatened block and the men called to it
 function musterPass(){const s=S,w=WD,y=s.year,G=new Map();
   for(const id of s.alive){const o=s.pols[id];if(o.kind!=='horde')continue;o.spd=hordeSpeed(o,o.capital);o._mb=null;o._blk=new Map();o._shA=new Map();o._shD=new Map();G.set(id,{o,B:new Map()})}
@@ -2478,7 +2486,7 @@ function* politicsG(){
       // (switch bounty) followers are paid in loot and tribute; a khan of ten provinces or more who brings none owes them
       if(bountyOn()){if(o.cells>=10){const sat=clamp((o.loot+0.002*o.pop*o.tribs)/(0.003*o.pop+1),0,1);o.sat=sat;o.owed=clamp((o.owed||0)+0.015*knob('bounty')*(1-sat)-0.05*sat,0,1.5)}else{o.owed=(o.owed||0)*0.9;o.sat=1}
         o.gate=Math.min(2.4,o.gate*(1+0.5*Math.min(1,o.owed)))}}
-    if(o.kind==='horde'){if(y%10===0)hordeEdge(o);if(o.alive&&portOn()){if(y%10===0)portionPass(o);o.gate=Math.min(2.4,o.gate*(1+0.4*(o.griev||0)))}}
+    if(o.kind==='horde'){if(MEDGEY||y%10===0)hordeEdge(o);if(o.alive&&portOn()){if(y%10===0)portionPass(o);o.gate=Math.min(2.4,o.gate*(1+0.4*(o.griev||0)))}}
     else if(o.saddleY&&y-o.saddleY<40)o.gate=Math.min(1.9,o.gate+0.3);
     // (switch kind) the share of a horde's yearly income that comes from settled people's tribute, tolls and taxes, learned over
     // about two generations, faster with literate subjects
