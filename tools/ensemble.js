@@ -44,6 +44,7 @@ async function runAll(jobs){let next=0,done=0;const t0=Date.now();
     done++;process.stderr.write(`\r  ${done}/${jobs.length} runs done (${((Date.now()-t0)/60000).toFixed(1)} min)   `)}}));
   process.stderr.write('\n');return jobs.map(j=>JSON.parse(fs.readFileSync(j.cache,'utf8')))}
 
+for(const t of TARGETS)if(t.e1&&END<500)Object.assign(t,t.e1);   // a target's real value for runs ending at 1 CE (targets.js)
 const NEVER=1e9,applies=t=>!(REGV&&!(t.reg||[]).includes(REGV))&&!(t.at!=null&&t.at>END)&&!(t.kind==='year'&&t.hi>END)&&!((t.k.startsWith('s_')||t.k.startsWith('fs_'))&&END<1500)&&!(['cUnity','medMax','ewShare'].includes(t.k)&&END<1),
   val=(r,t)=>{const v=t.get?t.get(r):r[t.k];return v==null?(t.kind==='year'?NEVER:null):v},inBand=(v,t)=>v!=null&&v!==NEVER&&v>=t.lo&&v<=t.hi,
   median=a=>{const s=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:(s[m-1]===NEVER||s[m]===NEVER?Math.max(s[m-1],s[m]):(s[m-1]+s[m])/2)},

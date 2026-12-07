@@ -1103,6 +1103,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   y; 42 / 59%; 6.5; 96%; 2.01.** No setting reaches the eastern steppe's 60% at Xiongnu size; muster at 0.75 with no cost and edge
   0.3 is better than the defaults on peak size (2.5×), breakthroughs (6.5 against 11.5), archers at 1000 BCE and error, about equal
   on the plateau (38 against 41%), worse on China (96% over half united against 39%; real 65%). Proposed to Nein as the default.
+- **`muster` is the default (Nein 2026-12-07, "make it the default"; `SW=nomuster` restores the old history exactly):** speed 0.75
+  built in (hspd 1 = 300 km on foot, about 1,200 mounted), the yearly edge chance 0.09 (run 165's hedge 0.3), the call's cost opt-in
+  as `muscost`. Region fingerprint 70fca47aa679 (nomuster 9bde0bee2507); full world at 7000 BCE 2663826335c3.
+- **China and the eastern steppe measured to 1 CE (targets fixed, 2026-12-07):** both shares run from their start (250 / 200 BCE) to
+  the run's end; 0.65 and 0.6 are long-run values to about 1500 CE. For a batch ending at 1 CE the window is the Warring States, Qin
+  and Western Han (about 0.87 of the time over half united; band 0.7-0.97) and the Xiongnu's plateau (about 0.95; band 0.75-1).
+  targets.js `e1` gives the values used when the batch ends before 500 CE (ensemble.js). So muster's China (96%) is in band and the
+  old defaults' 39% was far too low; the eastern steppe (38-41%) is far too low in both.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

@@ -1908,8 +1908,9 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //  nohcall   when a block is genuinely threatened (last year's attackers outmatched the men there), the khan calls men from the
 //            rest: each block sends a share by how soon it can arrive and how little it must guard; senders are thinner at home.
 //            An able or bold khan calls sooner
-//  nohcost   men called from their herds cost: the herds of the sending clans suffer, the followers expect pay for a war that
-//            brings no loot (owed), and the interior clans called hardest lose unity
+//  muscost   (opt-in since 2026-12-07; run 165: it shortened confederations' lives and kept the plateau from being held) men called
+//            from their herds cost: the herds of the sending clans suffer, the followers expect pay for a war that brings no loot
+//            (owed), and the interior clans called hardest lose unity
 //  nohdrift  the far edge, out of the khan's reach, can ride off whatever the horde's cohesion (before: only below 0.5)
 //  nohsplit  (2026-12-06; probe hgain.js: every great confederation was born holding its predecessor's whole land, because at a khan's
 //            death the land outside his camps was split into connected pieces, and a horde's land is one piece) at a khan's death
@@ -1923,10 +1924,11 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //            season's ride of his camp
 //  nohedgeyear the far edge gets its chance to ride off every year instead of every tenth
 const HSNOW=!swOn('olddzhorse');
-const MUST=swOn('muster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
+// (default since 2026-12-07, Nein's go after runs 160-165; SW=nomuster restores the old history) 
+const MUST=!swOn('nomuster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&swOn('muscost'),MDRIFT=MUST&&!swOn('nohdrift');
 // how fast a horde's people move, as a factor on its reach (1 on foot)
-function hordeSpeed(o,c){const s=S,w=WD;return knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
-// one season's ride for its fighting men, in km
+function hordeSpeed(o,c){const s=S,w=WD;return 0.75*knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
+// one season's ride for its fighting men, in km (speed 0.75 since run 165: 300 km on foot, about 1,200 mounted)
 const hordeRideKm=o=>400*(o.spd||1);
 const blkKey=i=>(Math.floor(WD.cxA[i]/5)*1000+Math.floor(WD.cyA[i]/5));
 const hFade=(km,R)=>Math.exp(-Math.max(0,km-150)/R);

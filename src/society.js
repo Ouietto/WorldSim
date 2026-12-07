@@ -574,7 +574,7 @@ function hordeEdge(o){const s=S,r=s.r,w=WD;if(swOn('nohreach')||o.kind!=='horde'
   // km, and the chance by how little of a season's ride reaches it, plus the old looseness below cohesion 0.5
   let P_=null,far=-1,md=0,rch=1;
   if(MDRIFT){P_=polCells(o.id);if(P_.length<8)return;let mk=0;for(const i of P_){if(i===o.capital)continue;const km=kmB(i,o.capital);if(km>mk){mk=km;far=i}}if(far<0)return;md=dd(far);rch=hFade(mk,hordeRideKm(o));
-    if(!(r()<0.3*knob('hedge')*Math.min(1,(1-rch)+Math.max(0,0.5-(o.S??1))/0.5)))return}
+    if(!(r()<(MEDGEY?0.09:0.3)*knob('hedge')*Math.min(1,(1-rch)+Math.max(0,0.5-(o.S??1))/0.5)))return}
   else{if(!(r()<0.3*knob('hedge')*(0.5-o.S)/0.5))return;
   P_=polCells(o.id);if(P_.length<8)return;for(const i of P_){const d=dd(i);if(d>md&&i!==o.capital){md=d;far=i}}
   if(far<0||md<0.5*(o.h||6))return}
