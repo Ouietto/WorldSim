@@ -1,7 +1,6 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
- {"name":"full world (defaults)","env":"WORLD=prov"},
- {"name":"muster (no joins beyond the ride, yearly edge)","env":"WORLD=prov SW=muster"},
- {"name":"  muster without the join limit","env":"WORLD=prov SW=muster,nohjoinride"},
- {"name":"  muster without the yearly edge","env":"WORLD=prov SW=muster,nohedgeyear"},
- {"name":"  muster as in run 161","env":"WORLD=prov SW=muster,nohjoinride,nohedgeyear"},
+ {"name":"full world (defaults, horses survive snow)","env":"WORLD=prov"},
+ {"name":"  old horse die-off (olddzhorse)","env":"WORLD=prov SW=olddzhorse"},
+ {"name":"muster","env":"WORLD=prov SW=muster"},
+ {"name":"  muster, old horse die-off","env":"WORLD=prov SW=muster,olddzhorse"},
  {"name":"muster + pasture","env":"WORLD=prov SW=muster,pasture"}]}

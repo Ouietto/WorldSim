@@ -1072,7 +1072,13 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   own reason for taming them (a horse paws through snow and feeds itself where winters kill sheep and cattle). In muster a horde
   without horses has a foot reach, so Mongolia's confederations stay small (at most 289 units by 1 CE) and the plateau is never
   united. Proposed to Nein: horses lose only part of a die-off's share in a killing winter (by their hardiness), and the yearly kill
-  measured against a yearly regrowth.
+  measured against a yearly regrowth. Nein: go ("keep going until we get something reasonable; don't bloat it").
+- **Horses survive snow (default-changing fix, 2026-12-07; `SW=olddzhorse` restores):** in herdYear a winter die-off (dz > 0) takes
+  from tame horses 0.35 of the flocks' share; droughts and the other tame species as before. Region fingerprint unchanged
+  (9bde0bee2507: no die-off reaches horses there by 2500 BCE). Probe hspread.js (seed 1, 2500 BCE): tame horses 0.64-0.71 at
+  85-95 E, 0.25-0.53 at 100-110 E (before: 0.19, 0.04, then none).
+- **Run 163 (launched 2026-12-07; full world, 16 seeds to 1 CE):** defaults (with the horse fix); olddzhorse; muster; muster with
+  olddzhorse; muster + pasture.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

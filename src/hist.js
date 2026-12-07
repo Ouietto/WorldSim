@@ -474,7 +474,11 @@ function herdYear(){
     const ls=lossA[i];
     // losses shared across a country bind its clans: solidarity rises where a hard year was survived
     if(LORE&&s.past[i]>0.5&&p>=1&&s.eth[i]>=0){lL[s.eth[i]]+=ls*p;lP[s.eth[i]]+=p;if(ls>0.1)s.s[i]=Math.min(1,s.s[i]+0.15*ls*(0.5+lr))}
-    if(ls>0.25&&dom){for(let sp=0;sp<4;sp++)if(dom[sp][i]>0)dom[sp][i]*=1-ls}
+    // (2026-12-07; probes esride.js, hspread.js: with every killing winter taking tame horses like sheep, yearly, and their stocks
+    // regrowing only in the decade pass, horses never got past the Altai and the Mongolian plateau stayed on foot) a horse paws
+    // through snow to the grass and feeds itself (the reason it was tamed: Anthony 2007): in a winter die-off it loses a third of
+    // the flocks' share; in drought, the same. SW=olddzhorse restores the old loss
+    if(ls>0.25&&dom){const hw=HSNOW&&dz>0?0.35:1;for(let sp=0;sp<4;sp++)if(dom[sp][i]>0)dom[sp][i]*=1-ls*(sp===0?hw:1)}
     if(s.past[i]>0.5&&p>=1){const a=cw(i);s.hzC+=a;if(ls>0.25)s.dzC+=a;if(cold>0.5){s.hzCc+=a;if(ls>0.25)s.dzCc+=a}}}
   if(LORE)for(let e=0;e<E.length;e++)if(lP[e]>0){const x=E[e],Lm=lL[e]/lP[e];x.lore=Lm>0.08?Math.min(1,(x.lore||0)+0.25*knob('lore')*Lm):(x.lore||0)*0.993}
   // (switch khan) clans join a winning khan, hungry or not: stateless herders beside a horde come over at a rate set by the khan's
@@ -1918,6 +1922,7 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //            clans beyond it, the join fade at twice the ride still 0.15 of the full rate) no clan joins a khan from beyond a
 //            season's ride of his camp
 //  nohedgeyear the far edge gets its chance to ride off every year instead of every tenth
+const HSNOW=!swOn('olddzhorse');
 const MUST=swOn('muster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&!swOn('nohcost'),MDRIFT=MUST&&!swOn('nohdrift');
 // how fast a horde's people move, as a factor on its reach (1 on foot)
 function hordeSpeed(o,c){const s=S,w=WD;return knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
