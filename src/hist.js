@@ -1590,8 +1590,8 @@ function hordeBreakup(o){
   if(MSPLIT){const R=hordeRideKm(o),rest=cells.filter(i=>!lab[i]).sort((a,b)=>s.pop[b]-s.pop[a]),seats=[];
     for(const i of rest){if(seats.length>=4)break;if(s.pop[i]<1)continue;let ok=kmB(i,o.capital)>0.5*R;for(const c of seats)if(kmB(i,c)<R){ok=false;break}if(ok)seats.push(i)}
     // each heir's following: his camp and the land his riders reach first, within a season's ride of his camp
-    const PC=seats.map(c=>({comp:[c],pp:0,best:c,seat:c}));const Q=[];seats.forEach((c,k)=>{lab[c]=3+k;Q.push(c)});
-    for(let h2=0;h2<Q.length;h2++){const i=Q[h2],k=lab[i]-3,pc=PC[k];pc.pp+=s.pop[i];for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j>=0&&own.has(j)&&!lab[j]&&kmB(j,pc.seat)<=R){lab[j]=3+k;pc.comp.push(j);Q.push(j)}}}
+    const PC=seats.map(c=>({comp:[c],pp:0,best:c,seat:c}));const Q=MHOUSE&&!fall?q.slice():[];seats.forEach((c,k)=>{lab[c]=3+k;Q.push(c)});
+    for(let h2=0;h2<Q.length;h2++){const i=Q[h2],hs=lab[i]===1,k=lab[i]-3,pc=hs?null:PC[k];if(pc)pc.pp+=s.pop[i];for(let d=w.nbS[i];d<w.nbS[i+1];d++){const j=w.nbA[d];if(j>=0&&own.has(j)&&!lab[j]&&kmB(j,hs?o.capital:pc.seat)<=R){lab[j]=hs?1:3+k;if(pc)pc.comp.push(j);Q.push(j)}}}
     for(const pc of PC)pieces.push(pc);
     const beyond=[];for(const i of cells)if(!lab[i]){lab[i]=2;beyond.push(i)}if(beyond.length)pieces.push({comp:beyond,pp:0,best:beyond[0],free:true});s.splitN=(s.splitN||0)+1}
   else for(const c0 of cells){if(lab[c0])continue;const comp=[c0];lab[c0]=2;let k=0,pp=0,best=c0,bp=-1;
@@ -1614,7 +1614,7 @@ function hordeBreakup(o){
   if(fall&&rebels.length&&o.core>=0&&cp>3e4&&s.activeMigs.length<12){const by=rebels[0];let tot=0;for(const i of q){const take=s.pop[i]*0.6;s.pop[i]-=take;tot+=take}
     startMigration({eth:o.core,pop:tot,cell:o.capital,dx:-dxWrap(o.capital,by.capital),dy:-(w.cyA[by.capital]-w.cyA[o.capital]),kind:'horde',pol:o,by,cause:'pushed'});fled=by}
   // the breakup itself is no defeat: the next count of pastures lost to an enemy starts from what the house kept
-  if(!fall)o.c10=qA;freed=Math.round(freed);
+  if(!fall)o.c10=MHOUSE?aOf(polCells(id)):qA;freed=Math.round(freed);
   if(A>=20){const nm=rebels.slice(0,3).map(p=>p.full),e=s.eths[o.core];
     chron('war',`The ${o.full} falls apart: ${fall?(fled?'its house is driven from its home pastures':'its house falls with it'):`its khan keeps only the ${e?e.name+' ':''}home pastures`}.${nm.length?` ${nm.join(', ')}${rebels.length>3?' and others':''} ride off under their own chiefs.`:''}${freed?` ${freed} province${freed>1?'s scatter':' scatters'} back to ${freed>1?'their clans':'its clans'}.`:''}`,o.capital,[R_(o),...rebels.slice(0,3).map(RB)],why)}
   if(A>=20&&fled)chron('migration',`Beaten by the ${fled.full}, the ${o.full} abandon their pastures and ride away with their herds.`,o.capital,[R_(o),R_(fled)],why);
@@ -1916,6 +1916,9 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //            death the land outside his camps was split into connected pieces, and a horde's land is one piece) at a khan's death
 //            each rival heir sits at one of the most populous camps outside the house, at least a season's ride from the others,
 //            and keeps what that ride reaches from his own camp; land beyond every heir's reach goes back to the clans
+//  housereach (opt-in, 2026-12-09; probe hlife.js: the plateau's confederations live about a century, but at each breakup the house
+//            kept only its home camps and the plateau stayed divided for decades) the house is a claimant like the heirs: it keeps
+//            what its own riders reach first from the capital within a season's ride
 //  nohedgekm the far edge is the land beyond a season's ride of the khan's camp, measured in km, however much of the horde it is
 //            (before: beyond 60% of the farthest distance, with distances capped, and never more than half the horde); the lesser
 //            khan who leads it away keeps what his own ride reaches, the rest goes back to the clans
@@ -1925,7 +1928,7 @@ function mobOf(o,c,j,off){const s=S,w=WD,horde=o&&o.kind==='horde',hs=horde?1:Ma
 //  nohedgeyear the far edge gets its chance to ride off every year instead of every tenth
 const HSNOW=!swOn('olddzhorse');
 // (default since 2026-12-07, Nein's go after runs 160-165; SW=nomuster restores the old history) 
-const MUST=!swOn('nomuster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&swOn('muscost'),MDRIFT=MUST&&!swOn('nohdrift');
+const MUST=!swOn('nomuster'),MJOINR=MUST&&!swOn('nohjoinride'),MEDGEY=MUST&&!swOn('nohedgeyear'),MSPLIT=MUST&&!swOn('nohsplit'),MHOUSE=MUST&&swOn('housereach'),MEDGEKM=MUST&&!swOn('nohedgekm'),MSPD=MUST&&!swOn('nohspeed'),MMEN=MUST&&!swOn('nohmen'),MGUARD=MUST&&!swOn('nohguard'),MCALL=MUST&&!swOn('nohcall'),MCOST=MUST&&swOn('muscost'),MDRIFT=MUST&&!swOn('nohdrift');
 // how fast a horde's people move, as a factor on its reach (1 on foot)
 function hordeSpeed(o,c){const s=S,w=WD;return 0.75*knob('hspd')*(1+0.5*Math.min(1,s.wheel[c])+3*rideAdm(o,c)+1.5*Math.min(1,s.camel[c])*(w.desert[c]?1:0))}
 // one season's ride for its fighting men, in km (speed 0.75 since run 165: 300 km on foot, about 1,200 mounted)

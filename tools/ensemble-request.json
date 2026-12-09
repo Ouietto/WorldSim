@@ -1,7 +1,5 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
- {"name":"full world (defaults)","env":"WORLD=prov"},
- {"name":"muster","env":"WORLD=prov SW=muster"},
- {"name":"  muster, speed 0.75","env":"WORLD=prov SW=muster KV=hspd:0.75"},
- {"name":"  muster, speed 0.75, no muster cost","env":"WORLD=prov SW=muster,nohcost KV=hspd:0.75"},
- {"name":"  muster, speed 0.75, edge chance 0.3","env":"WORLD=prov SW=muster KV=hspd:0.75,hedge:0.3"},
- {"name":"  muster, speed 0.75, no cost, edge 0.3","env":"WORLD=prov SW=muster,nohcost KV=hspd:0.75,hedge:0.3"}]}
+ {"name":"full world (defaults: muster)","env":"WORLD=prov"},
+ {"name":"house keeps its riders' reach (housereach)","env":"WORLD=prov SW=housereach"},
+ {"name":"  housereach + pasture","env":"WORLD=prov SW=housereach,pasture"},
+ {"name":"old defaults (nomuster)","env":"WORLD=prov SW=nomuster"}]}

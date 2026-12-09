@@ -1111,6 +1111,15 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   and Western Han (about 0.87 of the time over half united; band 0.7-0.97) and the Xiongnu's plateau (about 0.95; band 0.75-1).
   targets.js `e1` gives the values used when the batch ends before 500 CE (ensemble.js). So muster's China (96%) is in band and the
   old defaults' 39% was far too low; the eastern steppe (38-41%) is far too low in both.
+- **Why the plateau is not held (Nein 2026-12-09: "do confederations"; probe `hlife.js`, defaults with muster, seeds 1-3):** plateau
+  confederations (a third or more of its people at some decade) live a median 103-122 years (the Xiongnu about 250; steppe empires
+  about 100); the plateau held by one power 0.71, 0.48, 0.48 of decades from 200 BCE. They end by submitting to a rival (26 of 62;
+  no gap, the rival carries on), breaking up at a khan's death (26) or in a crisis (8). The unity is lost in the breakups: the house
+  keeps only its home camps (distance 2, its own people) and up to three heirs take the rest, so the plateau stays divided for
+  decades. **Opt-in `housereach` (inside muster's split):** the house is a claimant like the heirs and keeps what its own riders reach
+  first from the capital within a season's ride. Defaults unchanged (70fca47aa679).
+- **Run 166 (launched 2026-12-09; full world, 16 seeds to 1 CE, with the window targets):** defaults (muster); housereach; housereach +
+  pasture; nomuster.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
