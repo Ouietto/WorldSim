@@ -1120,6 +1120,15 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   first from the capital within a season's ride. Defaults unchanged (70fca47aa679).
 - **Run 166 (launched 2026-12-09; full world, 16 seeds to 1 CE, with the window targets):** defaults (muster); housereach; housereach +
   pasture; nomuster.
+  **Result (d9698b52; score / error; eastern steppe united (target now 0.95); confederation life; steppe empire life; China (target
+  0.87); breakthroughs):** defaults (muster) 41.5% / 2.01; 38%; 51 y; 69 y; 96%; 6.5. **housereach 43.0 / 2.01; 12%; 36 y; 60 y; 100%;
+  6.0 (worse on the plateau and in life: the house that keeps more breaks up again in the next crisis)**; housereach + pasture 39.8 /
+  2.07; 36%; 34 y. nomuster 41.9 / 2.07; 41%; 71 y; 87 y; 39%; 11.5. **housereach removed (code reverted).** Under the window targets
+  muster's China (96%, in band) is right and the old defaults' (39%) far off; the plateau is far off in both.
+- **Next on the plateau, put to Nein:** Barfield's outer frontier (1989): steppe empires rose with a united China and were held
+  together by what the khan extorted from it (raids that cost the court more than tribute; the heqin payments) and handed out.
+  In the model a state pays a horde tribute only when the horde is 1.3 times stronger and the state worn down by raids, so a
+  united China never pays, and the khan's loot comes only from raids.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
