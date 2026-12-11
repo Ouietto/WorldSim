@@ -1147,6 +1147,14 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   grievance − 0.3 min(0.5, prestige). Defaults unchanged (70fca47aa679).
 - **Run 167 (launched 2026-12-11; full world, 16 seeds to 1 CE):** defaults; bargain; cohesion; both; both without the heirs' part;
   both without the submission part.
+  **Result (505b4e08; score / error; horde peak, 1000 BCE, 1 CE; confederation life; steppe empire life; plateau held; archers 1000
+  BCE / 1 CE; breakthroughs; events gift / stop / submit a millennium):** defaults (muster) 41.5% / 2.01; 1,674, 775, 686; 51 y; 69 y;
+  38%; 42 / 59%; 6.5; 0 / 0 / 115. bargain 42.6 / 2.00; 1,813, 1,072, 820; 51; 71; 31%; 69 / 68%; 6.5; 30 / 9 / 115. cohesion 41.3 /
+  2.04; 1,169, 704, 544; 71; 83; 10%; 60 / 73%; 9.0; 0 / 0 / 41. **bargain + cohesion 42.0 / 1.98; 1,177, 716, 652; 73; 89; 14%; 70 / 71%
+  (1 CE in band 100% ▲); 8.5; 47 / 18 / 44.** Without the heirs' part 41.3 / 1.99; 1,201; 64 y; 12%. Without the submission part 40.9 /
+  2.05; 1,694; 61 y; 17%; submissions 140. None significant on error. Both together: hordes smaller, confederations and steppe
+  empires longer-lived, archers at 1 CE right, no fixed ratios; **the plateau is held even less (14%)**: fewer rivals submit (115 →
+  44 a millennium), so after a breakup nobody gathers it again. Proposed to Nein: both as the default; the plateau next.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a
