@@ -1353,7 +1353,7 @@ function succession(o){
   if(o.kind==='horde'&&portOn()&&o.alive)portionHeir(o,R0);
   if(o.kind==='state'&&dealOn()&&o.alive)dealHeir(o);
   if(o.alive)review(o,'accession');
-  if(o.kind==='horde'&&r()<0.1+0.45*(1-o.S)-0.3*Math.min(0.5,o.prest||0)+((o.prest||0)<0.05?0.15:0)+(bountyOn()?0.2*Math.min(1,o.owed||0):0)){o.shock+=0.6;if(o.cells>=10)chron('war',`On the death of ${R0.name}, the ${o.full} begins to splinter among rival chiefs.`,o.capital,[R_(o)]);hordeBreakup(o);return}
+  if(o.kind==='horde'&&r()<(COHH?(1-houseShare(o))*(1.2-o.S)+(bountyOn()?0.3*Math.min(1,o.owed||0):0)+(portOn()?0.3*Math.min(1,o.griev||0):0)-0.3*Math.min(0.5,o.prest||0):0.1+0.45*(1-o.S)-0.3*Math.min(0.5,o.prest||0)+((o.prest||0)<0.05?0.15:0)+(bountyOn()?0.2*Math.min(1,o.owed||0):0))){o.shock+=0.6;if(o.cells>=10)chron('war',`On the death of ${R0.name}, the ${o.full} begins to splinter among rival chiefs.`,o.capital,[R_(o)]);hordeBreakup(o);return}
   if(usurp){o.dyn=personName(L,r);o.gen=1;o.shock+=0.3*(1-0.3*mem);o.mandate=0.75;
     if(o.cells>=60){const f=figFor(o,o.ruler,'usurper');deed(f,`Seized the throne of the ${o.full}, ending the House of ${old}`,[R_(o)]);
       chron('war',`${o.ruler.name} seizes the throne of the ${o.full}; the House of ${old} falls.`,o.capital,[R_(o),RF(f)])}}
@@ -1957,6 +1957,17 @@ function menShare(o,i,def){const mb=o._mb;if(!mb||!(mb.M>0))return hReach(o,dd(i
   const k0=o._blk.get(i),R=mb.R,Rr=def?0.35*R:R;let t=0;
   for(const b of mb.L){const home=b.k===k0,av=b.men*(1-b.sent)*(def?1:1-(b.guard||0));if(av<=0)continue;t+=av*(home?1:hFade(kmB(b.c,i),Rr))}
   if(mb.f&&mb.f.k===k0)t+=mb.f.arr;const v=clamp(t/mb.M,0.01,1);C.set(i,v);return v}
+// A confederation's cohesion (opt-in cohesion; Nein 2026-12-09: the fixed gates in how a rival khan submits and when a horde breaks
+// at its khan's death should give way to what the followers weigh). Each part with its own off switch:
+//  nocohsubmit  a beaten rival's followers go over whole as the winner's name and hand-outs outweigh their own khan's, the winner
+//               can reach them and is the larger following; before: only below prestige 0.02 against above 0.2, the smaller to
+//               the larger, 30% a victory
+//  nocohheirs   at a khan's death the horde breaks as the heirs can raise followings beyond the house's reach, as the followers
+//               are owed and the lesser khans aggrieved, less as his name carries; before: a base of 10%, cohesion, and a step of
+//               15% below prestige 0.05
+const COH=swOn('cohesion'),COHS=COH&&!swOn('nocohsubmit'),COHH=COH&&!swOn('nocohheirs');
+function houseShare(o){const mb=o._mb;if(!mb||!(mb.M>0))return clamp(o.S??1,0,1);let t=0;for(const b of mb.L)t+=b.men*hFade(kmB(b.c,o.capital),mb.R);return clamp(t/mb.M,0,1)}
+const submitOdds=(o,d)=>{const pull=(o.prest||0)*(0.5+(o.sat??0.5)),hold=(d.prest||0)*(0.5+(d.sat??0.5));return clamp(0.3*knob('submit')*(pull-hold),0,1)*joinReach(o,d.capital)*Math.min(1,2*o.pop/(o.pop+d.pop+1))};
 const hReach=(o,d)=>o.kind==='horde'&&!swOn('nohreach')?(MSPD?Math.exp(-d/o.h*(1.3-0.6*clamp(o.S,0,1))):Math.exp(-d/o.h*Math.pow(1-clamp(o.S,0,1),2)*4)):Math.exp(-d/o.h);
 // the odds of one assault from unit i on unit j, before mobility: the defender's ground, walls and supply, kinship, schooling, the
 // tropics, the grain and the ecology. Shared by attack() and by the campaign's and bandwagon's choice of target (oddsAt), which
@@ -2031,7 +2042,7 @@ function attack(o,i,j,sea){
   if(MB&&win&&dm>0&&pw4>pw3+0.02)(s.mobN||(s.mobN={choose:0,evade:0,caught:0,harass:0})).choose++;
   if(prestOn()){const kp=knob('prest');if(o.kind==='horde'&&!win&&!evaded)o.prest=Math.max(0,(o.prest||0)-0.01*kp*(1+3*(o.expect||0)));
     if(q&&win){const d=s.pols[q];if(d.kind==='horde'){d.prest=Math.max(0,(d.prest||0)-0.015*kp*(1+3*(d.expect||0))*(dm<-0.1?0.3:1));   // a faster defender gives up the ground, not its name
-      if(o.kind==='horde'&&d.prest<0.02&&(o.prest||0)>0.2&&d.cells<o.cells&&d.cells>=3&&s.r()<0.3)hordeSubmits(o,d)}}}
+      if(o.kind==='horde'&&(COHS?d.cells>=3&&s.r()<submitOdds(o,d):d.prest<0.02&&(o.prest||0)>0.2&&d.cells<o.cells&&d.cells>=3&&s.r()<0.3))hordeSubmits(o,d)}}}
   if(FLD){if(o.kind==='state')armyCredit(o,i,win);if(q){const d=s.pols[q];if(d.kind==='state'){armyCredit(d,j,!win);if(win){d.lostAt=j;d.lostY=s.year}}}}
   if(win){
     const ej=s.eth[j];
@@ -2208,7 +2219,7 @@ function diplomacy(){
       if(a>0.55&&r()<p5(0.25*P.allyRate)){o.allies.push(q);p.allies.push(id);
         if(o.cells>=30&&p.cells>=30){const faith=o.rel>=0&&o.rel===p.rel&&threat&&threat.rel!==o.rel;
           chron('diplomacy',`The ${o.full} and the ${p.full} conclude an alliance${threat?` against the ${threat.full}`:''}${faith?`, brothers in ${s.rels[o.rel].name} against an unbelieving power`:''}${marriage?', sealed by a royal marriage':''}.`,o.capital,threat?[R_(o),R_(p),R_(threat)]:[R_(o),R_(p)])}}}
-    if(o.kind==='horde'&&o.cells>=6){for(const [q] of o.nb){const p=pols[q];if(!p||!p.alive||p.kind==='horde'||p.over||o.enemies.has(q)||p.cells<3)continue;
+    if(!BARG&&o.kind==='horde'&&o.cells>=6){for(const [q] of o.nb){const p=pols[q];if(!p||!p.alive||p.kind==='horde'||p.over||o.enemies.has(q)||p.cells<3)continue;
       if(power(o)>1.3*power(p)&&(OLDST?(p.raided||0)>3:p.raidBy===id&&(p.byRaid||0)>3)&&r()<p5(0.15)){p.over=id;o.tribs++;if(p.cells>=25)chron('diplomacy',`Worn down by raids, the ${p.full} agrees to pay tribute to the ${o.full}.`,p.capital,[R_(p),R_(o)])}}}
     o.raided=(o.raided||0)*0.8;if(o.byRaid)o.byRaid*=0.8;   // raids remembered over about five years
     const y=s.year;if(o.over&&!o.overY)o.overY=y;if(!o.over)o.overY=0;
@@ -2596,7 +2607,7 @@ function* politicsG(){
         // for the poorer side), or punish a raider. A neighbour worth nothing by any road is left alone.
         if(CHO&&o.kind==='state'){const pr=po/(ptv+1)*(INTEL?tempOf(o):JUDGE?fogOf(o):1),x=Math.pow(pr,1.5),pw=x/(1+x),V=(t.tax||0)+(t.trade||0)+lackV(o,t),own=o.tax||0,tl3=3*(o.gp&&o.gp.get(q)||0),tA=t.cA||t.cells,
             gc=GAR*tA*0.72*1.5/(1+0.5*s.iron[c]+0.7*s_roads[c]+0.6*s_recK[c]+2*s_gun[c])*own/(o.pop+1)*0.25,
-            rest=MEM&&t.kind==='state'?restOf(o,t):0,vC=pw*0.5*(V-gc)*(1+knob('claim')*rest)-(1-pw)*0.1*own-tl3,vT=pr>1.5?pw*0.2*V-(1-pw)*0.05*own:-1e18,vR=(own/(o.pop+1)<V/(t.pop+1)||o.cells<6)?0.04*V*Math.min(1,pr)*(slaveOn()&&!kinBan(o,t.rel)?1.5:1)-0.01*own-tl3:-1e18,
+            rest=MEM&&t.kind==='state'?restOf(o,t):0,vC=pw*0.5*(V-gc)*(1+knob('claim')*rest)-(1-pw)*0.1*own-tl3,vT=pr>1.5||(BARG&&o.kind==='horde')?pw*0.2*V-(1-pw)*0.05*own:-1e18,vR=(own/(o.pop+1)<V/(t.pop+1)||o.cells<6)?0.04*V*Math.min(1,pr)*(slaveOn()&&!kinBan(o,t.rel)?1.5:1)-0.01*own-tl3:-1e18,
             vP=o.raidBy===q&&y-(o.raidY||-1e9)<15?0.15*own*pw:-1e18,
             // a war for people, not land: where land is plentiful and hands are few, the prize is the neighbour's population, carried
             // home (mainland South-East Asia: Scott 2009; Lieberman 2003)
@@ -2620,14 +2631,14 @@ function* politicsG(){
         if(!holy){const pr=po/(power(t)+1),weak=t.tier==='Chiefdom'||t.tier==='Clans'||(t.kind==='horde'&&t.cells<25),raider=o.raidBy===best&&y-(o.raidY||-1e9)<15;
           war.goal=pr>2&&(weak||raider)?'punitive':pr>1.3&&pr<4&&t.kind==='state'&&!weak&&r()<0.35?'break':'conquest';
           if(o.kind==='horde'&&bountyOn()&&t._g){war.goal=t._g;if(t.kind==='state'){if(!s.hGoalN)s.hGoalN={};s.hGoalN[t._g]=(s.hGoalN[t._g]||0)+1}
-            if(war.goal==='tribute'&&pr>3&&t.kind==='state'&&!t.over&&r()<0.5){t.over=id;t.overY=y;o.tribs++;endWar(war);s.activeWars=s.activeWars.filter(k=>k!==war.id);
+            if(war.goal==='tribute'&&!(BARG&&o.kind==='horde')&&pr>3&&t.kind==='state'&&!t.over&&r()<0.5){t.over=id;t.overY=y;o.tribs++;endWar(war);s.activeWars=s.activeWars.filter(k=>k!==war.id);
               if(t.cells>=25)chron('diplomacy',`Faced with the riders of the ${o.full}, the ${t.full} agrees to pay tribute rather than fight.`,t.capital,[R_(t),R_(o)])}}
           if(CHO&&o.kind==='state'&&t._g){if(t._g==='conquest'){if(war.goal==='punitive')war.goal='conquest'}else war.goal=t._g;
             if(t._cl&&war.goal==='conquest'){war.claim=true;s.claimWarN=(s.claimWarN||0)+1;const cl=claimOf(o);
               if(cl&&o.cells>=20&&r()<0.3)chron('war',`The ${o.full} goes to war with the ${t.full} to restore the ${cl.M.name}.`,t.capital,[R_(o),R_(t)],'Both had been part of it within living memory, and each meant to rebuild it under its own rule.')}
             if(!s.goalN)s.goalN={};s.goalN[war.goal]=(s.goalN[war.goal]||0)+1;
             // the clearly weaker may submit without a fight
-            if(war.goal==='tribute'&&pr>3&&t.kind==='state'&&!t.over&&r()<0.5){t.over=id;t.overY=y;o.tribs++;endWar(war);s.activeWars=s.activeWars.filter(k=>k!==war.id);s.goalN.submit=(s.goalN.submit||0)+1;
+            if(war.goal==='tribute'&&!(BARG&&o.kind==='horde')&&pr>3&&t.kind==='state'&&!t.over&&r()<0.5){t.over=id;t.overY=y;o.tribs++;endWar(war);s.activeWars=s.activeWars.filter(k=>k!==war.id);s.goalN.submit=(s.goalN.submit||0)+1;
               if(t.cells>=25)chron('diplomacy',`Faced with the armies of the ${o.full}, the ${t.full} agrees to pay tribute rather than fight.`,t.capital,[R_(t),R_(o)])}}}
         const tot=war.a.concat(war.d).reduce((sm,k)=>sm+pols[k].cells,0);
         if(holy||tot>=150||(o.cells>=30&&t.cells>=30)){war.notable=true;

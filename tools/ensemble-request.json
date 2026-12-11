@@ -1,5 +1,7 @@
 {"seeds":"1-16","end":1,"per":4,"ref":"","baseEnv":"","variants":[
  {"name":"full world (defaults: muster)","env":"WORLD=prov"},
- {"name":"house keeps its riders' reach (housereach)","env":"WORLD=prov SW=housereach"},
- {"name":"  housereach + pasture","env":"WORLD=prov SW=housereach,pasture"},
- {"name":"old defaults (nomuster)","env":"WORLD=prov SW=nomuster"}]}
+ {"name":"frontier bargain (bargain)","env":"WORLD=prov SW=bargain"},
+ {"name":"confederation cohesion (cohesion)","env":"WORLD=prov SW=cohesion"},
+ {"name":"bargain + cohesion","env":"WORLD=prov SW=bargain,cohesion"},
+ {"name":"  bargain + cohesion, without the heirs' part","env":"WORLD=prov SW=bargain,cohesion,nocohheirs"},
+ {"name":"  bargain + cohesion, without the submission part","env":"WORLD=prov SW=bargain,cohesion,nocohsubmit"}]}

@@ -1129,6 +1129,24 @@ Libya, central Mediterranean (3,510 provinces, 1,052 in the core). **Principle: 
   together by what the khan extorted from it (raids that cost the court more than tribute; the heqin payments) and handed out.
   In the model a state pays a horde tribute only when the horde is 1.3 times stronger and the state worn down by raids, so a
   united China never pays, and the khan's loot comes only from raids.
+- **Nein 2026-12-11: go, but no hard-coded ratios ("other variables should matter"); also list what else is hard-coded there.** Listed:
+  buying peace (0.7 / 1.6 strength ratios, 15%, 10+ provinces, fixed gift), "worn down by raids" (1.3, 15%), tribute wars (1.5;
+  submission at 3 on a coin flip), raiding only for the poorer side or under 6 provinces, rivals submitting whole (prestige 0.02 /
+  0.2, 30%), breakup at a khan's death (base 10%, step 15% below prestige 0.05), vassals (a fifth of taxes; free when stronger).
+  Agreed: 1-3 as one bargain, then 5-6 as cohesion; 4 and 7 later.
+- **Opt-in `bargain` (society.js `bargain`, called from review):** at a review (raid, accession, defeat, treasury) a court weighs
+  the yearly cost of the raids of the horde that last raided it (0.012 × area it raided lately × people per area: people taken and
+  revenue lost) against the khan's ask (0.0003 × the horde's people × (1 + owed): a tenth of the loot his followers count on, more as
+  he owes them), times the futility of chasing riders (0.5 + their riding over its own) and its ruler's temper (1.5 − aggression); it
+  pays if the ask is the smaller. Gifts: treasury − 20.8 × gift / people a year (the old gift's rate), the khan's loot + gift, his
+  prestige + 0.02 × gift / need; the court's memory of the raids' cost fades 2% a year, and at each review it re-asks and may stop
+  (`ev.gift`, `ev.giftStop`). Replaces the strength-ratio rules for buying peace, tribute from raids and a horde's tribute war.
+- **Opt-in `cohesion`:** `nocohsubmit`: a beaten rival submits whole at 0.3 × submit × (winner's prestige × (0.5 + sat) − the
+  loser's) × the winner's join reach to the loser's camp × min(1, 2 × winner's people / both). `nocohheirs`: the breakup chance at a
+  khan's death is (1 − the share of the horde's men within a season's ride of the capital) × (1.2 − cohesion) + 0.3 owed + 0.3
+  grievance − 0.3 min(0.5, prestige). Defaults unchanged (70fca47aa679).
+- **Run 167 (launched 2026-12-11; full world, 16 seeds to 1 CE):** defaults; bargain; cohesion; both; both without the heirs' part;
+  both without the submission part.
 - **Scorecard:** run1 now reports `d_hMax` (largest horde at its largest, every 50 years to 1 CE), `d_h1000`, `d_h1` (largest horde at
   1000 BCE and 1 CE) and `d_s1000`, `d_s1` (largest state), in area units; ensemble.js lists them in the steppe table.
 - **Next, agreed with Nein 2026-11-24 (to design with him after run 139):** (1) trade ties: provinces whose trade runs mostly to a

@@ -190,12 +190,13 @@ function militaryPass(o){
   {const keep=Math.max(s.recK[c],s.ritW?0.7*s.ritW[c]:0);if(keep>0.3&&o.press<0.95)o.gran=Math.min(1,(o.gran||0)+0.02*keep*(1-(o.gran||0)))}
   if(o.gran>0.05)o.treas-=0.004*o.gran;
   if(o.granUse){o.gran=Math.max(0,o.gran-o.granUse/(0.04*o.pop+1));o.granUse=0}
-  // paying for peace: a strong horde raiding a rich state
+  // paying for peace: a strong horde raiding a rich state (bargain: the court's own reckoning, below)
   if(o.paysTo){const h=s.pols[o.paysTo];
-    if(!h||!h.alive||h.kind!=='horde'||power(o)>1.6*power(h)){o.paysTo=0}
+    if(!h||!h.alive||h.kind!=='horde'||(!BARG&&power(o)>1.6*power(h))){o.paysTo=0}
     else if(o.treas<-1){o.paysTo=0;o.shock+=0.15;chron('war',`The ${o.full} can no longer pay the ${h.full}, and the raids begin again.`,c,[R_(o),R_(h)])}
+    else if(BARG){o.treas-=20.8*o.gift/(o.pop+1);h.loot+=o.gift;h.prest=(h.prest||0)+0.02*Math.min(1,o.gift/(0.0003*h.pop+1));o.giftRC*=0.98}
     else{o.treas-=0.025;h.loot+=o.pop*0.0012}}
-  else if(s.year-(o.raidY||-1e9)<5&&o.raidBy&&o.treas>0.1&&o.cells>=10){const h=s.pols[o.raidBy];
+  else if(!BARG&&s.year-(o.raidY||-1e9)<5&&o.raidBy&&o.treas>0.1&&o.cells>=10){const h=s.pols[o.raidBy];
     if(h&&h.alive&&h.kind==='horde'&&power(h)>0.7*power(o)&&r()<0.15){o.paysTo=h.id;h.payers=(h.payers||0)+1;
       chron('diplomacy',`The ${o.full} buys peace from the ${h.full} with yearly gifts of silk, grain and silver.`,c,[R_(o),R_(h)],'Paying was cheaper than fighting horsemen who could not be caught.')}}
 }
@@ -538,7 +539,27 @@ const dealAt=(o,i)=>{const s=S;if(!s.deal)return 0;const d=s.deal[i],m=o&&o.deal
 // on taking the throne, after a raid or a lost war, when the treasury runs dry. A state reviews at most once in three years,
 // and a reign with no such event still reviews every thirty.
 const eventsOn=()=>!swOn('noevents');
-function review(o,why){const s=S;if(!eventsOn()||!o||!o.alive||!o.ruler||s.year-(o.revY??-1e9)<3)return;o.revY=o.revD=o.revC=o.revG=s.year;o.revWhy=why;s.revN=(s.revN||0)+1;
+// The frontier bargain (opt-in bargain; Nein 2026-12-09: no strength ratio decides it, other things should matter; Barfield 1989,
+// the outer frontier: a united China paid the Xiongnu because the raids cost more than the gifts and riders could not be caught,
+// and the chanyu's hand-outs held the confederation together). Replaces buying peace by a strength ratio (0.7 to start, 1.6 to
+// stop, a flat 15%), tribute from a realm worn down by raids (1.3 times the strength) and a horde's tribute war by ratio (1.5;
+// submission at 3 on a coin flip). At a review (a raid, an accession, a defeat, an empty treasury) the court weighs what the
+// raids of the horde that last raided it cost a year (people and revenue, from the raids it remembers) against what the khan asks
+// (what his followers expect and lack: a tenth of the loot they count on, more as he owes them), the futility of riding after
+// horsemen who cannot be caught (their riding against its own) and its ruler's temper; it pays if the gifts are cheaper. The
+// khan's followers take the gifts as loot and his name grows; the court remembers what the raids cost, the memory fading over
+// about 35 years, and a new or bolder ruler may stop paying (Han Wudi, 133 BCE); an empty treasury stops it too
+const BARG=swOn('bargain');
+const khanAsk=h=>0.0003*h.pop*(1+Math.min(1,h.owed||0));
+const giftWill=(o,h,rc)=>rc*(0.5+clamp(rideOf(h)-rideOf(o),0,1))*(1.5-((o.ruler||{}).aggr??0.5));
+function bargain(o,why){const s=S;if(o.kind!=='state')return;
+  if(o.paysTo){const h=s.pols[o.paysTo];if(!h||!h.alive){o.paysTo=0;return}o.gift=khanAsk(h);
+    if(o.gift>giftWill(o,h,o.giftRC||0)){o.paysTo=0;s.giftStopN=(s.giftStopN||0)+1;if(o.cells>=15)chron('war',`${o.ruler.name} of the ${o.full} stops the gifts to the ${h.full}.`,o.capital,[R_(o),R_(h)],'The court judged the raids cheaper to meet than the gifts to pay.')}return}
+  if(why!=='raid'||!o.raidBy||(o.treas||0)<-0.5)return;const h=s.pols[o.raidBy];if(!h||!h.alive||h.kind!=='horde')return;
+  const area=o.cA||o.cells||1,rc=0.012*(o.byRaid||0)*o.pop/area,ask=khanAsk(h);
+  if(ask<giftWill(o,h,rc)){o.paysTo=h.id;o.gift=ask;o.giftRC=rc;h.payers=(h.payers||0)+1;s.giftN=(s.giftN||0)+1;
+    if(o.cells>=15)chron('diplomacy',`The ${o.full} buys peace from the ${h.full} with yearly gifts of silk, grain and silver.`,o.capital,[R_(o),R_(h)],'Paying was cheaper than fighting horsemen who could not be caught.')}}
+function review(o,why){const s=S;if(!eventsOn()||!o||!o.alive||!o.ruler||s.year-(o.revY??-1e9)<3)return;o.revY=o.revD=o.revC=o.revG=s.year;o.revWhy=why;s.revN=(s.revN||0)+1;if(BARG)bargain(o,why);
   if(o.kind==='state'){if(dealOn())dealPass(o);if(transOn())sponsor(o)}else if(o.kind==='horde'&&portOn())portionPass(o,1)}
 function dealPass(only){const s=S,w=WD,r=s.r,kd=knob('deal'),D=s.deal||(s.deal=new Float32Array(N)),N_=s.dealN||(s.dealN={prov:0,people:0,revoke:0}),EV=eventsOn();
   const G=new Map();   // per state: per subject people: [pop, pop*integ, provinces, worst province, its integ, pop*skill, pop under a deal]
